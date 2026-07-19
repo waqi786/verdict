@@ -13,7 +13,7 @@ SmallDQ is a lightweight Python framework for statistically validated data-quali
   <img alt="Reproducibility" src="https://img.shields.io/badge/reproducibility-code%20%2B%20results%20%2B%20provenance-FF8A3D?style=flat-square">
 </p>
 
-## Overview
+## Overview:
 
 Many data-quality tools can suggest constraints such as ranges, non-null checks, uniqueness rules, or simple dependency rules. SmallDQ focuses on a narrower question: when a dataset is small, is there enough statistical evidence to trust a suggested rule?
 
