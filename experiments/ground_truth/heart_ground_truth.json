@@ -1,0 +1,323 @@
+{
+  "dataset": "heart_disease",
+  "rules": [
+    {
+      "rule_id": "heart_range_age",
+      "rule_type": "range",
+      "params": {
+        "min": 20,
+        "max": 80
+      },
+      "valid": true,
+      "notes": "manual clinical plausibility range",
+      "column": "age"
+    },
+    {
+      "rule_id": "heart_range_trestbps",
+      "rule_type": "range",
+      "params": {
+        "min": 90,
+        "max": 200
+      },
+      "valid": true,
+      "notes": "manual clinical plausibility range",
+      "column": "trestbps"
+    },
+    {
+      "rule_id": "heart_range_chol",
+      "rule_type": "range",
+      "params": {
+        "min": 100,
+        "max": 600
+      },
+      "valid": true,
+      "notes": "manual clinical plausibility range",
+      "column": "chol"
+    },
+    {
+      "rule_id": "heart_range_thalach",
+      "rule_type": "range",
+      "params": {
+        "min": 70,
+        "max": 220
+      },
+      "valid": true,
+      "notes": "manual clinical plausibility range",
+      "column": "thalach"
+    },
+    {
+      "rule_id": "heart_range_oldpeak",
+      "rule_type": "range",
+      "params": {
+        "min": 0,
+        "max": 7
+      },
+      "valid": true,
+      "notes": "manual clinical plausibility range",
+      "column": "oldpeak"
+    },
+    {
+      "rule_id": "heart_range_target",
+      "rule_type": "range",
+      "params": {
+        "min": 0,
+        "max": 4
+      },
+      "valid": true,
+      "notes": "manual clinical plausibility range",
+      "column": "target"
+    },
+    {
+      "rule_id": "heart_not_null_age",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "age"
+    },
+    {
+      "rule_id": "heart_not_null_sex",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "sex"
+    },
+    {
+      "rule_id": "heart_not_null_cp",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "cp"
+    },
+    {
+      "rule_id": "heart_not_null_trestbps",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "trestbps"
+    },
+    {
+      "rule_id": "heart_not_null_chol",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "chol"
+    },
+    {
+      "rule_id": "heart_not_null_fbs",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "fbs"
+    },
+    {
+      "rule_id": "heart_not_null_restecg",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "restecg"
+    },
+    {
+      "rule_id": "heart_not_null_thalach",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "thalach"
+    },
+    {
+      "rule_id": "heart_not_null_exang",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "exang"
+    },
+    {
+      "rule_id": "heart_not_null_oldpeak",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "oldpeak"
+    },
+    {
+      "rule_id": "heart_not_null_slope",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "slope"
+    },
+    {
+      "rule_id": "heart_not_null_target",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "mostly required Cleveland heart fields",
+      "column": "target"
+    },
+    {
+      "rule_id": "heart_type_age",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous clinical feature",
+      "column": "age"
+    },
+    {
+      "rule_id": "heart_type_trestbps",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous clinical feature",
+      "column": "trestbps"
+    },
+    {
+      "rule_id": "heart_type_chol",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous clinical feature",
+      "column": "chol"
+    },
+    {
+      "rule_id": "heart_type_thalach",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous clinical feature",
+      "column": "thalach"
+    },
+    {
+      "rule_id": "heart_type_oldpeak",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous clinical feature",
+      "column": "oldpeak"
+    },
+    {
+      "rule_id": "heart_type_sex",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "coded categorical clinical feature",
+      "column": "sex"
+    },
+    {
+      "rule_id": "heart_type_cp",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "coded categorical clinical feature",
+      "column": "cp"
+    },
+    {
+      "rule_id": "heart_type_fbs",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "coded categorical clinical feature",
+      "column": "fbs"
+    },
+    {
+      "rule_id": "heart_type_restecg",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "coded categorical clinical feature",
+      "column": "restecg"
+    },
+    {
+      "rule_id": "heart_type_exang",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "coded categorical clinical feature",
+      "column": "exang"
+    },
+    {
+      "rule_id": "heart_type_slope",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "coded categorical clinical feature",
+      "column": "slope"
+    },
+    {
+      "rule_id": "heart_type_ca",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "coded categorical clinical feature",
+      "column": "ca"
+    },
+    {
+      "rule_id": "heart_type_thal",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "coded categorical clinical feature",
+      "column": "thal"
+    },
+    {
+      "rule_id": "heart_type_target",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "coded categorical clinical feature",
+      "column": "target"
+    },
+    {
+      "rule_id": "heart_chol_age_risk",
+      "rule_type": "conditional",
+      "params": {
+        "chol_min": 300,
+        "age_min": 50,
+        "target_min": 1
+      },
+      "valid": true,
+      "notes": "manual high-risk condition for older patients with high cholesterol",
+      "columns": [
+        "chol",
+        "age",
+        "target"
+      ]
+    }
+  ]
+}

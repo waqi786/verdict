@@ -1,0 +1,2280 @@
+{
+  "dataset": "digits",
+  "rules": [
+    {
+      "rule_id": "digits_range_pixel_0_0_001_001",
+      "rule_type": "range",
+      "column": "pixel_0_0",
+      "params": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "rule_text": "pixel_0_0 should be between 0.0 and 0.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_0_0_002_002",
+      "rule_type": "not_null",
+      "column": "pixel_0_0",
+      "params": {},
+      "rule_text": "pixel_0_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_0_0_003_003",
+      "rule_type": "type",
+      "column": "pixel_0_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_0_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_0_1_004_004",
+      "rule_type": "range",
+      "column": "pixel_0_1",
+      "params": {
+        "min": 0.0,
+        "max": 8.0
+      },
+      "rule_text": "pixel_0_1 should be between 0.0 and 8.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_0_1_005_005",
+      "rule_type": "not_null",
+      "column": "pixel_0_1",
+      "params": {},
+      "rule_text": "pixel_0_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_0_1_006_006",
+      "rule_type": "type",
+      "column": "pixel_0_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_0_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_0_2_007_007",
+      "rule_type": "range",
+      "column": "pixel_0_2",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_0_2 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_0_2_008_008",
+      "rule_type": "not_null",
+      "column": "pixel_0_2",
+      "params": {},
+      "rule_text": "pixel_0_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_0_2_009_009",
+      "rule_type": "type",
+      "column": "pixel_0_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_0_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_0_3_010_010",
+      "rule_type": "range",
+      "column": "pixel_0_3",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_0_3 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_0_3_011_011",
+      "rule_type": "not_null",
+      "column": "pixel_0_3",
+      "params": {},
+      "rule_text": "pixel_0_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_0_3_012_012",
+      "rule_type": "type",
+      "column": "pixel_0_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_0_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_0_4_013_013",
+      "rule_type": "range",
+      "column": "pixel_0_4",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_0_4 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_0_4_014_014",
+      "rule_type": "not_null",
+      "column": "pixel_0_4",
+      "params": {},
+      "rule_text": "pixel_0_4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_0_4_015_015",
+      "rule_type": "type",
+      "column": "pixel_0_4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_0_4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_0_5_016_016",
+      "rule_type": "range",
+      "column": "pixel_0_5",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_0_5 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_0_5_017_017",
+      "rule_type": "not_null",
+      "column": "pixel_0_5",
+      "params": {},
+      "rule_text": "pixel_0_5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_0_5_018_018",
+      "rule_type": "type",
+      "column": "pixel_0_5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_0_5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_0_6_019_019",
+      "rule_type": "range",
+      "column": "pixel_0_6",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_0_6 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_0_6_020_020",
+      "rule_type": "not_null",
+      "column": "pixel_0_6",
+      "params": {},
+      "rule_text": "pixel_0_6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_0_6_021_021",
+      "rule_type": "type",
+      "column": "pixel_0_6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_0_6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_0_7_022_022",
+      "rule_type": "range",
+      "column": "pixel_0_7",
+      "params": {
+        "min": 0.0,
+        "max": 15.0
+      },
+      "rule_text": "pixel_0_7 should be between 0.0 and 15.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_0_7_023_023",
+      "rule_type": "not_null",
+      "column": "pixel_0_7",
+      "params": {},
+      "rule_text": "pixel_0_7 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_0_7_024_024",
+      "rule_type": "type",
+      "column": "pixel_0_7",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_0_7 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_1_0_025_025",
+      "rule_type": "range",
+      "column": "pixel_1_0",
+      "params": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "rule_text": "pixel_1_0 should be between 0.0 and 2.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_1_0_026_026",
+      "rule_type": "not_null",
+      "column": "pixel_1_0",
+      "params": {},
+      "rule_text": "pixel_1_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_1_0_027_027",
+      "rule_type": "type",
+      "column": "pixel_1_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_1_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_1_1_028_028",
+      "rule_type": "range",
+      "column": "pixel_1_1",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_1_1 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_1_1_029_029",
+      "rule_type": "not_null",
+      "column": "pixel_1_1",
+      "params": {},
+      "rule_text": "pixel_1_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_1_1_030_030",
+      "rule_type": "type",
+      "column": "pixel_1_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_1_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_1_2_031_031",
+      "rule_type": "range",
+      "column": "pixel_1_2",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_1_2 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_1_2_032_032",
+      "rule_type": "not_null",
+      "column": "pixel_1_2",
+      "params": {},
+      "rule_text": "pixel_1_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_1_2_033_033",
+      "rule_type": "type",
+      "column": "pixel_1_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_1_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_1_3_034_034",
+      "rule_type": "range",
+      "column": "pixel_1_3",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_1_3 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_1_3_035_035",
+      "rule_type": "not_null",
+      "column": "pixel_1_3",
+      "params": {},
+      "rule_text": "pixel_1_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_1_3_036_036",
+      "rule_type": "type",
+      "column": "pixel_1_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_1_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_1_4_037_037",
+      "rule_type": "range",
+      "column": "pixel_1_4",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_1_4 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_1_4_038_038",
+      "rule_type": "not_null",
+      "column": "pixel_1_4",
+      "params": {},
+      "rule_text": "pixel_1_4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_1_4_039_039",
+      "rule_type": "type",
+      "column": "pixel_1_4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_1_4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_1_5_040_040",
+      "rule_type": "range",
+      "column": "pixel_1_5",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_1_5 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_1_5_041_041",
+      "rule_type": "not_null",
+      "column": "pixel_1_5",
+      "params": {},
+      "rule_text": "pixel_1_5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_1_5_042_042",
+      "rule_type": "type",
+      "column": "pixel_1_5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_1_5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_1_6_043_043",
+      "rule_type": "range",
+      "column": "pixel_1_6",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_1_6 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_1_6_044_044",
+      "rule_type": "not_null",
+      "column": "pixel_1_6",
+      "params": {},
+      "rule_text": "pixel_1_6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_1_6_045_045",
+      "rule_type": "type",
+      "column": "pixel_1_6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_1_6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_1_7_046_046",
+      "rule_type": "range",
+      "column": "pixel_1_7",
+      "params": {
+        "min": 0.0,
+        "max": 12.0
+      },
+      "rule_text": "pixel_1_7 should be between 0.0 and 12.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_1_7_047_047",
+      "rule_type": "not_null",
+      "column": "pixel_1_7",
+      "params": {},
+      "rule_text": "pixel_1_7 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_1_7_048_048",
+      "rule_type": "type",
+      "column": "pixel_1_7",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_1_7 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_2_0_049_049",
+      "rule_type": "range",
+      "column": "pixel_2_0",
+      "params": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "rule_text": "pixel_2_0 should be between 0.0 and 2.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_2_0_050_050",
+      "rule_type": "not_null",
+      "column": "pixel_2_0",
+      "params": {},
+      "rule_text": "pixel_2_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_2_0_051_051",
+      "rule_type": "type",
+      "column": "pixel_2_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_2_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_2_1_052_052",
+      "rule_type": "range",
+      "column": "pixel_2_1",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_2_1 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_2_1_053_053",
+      "rule_type": "not_null",
+      "column": "pixel_2_1",
+      "params": {},
+      "rule_text": "pixel_2_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_2_1_054_054",
+      "rule_type": "type",
+      "column": "pixel_2_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_2_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_2_2_055_055",
+      "rule_type": "range",
+      "column": "pixel_2_2",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_2_2 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_2_2_056_056",
+      "rule_type": "not_null",
+      "column": "pixel_2_2",
+      "params": {},
+      "rule_text": "pixel_2_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_2_2_057_057",
+      "rule_type": "type",
+      "column": "pixel_2_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_2_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_2_3_058_058",
+      "rule_type": "range",
+      "column": "pixel_2_3",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_2_3 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_2_3_059_059",
+      "rule_type": "not_null",
+      "column": "pixel_2_3",
+      "params": {},
+      "rule_text": "pixel_2_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_2_3_060_060",
+      "rule_type": "type",
+      "column": "pixel_2_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_2_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_2_4_061_061",
+      "rule_type": "range",
+      "column": "pixel_2_4",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_2_4 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_2_4_062_062",
+      "rule_type": "not_null",
+      "column": "pixel_2_4",
+      "params": {},
+      "rule_text": "pixel_2_4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_2_4_063_063",
+      "rule_type": "type",
+      "column": "pixel_2_4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_2_4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_2_5_064_064",
+      "rule_type": "range",
+      "column": "pixel_2_5",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_2_5 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_2_5_065_065",
+      "rule_type": "not_null",
+      "column": "pixel_2_5",
+      "params": {},
+      "rule_text": "pixel_2_5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_2_5_066_066",
+      "rule_type": "type",
+      "column": "pixel_2_5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_2_5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_2_6_067_067",
+      "rule_type": "range",
+      "column": "pixel_2_6",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_2_6 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_2_6_068_068",
+      "rule_type": "not_null",
+      "column": "pixel_2_6",
+      "params": {},
+      "rule_text": "pixel_2_6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_2_6_069_069",
+      "rule_type": "type",
+      "column": "pixel_2_6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_2_6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_2_7_070_070",
+      "rule_type": "range",
+      "column": "pixel_2_7",
+      "params": {
+        "min": 0.0,
+        "max": 8.0
+      },
+      "rule_text": "pixel_2_7 should be between 0.0 and 8.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_2_7_071_071",
+      "rule_type": "not_null",
+      "column": "pixel_2_7",
+      "params": {},
+      "rule_text": "pixel_2_7 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_2_7_072_072",
+      "rule_type": "type",
+      "column": "pixel_2_7",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_2_7 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_3_0_073_073",
+      "rule_type": "range",
+      "column": "pixel_3_0",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "pixel_3_0 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_3_0_074_074",
+      "rule_type": "not_null",
+      "column": "pixel_3_0",
+      "params": {},
+      "rule_text": "pixel_3_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_3_0_075_075",
+      "rule_type": "type",
+      "column": "pixel_3_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_3_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_3_1_076_076",
+      "rule_type": "range",
+      "column": "pixel_3_1",
+      "params": {
+        "min": 0.0,
+        "max": 15.0
+      },
+      "rule_text": "pixel_3_1 should be between 0.0 and 15.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_3_1_077_077",
+      "rule_type": "not_null",
+      "column": "pixel_3_1",
+      "params": {},
+      "rule_text": "pixel_3_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_3_1_078_078",
+      "rule_type": "type",
+      "column": "pixel_3_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_3_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_3_2_079_079",
+      "rule_type": "range",
+      "column": "pixel_3_2",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_3_2 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_3_2_080_080",
+      "rule_type": "not_null",
+      "column": "pixel_3_2",
+      "params": {},
+      "rule_text": "pixel_3_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_3_2_081_081",
+      "rule_type": "type",
+      "column": "pixel_3_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_3_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_3_3_082_082",
+      "rule_type": "range",
+      "column": "pixel_3_3",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_3_3 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_3_3_083_083",
+      "rule_type": "not_null",
+      "column": "pixel_3_3",
+      "params": {},
+      "rule_text": "pixel_3_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_3_3_084_084",
+      "rule_type": "type",
+      "column": "pixel_3_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_3_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_3_4_085_085",
+      "rule_type": "range",
+      "column": "pixel_3_4",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_3_4 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_3_4_086_086",
+      "rule_type": "not_null",
+      "column": "pixel_3_4",
+      "params": {},
+      "rule_text": "pixel_3_4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_3_4_087_087",
+      "rule_type": "type",
+      "column": "pixel_3_4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_3_4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_3_5_088_088",
+      "rule_type": "range",
+      "column": "pixel_3_5",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_3_5 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_3_5_089_089",
+      "rule_type": "not_null",
+      "column": "pixel_3_5",
+      "params": {},
+      "rule_text": "pixel_3_5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_3_5_090_090",
+      "rule_type": "type",
+      "column": "pixel_3_5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_3_5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_3_6_091_091",
+      "rule_type": "range",
+      "column": "pixel_3_6",
+      "params": {
+        "min": 0.0,
+        "max": 15.0
+      },
+      "rule_text": "pixel_3_6 should be between 0.0 and 15.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_3_6_092_092",
+      "rule_type": "not_null",
+      "column": "pixel_3_6",
+      "params": {},
+      "rule_text": "pixel_3_6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_3_6_093_093",
+      "rule_type": "type",
+      "column": "pixel_3_6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_3_6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_3_7_094_094",
+      "rule_type": "range",
+      "column": "pixel_3_7",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "pixel_3_7 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_3_7_095_095",
+      "rule_type": "not_null",
+      "column": "pixel_3_7",
+      "params": {},
+      "rule_text": "pixel_3_7 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_3_7_096_096",
+      "rule_type": "type",
+      "column": "pixel_3_7",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_3_7 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_4_0_097_097",
+      "rule_type": "range",
+      "column": "pixel_4_0",
+      "params": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "rule_text": "pixel_4_0 should be between 0.0 and 0.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_4_0_098_098",
+      "rule_type": "not_null",
+      "column": "pixel_4_0",
+      "params": {},
+      "rule_text": "pixel_4_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_4_0_099_099",
+      "rule_type": "type",
+      "column": "pixel_4_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_4_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_4_1_100_100",
+      "rule_type": "range",
+      "column": "pixel_4_1",
+      "params": {
+        "min": 0.0,
+        "max": 14.0
+      },
+      "rule_text": "pixel_4_1 should be between 0.0 and 14.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_4_1_101_101",
+      "rule_type": "not_null",
+      "column": "pixel_4_1",
+      "params": {},
+      "rule_text": "pixel_4_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_4_1_102_102",
+      "rule_type": "type",
+      "column": "pixel_4_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_4_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_4_2_103_103",
+      "rule_type": "range",
+      "column": "pixel_4_2",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_4_2 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_4_2_104_104",
+      "rule_type": "not_null",
+      "column": "pixel_4_2",
+      "params": {},
+      "rule_text": "pixel_4_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_4_2_105_105",
+      "rule_type": "type",
+      "column": "pixel_4_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_4_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_4_3_106_106",
+      "rule_type": "range",
+      "column": "pixel_4_3",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_4_3 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_4_3_107_107",
+      "rule_type": "not_null",
+      "column": "pixel_4_3",
+      "params": {},
+      "rule_text": "pixel_4_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_4_3_108_108",
+      "rule_type": "type",
+      "column": "pixel_4_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_4_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_4_4_109_109",
+      "rule_type": "range",
+      "column": "pixel_4_4",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_4_4 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_4_4_110_110",
+      "rule_type": "not_null",
+      "column": "pixel_4_4",
+      "params": {},
+      "rule_text": "pixel_4_4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_4_4_111_111",
+      "rule_type": "type",
+      "column": "pixel_4_4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_4_4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_4_5_112_112",
+      "rule_type": "range",
+      "column": "pixel_4_5",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_4_5 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_4_5_113_113",
+      "rule_type": "not_null",
+      "column": "pixel_4_5",
+      "params": {},
+      "rule_text": "pixel_4_5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_4_5_114_114",
+      "rule_type": "type",
+      "column": "pixel_4_5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_4_5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_4_6_115_115",
+      "rule_type": "range",
+      "column": "pixel_4_6",
+      "params": {
+        "min": 0.0,
+        "max": 14.0
+      },
+      "rule_text": "pixel_4_6 should be between 0.0 and 14.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_4_6_116_116",
+      "rule_type": "not_null",
+      "column": "pixel_4_6",
+      "params": {},
+      "rule_text": "pixel_4_6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_4_6_117_117",
+      "rule_type": "type",
+      "column": "pixel_4_6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_4_6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_4_7_118_118",
+      "rule_type": "range",
+      "column": "pixel_4_7",
+      "params": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "rule_text": "pixel_4_7 should be between 0.0 and 0.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_4_7_119_119",
+      "rule_type": "not_null",
+      "column": "pixel_4_7",
+      "params": {},
+      "rule_text": "pixel_4_7 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_4_7_120_120",
+      "rule_type": "type",
+      "column": "pixel_4_7",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_4_7 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_5_0_121_121",
+      "rule_type": "range",
+      "column": "pixel_5_0",
+      "params": {
+        "min": 0.0,
+        "max": 4.0
+      },
+      "rule_text": "pixel_5_0 should be between 0.0 and 4.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_5_0_122_122",
+      "rule_type": "not_null",
+      "column": "pixel_5_0",
+      "params": {},
+      "rule_text": "pixel_5_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_5_0_123_123",
+      "rule_type": "type",
+      "column": "pixel_5_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_5_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_5_1_124_124",
+      "rule_type": "range",
+      "column": "pixel_5_1",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_5_1 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_5_1_125_125",
+      "rule_type": "not_null",
+      "column": "pixel_5_1",
+      "params": {},
+      "rule_text": "pixel_5_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_5_1_126_126",
+      "rule_type": "type",
+      "column": "pixel_5_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_5_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_5_2_127_127",
+      "rule_type": "range",
+      "column": "pixel_5_2",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_5_2 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_5_2_128_128",
+      "rule_type": "not_null",
+      "column": "pixel_5_2",
+      "params": {},
+      "rule_text": "pixel_5_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_5_2_129_129",
+      "rule_type": "type",
+      "column": "pixel_5_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_5_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_5_3_130_130",
+      "rule_type": "range",
+      "column": "pixel_5_3",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_5_3 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_5_3_131_131",
+      "rule_type": "not_null",
+      "column": "pixel_5_3",
+      "params": {},
+      "rule_text": "pixel_5_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_5_3_132_132",
+      "rule_type": "type",
+      "column": "pixel_5_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_5_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_5_4_133_133",
+      "rule_type": "range",
+      "column": "pixel_5_4",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_5_4 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_5_4_134_134",
+      "rule_type": "not_null",
+      "column": "pixel_5_4",
+      "params": {},
+      "rule_text": "pixel_5_4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_5_4_135_135",
+      "rule_type": "type",
+      "column": "pixel_5_4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_5_4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_5_5_136_136",
+      "rule_type": "range",
+      "column": "pixel_5_5",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_5_5 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_5_5_137_137",
+      "rule_type": "not_null",
+      "column": "pixel_5_5",
+      "params": {},
+      "rule_text": "pixel_5_5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_5_5_138_138",
+      "rule_type": "type",
+      "column": "pixel_5_5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_5_5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_5_6_139_139",
+      "rule_type": "range",
+      "column": "pixel_5_6",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_5_6 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_5_6_140_140",
+      "rule_type": "not_null",
+      "column": "pixel_5_6",
+      "params": {},
+      "rule_text": "pixel_5_6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_5_6_141_141",
+      "rule_type": "type",
+      "column": "pixel_5_6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_5_6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_5_7_142_142",
+      "rule_type": "range",
+      "column": "pixel_5_7",
+      "params": {
+        "min": 0.0,
+        "max": 6.0
+      },
+      "rule_text": "pixel_5_7 should be between 0.0 and 6.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_5_7_143_143",
+      "rule_type": "not_null",
+      "column": "pixel_5_7",
+      "params": {},
+      "rule_text": "pixel_5_7 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_5_7_144_144",
+      "rule_type": "type",
+      "column": "pixel_5_7",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_5_7 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_6_0_145_145",
+      "rule_type": "range",
+      "column": "pixel_6_0",
+      "params": {
+        "min": 0.0,
+        "max": 8.0
+      },
+      "rule_text": "pixel_6_0 should be between 0.0 and 8.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_6_0_146_146",
+      "rule_type": "not_null",
+      "column": "pixel_6_0",
+      "params": {},
+      "rule_text": "pixel_6_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_6_0_147_147",
+      "rule_type": "type",
+      "column": "pixel_6_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_6_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_6_1_148_148",
+      "rule_type": "range",
+      "column": "pixel_6_1",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_6_1 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_6_1_149_149",
+      "rule_type": "not_null",
+      "column": "pixel_6_1",
+      "params": {},
+      "rule_text": "pixel_6_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_6_1_150_150",
+      "rule_type": "type",
+      "column": "pixel_6_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_6_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_6_2_151_151",
+      "rule_type": "range",
+      "column": "pixel_6_2",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_6_2 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_6_2_152_152",
+      "rule_type": "not_null",
+      "column": "pixel_6_2",
+      "params": {},
+      "rule_text": "pixel_6_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_6_2_153_153",
+      "rule_type": "type",
+      "column": "pixel_6_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_6_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_6_3_154_154",
+      "rule_type": "range",
+      "column": "pixel_6_3",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_6_3 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_6_3_155_155",
+      "rule_type": "not_null",
+      "column": "pixel_6_3",
+      "params": {},
+      "rule_text": "pixel_6_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_6_3_156_156",
+      "rule_type": "type",
+      "column": "pixel_6_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_6_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_6_4_157_157",
+      "rule_type": "range",
+      "column": "pixel_6_4",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_6_4 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_6_4_158_158",
+      "rule_type": "not_null",
+      "column": "pixel_6_4",
+      "params": {},
+      "rule_text": "pixel_6_4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_6_4_159_159",
+      "rule_type": "type",
+      "column": "pixel_6_4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_6_4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_6_5_160_160",
+      "rule_type": "range",
+      "column": "pixel_6_5",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_6_5 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_6_5_161_161",
+      "rule_type": "not_null",
+      "column": "pixel_6_5",
+      "params": {},
+      "rule_text": "pixel_6_5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_6_5_162_162",
+      "rule_type": "type",
+      "column": "pixel_6_5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_6_5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_6_6_163_163",
+      "rule_type": "range",
+      "column": "pixel_6_6",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_6_6 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_6_6_164_164",
+      "rule_type": "not_null",
+      "column": "pixel_6_6",
+      "params": {},
+      "rule_text": "pixel_6_6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_6_6_165_165",
+      "rule_type": "type",
+      "column": "pixel_6_6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_6_6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_6_7_166_166",
+      "rule_type": "range",
+      "column": "pixel_6_7",
+      "params": {
+        "min": 0.0,
+        "max": 13.0
+      },
+      "rule_text": "pixel_6_7 should be between 0.0 and 13.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_6_7_167_167",
+      "rule_type": "not_null",
+      "column": "pixel_6_7",
+      "params": {},
+      "rule_text": "pixel_6_7 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_6_7_168_168",
+      "rule_type": "type",
+      "column": "pixel_6_7",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_6_7 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_7_0_169_169",
+      "rule_type": "range",
+      "column": "pixel_7_0",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "pixel_7_0 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_7_0_170_170",
+      "rule_type": "not_null",
+      "column": "pixel_7_0",
+      "params": {},
+      "rule_text": "pixel_7_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_7_0_171_171",
+      "rule_type": "type",
+      "column": "pixel_7_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_7_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_7_1_172_172",
+      "rule_type": "range",
+      "column": "pixel_7_1",
+      "params": {
+        "min": 0.0,
+        "max": 9.0
+      },
+      "rule_text": "pixel_7_1 should be between 0.0 and 9.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_7_1_173_173",
+      "rule_type": "not_null",
+      "column": "pixel_7_1",
+      "params": {},
+      "rule_text": "pixel_7_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_7_1_174_174",
+      "rule_type": "type",
+      "column": "pixel_7_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_7_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_7_2_175_175",
+      "rule_type": "range",
+      "column": "pixel_7_2",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_7_2 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_7_2_176_176",
+      "rule_type": "not_null",
+      "column": "pixel_7_2",
+      "params": {},
+      "rule_text": "pixel_7_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_7_2_177_177",
+      "rule_type": "type",
+      "column": "pixel_7_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_7_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_7_3_178_178",
+      "rule_type": "range",
+      "column": "pixel_7_3",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_7_3 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_7_3_179_179",
+      "rule_type": "not_null",
+      "column": "pixel_7_3",
+      "params": {},
+      "rule_text": "pixel_7_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_7_3_180_180",
+      "rule_type": "type",
+      "column": "pixel_7_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_7_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_7_4_181_181",
+      "rule_type": "range",
+      "column": "pixel_7_4",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_7_4 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_7_4_182_182",
+      "rule_type": "not_null",
+      "column": "pixel_7_4",
+      "params": {},
+      "rule_text": "pixel_7_4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_7_4_183_183",
+      "rule_type": "type",
+      "column": "pixel_7_4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_7_4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_7_5_184_184",
+      "rule_type": "range",
+      "column": "pixel_7_5",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_7_5 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_7_5_185_185",
+      "rule_type": "not_null",
+      "column": "pixel_7_5",
+      "params": {},
+      "rule_text": "pixel_7_5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_7_5_186_186",
+      "rule_type": "type",
+      "column": "pixel_7_5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_7_5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_7_6_187_187",
+      "rule_type": "range",
+      "column": "pixel_7_6",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_7_6 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_7_6_188_188",
+      "rule_type": "not_null",
+      "column": "pixel_7_6",
+      "params": {},
+      "rule_text": "pixel_7_6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_7_6_189_189",
+      "rule_type": "type",
+      "column": "pixel_7_6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_7_6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_pixel_7_7_190_190",
+      "rule_type": "range",
+      "column": "pixel_7_7",
+      "params": {
+        "min": 0.0,
+        "max": 16.0
+      },
+      "rule_text": "pixel_7_7 should be between 0.0 and 16.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_pixel_7_7_191_191",
+      "rule_type": "not_null",
+      "column": "pixel_7_7",
+      "params": {},
+      "rule_text": "pixel_7_7 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_pixel_7_7_192_192",
+      "rule_type": "type",
+      "column": "pixel_7_7",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pixel_7_7 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_range_target_193_193",
+      "rule_type": "range",
+      "column": "target",
+      "params": {
+        "min": 0,
+        "max": 9
+      },
+      "rule_text": "target should be between 0 and 9",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_not_null_target_194_194",
+      "rule_type": "not_null",
+      "column": "target",
+      "params": {},
+      "rule_text": "target should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "digits_type_target_195_195",
+      "rule_type": "type",
+      "column": "target",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "target should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

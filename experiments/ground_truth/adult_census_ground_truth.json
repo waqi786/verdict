@@ -1,0 +1,393 @@
+{
+  "dataset": "adult_census",
+  "rules": [
+    {
+      "rule_id": "adult_census_range_age_001_001",
+      "rule_type": "range",
+      "column": "age",
+      "params": {
+        "min": 17,
+        "max": 90
+      },
+      "rule_text": "age should be between 17 and 90",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_age_002_002",
+      "rule_type": "not_null",
+      "column": "age",
+      "params": {},
+      "rule_text": "age should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_age_003_003",
+      "rule_type": "type",
+      "column": "age",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "age should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_workclass_004_004",
+      "rule_type": "type",
+      "column": "workclass",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "workclass should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_range_fnlwgt_005_005",
+      "rule_type": "range",
+      "column": "fnlwgt",
+      "params": {
+        "min": 12285,
+        "max": 1484705
+      },
+      "rule_text": "fnlwgt should be between 12285 and 1484705",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_fnlwgt_006_006",
+      "rule_type": "not_null",
+      "column": "fnlwgt",
+      "params": {},
+      "rule_text": "fnlwgt should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_fnlwgt_007_007",
+      "rule_type": "type",
+      "column": "fnlwgt",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "fnlwgt should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_education_008_008",
+      "rule_type": "not_null",
+      "column": "education",
+      "params": {},
+      "rule_text": "education should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_education_009_009",
+      "rule_type": "type",
+      "column": "education",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "education should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_range_education_num_010_010",
+      "rule_type": "range",
+      "column": "education_num",
+      "params": {
+        "min": 1,
+        "max": 16
+      },
+      "rule_text": "education_num should be between 1 and 16",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_education_num_011_011",
+      "rule_type": "not_null",
+      "column": "education_num",
+      "params": {},
+      "rule_text": "education_num should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_education_num_012_012",
+      "rule_type": "type",
+      "column": "education_num",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "education_num should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_marital_status_013_013",
+      "rule_type": "not_null",
+      "column": "marital_status",
+      "params": {},
+      "rule_text": "marital_status should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_marital_status_014_014",
+      "rule_type": "type",
+      "column": "marital_status",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "marital_status should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_occupation_015_015",
+      "rule_type": "type",
+      "column": "occupation",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "occupation should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_relationship_016_016",
+      "rule_type": "not_null",
+      "column": "relationship",
+      "params": {},
+      "rule_text": "relationship should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_relationship_017_017",
+      "rule_type": "type",
+      "column": "relationship",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "relationship should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_race_018_018",
+      "rule_type": "not_null",
+      "column": "race",
+      "params": {},
+      "rule_text": "race should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_race_019_019",
+      "rule_type": "type",
+      "column": "race",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "race should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_sex_020_020",
+      "rule_type": "not_null",
+      "column": "sex",
+      "params": {},
+      "rule_text": "sex should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_sex_021_021",
+      "rule_type": "type",
+      "column": "sex",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "sex should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_range_capital_gain_022_022",
+      "rule_type": "range",
+      "column": "capital_gain",
+      "params": {
+        "min": 0,
+        "max": 99999
+      },
+      "rule_text": "capital_gain should be between 0 and 99999",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_capital_gain_023_023",
+      "rule_type": "not_null",
+      "column": "capital_gain",
+      "params": {},
+      "rule_text": "capital_gain should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_capital_gain_024_024",
+      "rule_type": "type",
+      "column": "capital_gain",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "capital_gain should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_range_capital_loss_025_025",
+      "rule_type": "range",
+      "column": "capital_loss",
+      "params": {
+        "min": 0,
+        "max": 4356
+      },
+      "rule_text": "capital_loss should be between 0 and 4356",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_capital_loss_026_026",
+      "rule_type": "not_null",
+      "column": "capital_loss",
+      "params": {},
+      "rule_text": "capital_loss should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_capital_loss_027_027",
+      "rule_type": "type",
+      "column": "capital_loss",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "capital_loss should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_range_hours_per_week_028_028",
+      "rule_type": "range",
+      "column": "hours_per_week",
+      "params": {
+        "min": 1,
+        "max": 99
+      },
+      "rule_text": "hours_per_week should be between 1 and 99",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_hours_per_week_029_029",
+      "rule_type": "not_null",
+      "column": "hours_per_week",
+      "params": {},
+      "rule_text": "hours_per_week should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_hours_per_week_030_030",
+      "rule_type": "type",
+      "column": "hours_per_week",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "hours_per_week should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_native_country_031_031",
+      "rule_type": "not_null",
+      "column": "native_country",
+      "params": {},
+      "rule_text": "native_country should not be null",
+      "statistic_value": 0.982095144498019,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_native_country_032_032",
+      "rule_type": "type",
+      "column": "native_country",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "native_country should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_not_null_income_033_033",
+      "rule_type": "not_null",
+      "column": "income",
+      "params": {},
+      "rule_text": "income should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "adult_census_type_income_034_034",
+      "rule_type": "type",
+      "column": "income",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "income should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "dataset": "german_credit",
+  "rules": [
+    {
+      "rule_id": "german_credit_not_null_checking_status_001_001",
+      "rule_type": "not_null",
+      "column": "checking_status",
+      "params": {},
+      "rule_text": "checking_status should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_checking_status_002_002",
+      "rule_type": "type",
+      "column": "checking_status",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "checking_status should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_range_duration_003_003",
+      "rule_type": "range",
+      "column": "duration",
+      "params": {
+        "min": 4,
+        "max": 72
+      },
+      "rule_text": "duration should be between 4 and 72",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_duration_004_004",
+      "rule_type": "not_null",
+      "column": "duration",
+      "params": {},
+      "rule_text": "duration should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_duration_005_005",
+      "rule_type": "type",
+      "column": "duration",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "duration should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_credit_history_006_006",
+      "rule_type": "not_null",
+      "column": "credit_history",
+      "params": {},
+      "rule_text": "credit_history should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_credit_history_007_007",
+      "rule_type": "type",
+      "column": "credit_history",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "credit_history should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_purpose_008_008",
+      "rule_type": "not_null",
+      "column": "purpose",
+      "params": {},
+      "rule_text": "purpose should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_purpose_009_009",
+      "rule_type": "type",
+      "column": "purpose",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "purpose should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_range_credit_amount_010_010",
+      "rule_type": "range",
+      "column": "credit_amount",
+      "params": {
+        "min": 250,
+        "max": 18424
+      },
+      "rule_text": "credit_amount should be between 250 and 18424",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_credit_amount_011_011",
+      "rule_type": "not_null",
+      "column": "credit_amount",
+      "params": {},
+      "rule_text": "credit_amount should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_credit_amount_012_012",
+      "rule_type": "type",
+      "column": "credit_amount",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "credit_amount should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_savings_status_013_013",
+      "rule_type": "not_null",
+      "column": "savings_status",
+      "params": {},
+      "rule_text": "savings_status should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_savings_status_014_014",
+      "rule_type": "type",
+      "column": "savings_status",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "savings_status should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_employment_015_015",
+      "rule_type": "not_null",
+      "column": "employment",
+      "params": {},
+      "rule_text": "employment should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_employment_016_016",
+      "rule_type": "type",
+      "column": "employment",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "employment should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_range_installment_rate_017_017",
+      "rule_type": "range",
+      "column": "installment_rate",
+      "params": {
+        "min": 1,
+        "max": 4
+      },
+      "rule_text": "installment_rate should be between 1 and 4",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_installment_rate_018_018",
+      "rule_type": "not_null",
+      "column": "installment_rate",
+      "params": {},
+      "rule_text": "installment_rate should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_installment_rate_019_019",
+      "rule_type": "type",
+      "column": "installment_rate",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "installment_rate should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_personal_status_sex_020_020",
+      "rule_type": "not_null",
+      "column": "personal_status_sex",
+      "params": {},
+      "rule_text": "personal_status_sex should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_personal_status_sex_021_021",
+      "rule_type": "type",
+      "column": "personal_status_sex",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "personal_status_sex should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_other_debtors_022_022",
+      "rule_type": "not_null",
+      "column": "other_debtors",
+      "params": {},
+      "rule_text": "other_debtors should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_other_debtors_023_023",
+      "rule_type": "type",
+      "column": "other_debtors",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "other_debtors should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_range_residence_since_024_024",
+      "rule_type": "range",
+      "column": "residence_since",
+      "params": {
+        "min": 1,
+        "max": 4
+      },
+      "rule_text": "residence_since should be between 1 and 4",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_residence_since_025_025",
+      "rule_type": "not_null",
+      "column": "residence_since",
+      "params": {},
+      "rule_text": "residence_since should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_residence_since_026_026",
+      "rule_type": "type",
+      "column": "residence_since",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "residence_since should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_property_027_027",
+      "rule_type": "not_null",
+      "column": "property",
+      "params": {},
+      "rule_text": "property should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_property_028_028",
+      "rule_type": "type",
+      "column": "property",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "property should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_range_age_029_029",
+      "rule_type": "range",
+      "column": "age",
+      "params": {
+        "min": 19,
+        "max": 75
+      },
+      "rule_text": "age should be between 19 and 75",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_age_030_030",
+      "rule_type": "not_null",
+      "column": "age",
+      "params": {},
+      "rule_text": "age should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_age_031_031",
+      "rule_type": "type",
+      "column": "age",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "age should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_other_installment_plans_032_032",
+      "rule_type": "not_null",
+      "column": "other_installment_plans",
+      "params": {},
+      "rule_text": "other_installment_plans should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_other_installment_plans_033_033",
+      "rule_type": "type",
+      "column": "other_installment_plans",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "other_installment_plans should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_housing_034_034",
+      "rule_type": "not_null",
+      "column": "housing",
+      "params": {},
+      "rule_text": "housing should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_housing_035_035",
+      "rule_type": "type",
+      "column": "housing",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "housing should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_range_existing_credits_036_036",
+      "rule_type": "range",
+      "column": "existing_credits",
+      "params": {
+        "min": 1,
+        "max": 4
+      },
+      "rule_text": "existing_credits should be between 1 and 4",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_existing_credits_037_037",
+      "rule_type": "not_null",
+      "column": "existing_credits",
+      "params": {},
+      "rule_text": "existing_credits should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_existing_credits_038_038",
+      "rule_type": "type",
+      "column": "existing_credits",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "existing_credits should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_job_039_039",
+      "rule_type": "not_null",
+      "column": "job",
+      "params": {},
+      "rule_text": "job should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_job_040_040",
+      "rule_type": "type",
+      "column": "job",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "job should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_range_people_liable_041_041",
+      "rule_type": "range",
+      "column": "people_liable",
+      "params": {
+        "min": 1,
+        "max": 2
+      },
+      "rule_text": "people_liable should be between 1 and 2",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_people_liable_042_042",
+      "rule_type": "not_null",
+      "column": "people_liable",
+      "params": {},
+      "rule_text": "people_liable should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_people_liable_043_043",
+      "rule_type": "type",
+      "column": "people_liable",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "people_liable should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_telephone_044_044",
+      "rule_type": "not_null",
+      "column": "telephone",
+      "params": {},
+      "rule_text": "telephone should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_telephone_045_045",
+      "rule_type": "type",
+      "column": "telephone",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "telephone should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_regex_telephone_046_046",
+      "rule_type": "regex",
+      "column": "telephone",
+      "params": {
+        "pattern": "^[\\d\\-\\+\\(\\)\\s]{7,}$"
+      },
+      "rule_text": "telephone should match phone pattern",
+      "statistic_value": 0.95,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_foreign_worker_047_047",
+      "rule_type": "not_null",
+      "column": "foreign_worker",
+      "params": {},
+      "rule_text": "foreign_worker should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_foreign_worker_048_048",
+      "rule_type": "type",
+      "column": "foreign_worker",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "foreign_worker should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_range_target_049_049",
+      "rule_type": "range",
+      "column": "target",
+      "params": {
+        "min": 1,
+        "max": 2
+      },
+      "rule_text": "target should be between 1 and 2",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_not_null_target_050_050",
+      "rule_type": "not_null",
+      "column": "target",
+      "params": {},
+      "rule_text": "target should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "german_credit_type_target_051_051",
+      "rule_type": "type",
+      "column": "target",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "target should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "dataset": "diabetes",
+  "rules": [
+    {
+      "rule_id": "diabetes_range_age_001_001",
+      "rule_type": "range",
+      "column": "age",
+      "params": {
+        "min": -0.1072256316073538,
+        "max": 0.11072667545381144
+      },
+      "rule_text": "age should be between -0.1072256316073538 and 0.11072667545381144",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_age_002_002",
+      "rule_type": "not_null",
+      "column": "age",
+      "params": {},
+      "rule_text": "age should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_age_003_003",
+      "rule_type": "type",
+      "column": "age",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "age should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_sex_004_004",
+      "rule_type": "range",
+      "column": "sex",
+      "params": {
+        "min": -0.044641636506989144,
+        "max": 0.05068011873981862
+      },
+      "rule_text": "sex should be between -0.044641636506989144 and 0.05068011873981862",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_sex_005_005",
+      "rule_type": "not_null",
+      "column": "sex",
+      "params": {},
+      "rule_text": "sex should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_sex_006_006",
+      "rule_type": "type",
+      "column": "sex",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "sex should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_bmi_007_007",
+      "rule_type": "range",
+      "column": "bmi",
+      "params": {
+        "min": -0.09027529589850945,
+        "max": 0.17055522598064407
+      },
+      "rule_text": "bmi should be between -0.09027529589850945 and 0.17055522598064407",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_bmi_008_008",
+      "rule_type": "not_null",
+      "column": "bmi",
+      "params": {},
+      "rule_text": "bmi should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_bmi_009_009",
+      "rule_type": "type",
+      "column": "bmi",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "bmi should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_bp_010_010",
+      "rule_type": "range",
+      "column": "bp",
+      "params": {
+        "min": -0.11239880254408448,
+        "max": 0.13204361674121307
+      },
+      "rule_text": "bp should be between -0.11239880254408448 and 0.13204361674121307",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_bp_011_011",
+      "rule_type": "not_null",
+      "column": "bp",
+      "params": {},
+      "rule_text": "bp should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_bp_012_012",
+      "rule_type": "type",
+      "column": "bp",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "bp should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_s1_013_013",
+      "rule_type": "range",
+      "column": "s1",
+      "params": {
+        "min": -0.12678066991651324,
+        "max": 0.15391371315651542
+      },
+      "rule_text": "s1 should be between -0.12678066991651324 and 0.15391371315651542",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_s1_014_014",
+      "rule_type": "not_null",
+      "column": "s1",
+      "params": {},
+      "rule_text": "s1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_s1_015_015",
+      "rule_type": "type",
+      "column": "s1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "s1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_s2_016_016",
+      "rule_type": "range",
+      "column": "s2",
+      "params": {
+        "min": -0.11561306597939897,
+        "max": 0.19878798965729408
+      },
+      "rule_text": "s2 should be between -0.11561306597939897 and 0.19878798965729408",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_s2_017_017",
+      "rule_type": "not_null",
+      "column": "s2",
+      "params": {},
+      "rule_text": "s2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_s2_018_018",
+      "rule_type": "type",
+      "column": "s2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "s2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_s3_019_019",
+      "rule_type": "range",
+      "column": "s3",
+      "params": {
+        "min": -0.10230705051741597,
+        "max": 0.18117906039727852
+      },
+      "rule_text": "s3 should be between -0.10230705051741597 and 0.18117906039727852",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_s3_020_020",
+      "rule_type": "not_null",
+      "column": "s3",
+      "params": {},
+      "rule_text": "s3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_s3_021_021",
+      "rule_type": "type",
+      "column": "s3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "s3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_s4_022_022",
+      "rule_type": "range",
+      "column": "s4",
+      "params": {
+        "min": -0.0763945037500033,
+        "max": 0.18523444326019867
+      },
+      "rule_text": "s4 should be between -0.0763945037500033 and 0.18523444326019867",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_s4_023_023",
+      "rule_type": "not_null",
+      "column": "s4",
+      "params": {},
+      "rule_text": "s4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_s4_024_024",
+      "rule_type": "type",
+      "column": "s4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "s4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_s5_025_025",
+      "rule_type": "range",
+      "column": "s5",
+      "params": {
+        "min": -0.12609712083330468,
+        "max": 0.13359728192191356
+      },
+      "rule_text": "s5 should be between -0.12609712083330468 and 0.13359728192191356",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_s5_026_026",
+      "rule_type": "not_null",
+      "column": "s5",
+      "params": {},
+      "rule_text": "s5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_s5_027_027",
+      "rule_type": "type",
+      "column": "s5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "s5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_s6_028_028",
+      "rule_type": "range",
+      "column": "s6",
+      "params": {
+        "min": -0.13776722569000302,
+        "max": 0.13561183068907107
+      },
+      "rule_text": "s6 should be between -0.13776722569000302 and 0.13561183068907107",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_s6_029_029",
+      "rule_type": "not_null",
+      "column": "s6",
+      "params": {},
+      "rule_text": "s6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_s6_030_030",
+      "rule_type": "type",
+      "column": "s6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "s6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_range_target_031_031",
+      "rule_type": "range",
+      "column": "target",
+      "params": {
+        "min": 25.0,
+        "max": 346.0
+      },
+      "rule_text": "target should be between 25.0 and 346.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_not_null_target_032_032",
+      "rule_type": "not_null",
+      "column": "target",
+      "params": {},
+      "rule_text": "target should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "diabetes_type_target_033_033",
+      "rule_type": "type",
+      "column": "target",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "target should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

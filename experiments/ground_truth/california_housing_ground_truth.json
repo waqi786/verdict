@@ -1,0 +1,320 @@
+{
+  "dataset": "california_housing",
+  "rules": [
+    {
+      "rule_id": "california_housing_range_medinc_001_001",
+      "rule_type": "range",
+      "column": "MedInc",
+      "params": {
+        "min": 0.4999,
+        "max": 15.0001
+      },
+      "rule_text": "MedInc should be between 0.4999 and 15.0001",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_not_null_medinc_002_002",
+      "rule_type": "not_null",
+      "column": "MedInc",
+      "params": {},
+      "rule_text": "MedInc should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_type_medinc_003_003",
+      "rule_type": "type",
+      "column": "MedInc",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "MedInc should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_range_houseage_004_004",
+      "rule_type": "range",
+      "column": "HouseAge",
+      "params": {
+        "min": 1.0,
+        "max": 52.0
+      },
+      "rule_text": "HouseAge should be between 1.0 and 52.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_not_null_houseage_005_005",
+      "rule_type": "not_null",
+      "column": "HouseAge",
+      "params": {},
+      "rule_text": "HouseAge should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_type_houseage_006_006",
+      "rule_type": "type",
+      "column": "HouseAge",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "HouseAge should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_range_averooms_007_007",
+      "rule_type": "range",
+      "column": "AveRooms",
+      "params": {
+        "min": 0.8461538461538461,
+        "max": 141.9090909090909
+      },
+      "rule_text": "AveRooms should be between 0.8461538461538461 and 141.9090909090909",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_not_null_averooms_008_008",
+      "rule_type": "not_null",
+      "column": "AveRooms",
+      "params": {},
+      "rule_text": "AveRooms should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_type_averooms_009_009",
+      "rule_type": "type",
+      "column": "AveRooms",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "AveRooms should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_range_avebedrms_010_010",
+      "rule_type": "range",
+      "column": "AveBedrms",
+      "params": {
+        "min": 0.3333333333333333,
+        "max": 34.06666666666667
+      },
+      "rule_text": "AveBedrms should be between 0.3333333333333333 and 34.06666666666667",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_not_null_avebedrms_011_011",
+      "rule_type": "not_null",
+      "column": "AveBedrms",
+      "params": {},
+      "rule_text": "AveBedrms should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_type_avebedrms_012_012",
+      "rule_type": "type",
+      "column": "AveBedrms",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "AveBedrms should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_range_population_013_013",
+      "rule_type": "range",
+      "column": "Population",
+      "params": {
+        "min": 3.0,
+        "max": 35682.0
+      },
+      "rule_text": "Population should be between 3.0 and 35682.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_not_null_population_014_014",
+      "rule_type": "not_null",
+      "column": "Population",
+      "params": {},
+      "rule_text": "Population should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_type_population_015_015",
+      "rule_type": "type",
+      "column": "Population",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Population should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_range_aveoccup_016_016",
+      "rule_type": "range",
+      "column": "AveOccup",
+      "params": {
+        "min": 0.6923076923076923,
+        "max": 1243.3333333333333
+      },
+      "rule_text": "AveOccup should be between 0.6923076923076923 and 1243.3333333333333",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_not_null_aveoccup_017_017",
+      "rule_type": "not_null",
+      "column": "AveOccup",
+      "params": {},
+      "rule_text": "AveOccup should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_type_aveoccup_018_018",
+      "rule_type": "type",
+      "column": "AveOccup",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "AveOccup should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_range_latitude_019_019",
+      "rule_type": "range",
+      "column": "Latitude",
+      "params": {
+        "min": 32.54,
+        "max": 41.95
+      },
+      "rule_text": "Latitude should be between 32.54 and 41.95",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_not_null_latitude_020_020",
+      "rule_type": "not_null",
+      "column": "Latitude",
+      "params": {},
+      "rule_text": "Latitude should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_type_latitude_021_021",
+      "rule_type": "type",
+      "column": "Latitude",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Latitude should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_range_longitude_022_022",
+      "rule_type": "range",
+      "column": "Longitude",
+      "params": {
+        "min": -124.35,
+        "max": -114.31
+      },
+      "rule_text": "Longitude should be between -124.35 and -114.31",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_not_null_longitude_023_023",
+      "rule_type": "not_null",
+      "column": "Longitude",
+      "params": {},
+      "rule_text": "Longitude should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_type_longitude_024_024",
+      "rule_type": "type",
+      "column": "Longitude",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Longitude should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_range_medhouseval_025_025",
+      "rule_type": "range",
+      "column": "MedHouseVal",
+      "params": {
+        "min": 0.14999,
+        "max": 5.00001
+      },
+      "rule_text": "MedHouseVal should be between 0.14999 and 5.00001",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_not_null_medhouseval_026_026",
+      "rule_type": "not_null",
+      "column": "MedHouseVal",
+      "params": {},
+      "rule_text": "MedHouseVal should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "california_housing_type_medhouseval_027_027",
+      "rule_type": "type",
+      "column": "MedHouseVal",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "MedHouseVal should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

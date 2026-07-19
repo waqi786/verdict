@@ -1,0 +1,511 @@
+{
+  "dataset": "mushroom",
+  "rules": [
+    {
+      "rule_id": "mushroom_not_null_class_001_001",
+      "rule_type": "not_null",
+      "column": "class",
+      "params": {},
+      "rule_text": "class should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_class_002_002",
+      "rule_type": "type",
+      "column": "class",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "class should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_cap_shape_003_003",
+      "rule_type": "not_null",
+      "column": "cap_shape",
+      "params": {},
+      "rule_text": "cap_shape should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_cap_shape_004_004",
+      "rule_type": "type",
+      "column": "cap_shape",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "cap_shape should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_cap_surface_005_005",
+      "rule_type": "not_null",
+      "column": "cap_surface",
+      "params": {},
+      "rule_text": "cap_surface should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_cap_surface_006_006",
+      "rule_type": "type",
+      "column": "cap_surface",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "cap_surface should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_cap_color_007_007",
+      "rule_type": "not_null",
+      "column": "cap_color",
+      "params": {},
+      "rule_text": "cap_color should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_cap_color_008_008",
+      "rule_type": "type",
+      "column": "cap_color",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "cap_color should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_bruises_009_009",
+      "rule_type": "not_null",
+      "column": "bruises",
+      "params": {},
+      "rule_text": "bruises should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_bruises_010_010",
+      "rule_type": "type",
+      "column": "bruises",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "bruises should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_odor_011_011",
+      "rule_type": "not_null",
+      "column": "odor",
+      "params": {},
+      "rule_text": "odor should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_odor_012_012",
+      "rule_type": "type",
+      "column": "odor",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "odor should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_gill_attachment_013_013",
+      "rule_type": "not_null",
+      "column": "gill_attachment",
+      "params": {},
+      "rule_text": "gill_attachment should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_gill_attachment_014_014",
+      "rule_type": "type",
+      "column": "gill_attachment",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "gill_attachment should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_gill_spacing_015_015",
+      "rule_type": "not_null",
+      "column": "gill_spacing",
+      "params": {},
+      "rule_text": "gill_spacing should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_gill_spacing_016_016",
+      "rule_type": "type",
+      "column": "gill_spacing",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "gill_spacing should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_gill_size_017_017",
+      "rule_type": "not_null",
+      "column": "gill_size",
+      "params": {},
+      "rule_text": "gill_size should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_gill_size_018_018",
+      "rule_type": "type",
+      "column": "gill_size",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "gill_size should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_gill_color_019_019",
+      "rule_type": "not_null",
+      "column": "gill_color",
+      "params": {},
+      "rule_text": "gill_color should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_gill_color_020_020",
+      "rule_type": "type",
+      "column": "gill_color",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "gill_color should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_stalk_shape_021_021",
+      "rule_type": "not_null",
+      "column": "stalk_shape",
+      "params": {},
+      "rule_text": "stalk_shape should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_stalk_shape_022_022",
+      "rule_type": "type",
+      "column": "stalk_shape",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "stalk_shape should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_stalk_root_023_023",
+      "rule_type": "not_null",
+      "column": "stalk_root",
+      "params": {},
+      "rule_text": "stalk_root should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_stalk_root_024_024",
+      "rule_type": "type",
+      "column": "stalk_root",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "stalk_root should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_stalk_surface_above_ring_025_025",
+      "rule_type": "not_null",
+      "column": "stalk_surface_above_ring",
+      "params": {},
+      "rule_text": "stalk_surface_above_ring should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_stalk_surface_above_ring_026_026",
+      "rule_type": "type",
+      "column": "stalk_surface_above_ring",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "stalk_surface_above_ring should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_stalk_surface_below_ring_027_027",
+      "rule_type": "not_null",
+      "column": "stalk_surface_below_ring",
+      "params": {},
+      "rule_text": "stalk_surface_below_ring should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_stalk_surface_below_ring_028_028",
+      "rule_type": "type",
+      "column": "stalk_surface_below_ring",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "stalk_surface_below_ring should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_stalk_color_above_ring_029_029",
+      "rule_type": "not_null",
+      "column": "stalk_color_above_ring",
+      "params": {},
+      "rule_text": "stalk_color_above_ring should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_stalk_color_above_ring_030_030",
+      "rule_type": "type",
+      "column": "stalk_color_above_ring",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "stalk_color_above_ring should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_stalk_color_below_ring_031_031",
+      "rule_type": "not_null",
+      "column": "stalk_color_below_ring",
+      "params": {},
+      "rule_text": "stalk_color_below_ring should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_stalk_color_below_ring_032_032",
+      "rule_type": "type",
+      "column": "stalk_color_below_ring",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "stalk_color_below_ring should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_veil_type_033_033",
+      "rule_type": "not_null",
+      "column": "veil_type",
+      "params": {},
+      "rule_text": "veil_type should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_veil_type_034_034",
+      "rule_type": "type",
+      "column": "veil_type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "veil_type should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_veil_color_035_035",
+      "rule_type": "not_null",
+      "column": "veil_color",
+      "params": {},
+      "rule_text": "veil_color should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_veil_color_036_036",
+      "rule_type": "type",
+      "column": "veil_color",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "veil_color should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_ring_number_037_037",
+      "rule_type": "not_null",
+      "column": "ring_number",
+      "params": {},
+      "rule_text": "ring_number should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_ring_number_038_038",
+      "rule_type": "type",
+      "column": "ring_number",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "ring_number should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_ring_type_039_039",
+      "rule_type": "not_null",
+      "column": "ring_type",
+      "params": {},
+      "rule_text": "ring_type should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_ring_type_040_040",
+      "rule_type": "type",
+      "column": "ring_type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "ring_type should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_spore_print_color_041_041",
+      "rule_type": "not_null",
+      "column": "spore_print_color",
+      "params": {},
+      "rule_text": "spore_print_color should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_spore_print_color_042_042",
+      "rule_type": "type",
+      "column": "spore_print_color",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "spore_print_color should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_population_043_043",
+      "rule_type": "not_null",
+      "column": "population",
+      "params": {},
+      "rule_text": "population should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_population_044_044",
+      "rule_type": "type",
+      "column": "population",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "population should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_not_null_habitat_045_045",
+      "rule_type": "not_null",
+      "column": "habitat",
+      "params": {},
+      "rule_text": "habitat should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "mushroom_type_habitat_046_046",
+      "rule_type": "type",
+      "column": "habitat",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "habitat should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

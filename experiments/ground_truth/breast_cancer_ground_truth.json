@@ -1,0 +1,1090 @@
+{
+  "dataset": "breast_cancer",
+  "rules": [
+    {
+      "rule_id": "breast_cancer_range_mean_radius_001_001",
+      "rule_type": "range",
+      "column": "mean_radius",
+      "params": {
+        "min": 6.981,
+        "max": 28.11
+      },
+      "rule_text": "mean_radius should be between 6.981 and 28.11",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_radius_002_002",
+      "rule_type": "not_null",
+      "column": "mean_radius",
+      "params": {},
+      "rule_text": "mean_radius should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_radius_003_003",
+      "rule_type": "type",
+      "column": "mean_radius",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_radius should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_mean_texture_004_004",
+      "rule_type": "range",
+      "column": "mean_texture",
+      "params": {
+        "min": 9.71,
+        "max": 39.28
+      },
+      "rule_text": "mean_texture should be between 9.71 and 39.28",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_texture_005_005",
+      "rule_type": "not_null",
+      "column": "mean_texture",
+      "params": {},
+      "rule_text": "mean_texture should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_texture_006_006",
+      "rule_type": "type",
+      "column": "mean_texture",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_texture should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_mean_perimeter_007_007",
+      "rule_type": "range",
+      "column": "mean_perimeter",
+      "params": {
+        "min": 43.79,
+        "max": 188.5
+      },
+      "rule_text": "mean_perimeter should be between 43.79 and 188.5",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_perimeter_008_008",
+      "rule_type": "not_null",
+      "column": "mean_perimeter",
+      "params": {},
+      "rule_text": "mean_perimeter should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_perimeter_009_009",
+      "rule_type": "type",
+      "column": "mean_perimeter",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_perimeter should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_mean_area_010_010",
+      "rule_type": "range",
+      "column": "mean_area",
+      "params": {
+        "min": 143.5,
+        "max": 2501.0
+      },
+      "rule_text": "mean_area should be between 143.5 and 2501.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_area_011_011",
+      "rule_type": "not_null",
+      "column": "mean_area",
+      "params": {},
+      "rule_text": "mean_area should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_area_012_012",
+      "rule_type": "type",
+      "column": "mean_area",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_area should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_mean_smoothness_013_013",
+      "rule_type": "range",
+      "column": "mean_smoothness",
+      "params": {
+        "min": 0.05263,
+        "max": 0.1634
+      },
+      "rule_text": "mean_smoothness should be between 0.05263 and 0.1634",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_smoothness_014_014",
+      "rule_type": "not_null",
+      "column": "mean_smoothness",
+      "params": {},
+      "rule_text": "mean_smoothness should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_smoothness_015_015",
+      "rule_type": "type",
+      "column": "mean_smoothness",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_smoothness should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_mean_compactness_016_016",
+      "rule_type": "range",
+      "column": "mean_compactness",
+      "params": {
+        "min": 0.01938,
+        "max": 0.3454
+      },
+      "rule_text": "mean_compactness should be between 0.01938 and 0.3454",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_compactness_017_017",
+      "rule_type": "not_null",
+      "column": "mean_compactness",
+      "params": {},
+      "rule_text": "mean_compactness should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_compactness_018_018",
+      "rule_type": "type",
+      "column": "mean_compactness",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_compactness should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_mean_concavity_019_019",
+      "rule_type": "range",
+      "column": "mean_concavity",
+      "params": {
+        "min": 0.0,
+        "max": 0.4268
+      },
+      "rule_text": "mean_concavity should be between 0.0 and 0.4268",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_concavity_020_020",
+      "rule_type": "not_null",
+      "column": "mean_concavity",
+      "params": {},
+      "rule_text": "mean_concavity should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_concavity_021_021",
+      "rule_type": "type",
+      "column": "mean_concavity",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_concavity should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_mean_concave_points_022_022",
+      "rule_type": "range",
+      "column": "mean_concave_points",
+      "params": {
+        "min": 0.0,
+        "max": 0.2012
+      },
+      "rule_text": "mean_concave_points should be between 0.0 and 0.2012",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_concave_points_023_023",
+      "rule_type": "not_null",
+      "column": "mean_concave_points",
+      "params": {},
+      "rule_text": "mean_concave_points should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_concave_points_024_024",
+      "rule_type": "type",
+      "column": "mean_concave_points",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_concave_points should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_mean_symmetry_025_025",
+      "rule_type": "range",
+      "column": "mean_symmetry",
+      "params": {
+        "min": 0.106,
+        "max": 0.304
+      },
+      "rule_text": "mean_symmetry should be between 0.106 and 0.304",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_symmetry_026_026",
+      "rule_type": "not_null",
+      "column": "mean_symmetry",
+      "params": {},
+      "rule_text": "mean_symmetry should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_symmetry_027_027",
+      "rule_type": "type",
+      "column": "mean_symmetry",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_symmetry should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_mean_fractal_dimension_028_028",
+      "rule_type": "range",
+      "column": "mean_fractal_dimension",
+      "params": {
+        "min": 0.04996,
+        "max": 0.09744
+      },
+      "rule_text": "mean_fractal_dimension should be between 0.04996 and 0.09744",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_mean_fractal_dimension_029_029",
+      "rule_type": "not_null",
+      "column": "mean_fractal_dimension",
+      "params": {},
+      "rule_text": "mean_fractal_dimension should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_mean_fractal_dimension_030_030",
+      "rule_type": "type",
+      "column": "mean_fractal_dimension",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mean_fractal_dimension should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_radius_error_031_031",
+      "rule_type": "range",
+      "column": "radius_error",
+      "params": {
+        "min": 0.1115,
+        "max": 2.873
+      },
+      "rule_text": "radius_error should be between 0.1115 and 2.873",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_radius_error_032_032",
+      "rule_type": "not_null",
+      "column": "radius_error",
+      "params": {},
+      "rule_text": "radius_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_radius_error_033_033",
+      "rule_type": "type",
+      "column": "radius_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "radius_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_texture_error_034_034",
+      "rule_type": "range",
+      "column": "texture_error",
+      "params": {
+        "min": 0.3602,
+        "max": 4.885
+      },
+      "rule_text": "texture_error should be between 0.3602 and 4.885",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_texture_error_035_035",
+      "rule_type": "not_null",
+      "column": "texture_error",
+      "params": {},
+      "rule_text": "texture_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_texture_error_036_036",
+      "rule_type": "type",
+      "column": "texture_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "texture_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_perimeter_error_037_037",
+      "rule_type": "range",
+      "column": "perimeter_error",
+      "params": {
+        "min": 0.757,
+        "max": 21.98
+      },
+      "rule_text": "perimeter_error should be between 0.757 and 21.98",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_perimeter_error_038_038",
+      "rule_type": "not_null",
+      "column": "perimeter_error",
+      "params": {},
+      "rule_text": "perimeter_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_perimeter_error_039_039",
+      "rule_type": "type",
+      "column": "perimeter_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "perimeter_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_area_error_040_040",
+      "rule_type": "range",
+      "column": "area_error",
+      "params": {
+        "min": 6.802,
+        "max": 542.2
+      },
+      "rule_text": "area_error should be between 6.802 and 542.2",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_area_error_041_041",
+      "rule_type": "not_null",
+      "column": "area_error",
+      "params": {},
+      "rule_text": "area_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_area_error_042_042",
+      "rule_type": "type",
+      "column": "area_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "area_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_smoothness_error_043_043",
+      "rule_type": "range",
+      "column": "smoothness_error",
+      "params": {
+        "min": 0.001713,
+        "max": 0.03113
+      },
+      "rule_text": "smoothness_error should be between 0.001713 and 0.03113",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_smoothness_error_044_044",
+      "rule_type": "not_null",
+      "column": "smoothness_error",
+      "params": {},
+      "rule_text": "smoothness_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_smoothness_error_045_045",
+      "rule_type": "type",
+      "column": "smoothness_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "smoothness_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_compactness_error_046_046",
+      "rule_type": "range",
+      "column": "compactness_error",
+      "params": {
+        "min": 0.002252,
+        "max": 0.1354
+      },
+      "rule_text": "compactness_error should be between 0.002252 and 0.1354",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_compactness_error_047_047",
+      "rule_type": "not_null",
+      "column": "compactness_error",
+      "params": {},
+      "rule_text": "compactness_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_compactness_error_048_048",
+      "rule_type": "type",
+      "column": "compactness_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "compactness_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_concavity_error_049_049",
+      "rule_type": "range",
+      "column": "concavity_error",
+      "params": {
+        "min": 0.0,
+        "max": 0.396
+      },
+      "rule_text": "concavity_error should be between 0.0 and 0.396",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_concavity_error_050_050",
+      "rule_type": "not_null",
+      "column": "concavity_error",
+      "params": {},
+      "rule_text": "concavity_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_concavity_error_051_051",
+      "rule_type": "type",
+      "column": "concavity_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "concavity_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_concave_points_error_052_052",
+      "rule_type": "range",
+      "column": "concave_points_error",
+      "params": {
+        "min": 0.0,
+        "max": 0.05279
+      },
+      "rule_text": "concave_points_error should be between 0.0 and 0.05279",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_concave_points_error_053_053",
+      "rule_type": "not_null",
+      "column": "concave_points_error",
+      "params": {},
+      "rule_text": "concave_points_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_concave_points_error_054_054",
+      "rule_type": "type",
+      "column": "concave_points_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "concave_points_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_symmetry_error_055_055",
+      "rule_type": "range",
+      "column": "symmetry_error",
+      "params": {
+        "min": 0.007882,
+        "max": 0.07895
+      },
+      "rule_text": "symmetry_error should be between 0.007882 and 0.07895",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_symmetry_error_056_056",
+      "rule_type": "not_null",
+      "column": "symmetry_error",
+      "params": {},
+      "rule_text": "symmetry_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_symmetry_error_057_057",
+      "rule_type": "type",
+      "column": "symmetry_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "symmetry_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_fractal_dimension_error_058_058",
+      "rule_type": "range",
+      "column": "fractal_dimension_error",
+      "params": {
+        "min": 0.0008948,
+        "max": 0.02984
+      },
+      "rule_text": "fractal_dimension_error should be between 0.0008948 and 0.02984",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_fractal_dimension_error_059_059",
+      "rule_type": "not_null",
+      "column": "fractal_dimension_error",
+      "params": {},
+      "rule_text": "fractal_dimension_error should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_fractal_dimension_error_060_060",
+      "rule_type": "type",
+      "column": "fractal_dimension_error",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "fractal_dimension_error should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_radius_061_061",
+      "rule_type": "range",
+      "column": "worst_radius",
+      "params": {
+        "min": 7.93,
+        "max": 36.04
+      },
+      "rule_text": "worst_radius should be between 7.93 and 36.04",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_radius_062_062",
+      "rule_type": "not_null",
+      "column": "worst_radius",
+      "params": {},
+      "rule_text": "worst_radius should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_radius_063_063",
+      "rule_type": "type",
+      "column": "worst_radius",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_radius should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_texture_064_064",
+      "rule_type": "range",
+      "column": "worst_texture",
+      "params": {
+        "min": 12.02,
+        "max": 49.54
+      },
+      "rule_text": "worst_texture should be between 12.02 and 49.54",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_texture_065_065",
+      "rule_type": "not_null",
+      "column": "worst_texture",
+      "params": {},
+      "rule_text": "worst_texture should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_texture_066_066",
+      "rule_type": "type",
+      "column": "worst_texture",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_texture should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_perimeter_067_067",
+      "rule_type": "range",
+      "column": "worst_perimeter",
+      "params": {
+        "min": 50.41,
+        "max": 251.2
+      },
+      "rule_text": "worst_perimeter should be between 50.41 and 251.2",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_perimeter_068_068",
+      "rule_type": "not_null",
+      "column": "worst_perimeter",
+      "params": {},
+      "rule_text": "worst_perimeter should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_perimeter_069_069",
+      "rule_type": "type",
+      "column": "worst_perimeter",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_perimeter should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_area_070_070",
+      "rule_type": "range",
+      "column": "worst_area",
+      "params": {
+        "min": 185.2,
+        "max": 4254.0
+      },
+      "rule_text": "worst_area should be between 185.2 and 4254.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_area_071_071",
+      "rule_type": "not_null",
+      "column": "worst_area",
+      "params": {},
+      "rule_text": "worst_area should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_area_072_072",
+      "rule_type": "type",
+      "column": "worst_area",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_area should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_smoothness_073_073",
+      "rule_type": "range",
+      "column": "worst_smoothness",
+      "params": {
+        "min": 0.07117,
+        "max": 0.2226
+      },
+      "rule_text": "worst_smoothness should be between 0.07117 and 0.2226",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_smoothness_074_074",
+      "rule_type": "not_null",
+      "column": "worst_smoothness",
+      "params": {},
+      "rule_text": "worst_smoothness should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_smoothness_075_075",
+      "rule_type": "type",
+      "column": "worst_smoothness",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_smoothness should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_compactness_076_076",
+      "rule_type": "range",
+      "column": "worst_compactness",
+      "params": {
+        "min": 0.02729,
+        "max": 1.058
+      },
+      "rule_text": "worst_compactness should be between 0.02729 and 1.058",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_compactness_077_077",
+      "rule_type": "not_null",
+      "column": "worst_compactness",
+      "params": {},
+      "rule_text": "worst_compactness should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_compactness_078_078",
+      "rule_type": "type",
+      "column": "worst_compactness",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_compactness should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_concavity_079_079",
+      "rule_type": "range",
+      "column": "worst_concavity",
+      "params": {
+        "min": 0.0,
+        "max": 1.252
+      },
+      "rule_text": "worst_concavity should be between 0.0 and 1.252",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_concavity_080_080",
+      "rule_type": "not_null",
+      "column": "worst_concavity",
+      "params": {},
+      "rule_text": "worst_concavity should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_concavity_081_081",
+      "rule_type": "type",
+      "column": "worst_concavity",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_concavity should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_concave_points_082_082",
+      "rule_type": "range",
+      "column": "worst_concave_points",
+      "params": {
+        "min": 0.0,
+        "max": 0.291
+      },
+      "rule_text": "worst_concave_points should be between 0.0 and 0.291",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_concave_points_083_083",
+      "rule_type": "not_null",
+      "column": "worst_concave_points",
+      "params": {},
+      "rule_text": "worst_concave_points should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_concave_points_084_084",
+      "rule_type": "type",
+      "column": "worst_concave_points",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_concave_points should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_symmetry_085_085",
+      "rule_type": "range",
+      "column": "worst_symmetry",
+      "params": {
+        "min": 0.1565,
+        "max": 0.6638
+      },
+      "rule_text": "worst_symmetry should be between 0.1565 and 0.6638",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_symmetry_086_086",
+      "rule_type": "not_null",
+      "column": "worst_symmetry",
+      "params": {},
+      "rule_text": "worst_symmetry should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_symmetry_087_087",
+      "rule_type": "type",
+      "column": "worst_symmetry",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_symmetry should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_worst_fractal_dimension_088_088",
+      "rule_type": "range",
+      "column": "worst_fractal_dimension",
+      "params": {
+        "min": 0.05504,
+        "max": 0.2075
+      },
+      "rule_text": "worst_fractal_dimension should be between 0.05504 and 0.2075",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_worst_fractal_dimension_089_089",
+      "rule_type": "not_null",
+      "column": "worst_fractal_dimension",
+      "params": {},
+      "rule_text": "worst_fractal_dimension should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_worst_fractal_dimension_090_090",
+      "rule_type": "type",
+      "column": "worst_fractal_dimension",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "worst_fractal_dimension should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_range_target_091_091",
+      "rule_type": "range",
+      "column": "target",
+      "params": {
+        "min": 0,
+        "max": 1
+      },
+      "rule_text": "target should be between 0 and 1",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_not_null_target_092_092",
+      "rule_type": "not_null",
+      "column": "target",
+      "params": {},
+      "rule_text": "target should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "breast_cancer_type_target_093_093",
+      "rule_type": "type",
+      "column": "target",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "target should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

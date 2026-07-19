@@ -1,0 +1,1930 @@
+{
+  "dataset": "covertype",
+  "rules": [
+    {
+      "rule_id": "covertype_range_elevation_001_001",
+      "rule_type": "range",
+      "column": "Elevation",
+      "params": {
+        "min": 1859.0,
+        "max": 3858.0
+      },
+      "rule_text": "Elevation should be between 1859.0 and 3858.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_elevation_002_002",
+      "rule_type": "not_null",
+      "column": "Elevation",
+      "params": {},
+      "rule_text": "Elevation should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_elevation_003_003",
+      "rule_type": "type",
+      "column": "Elevation",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Elevation should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_aspect_004_004",
+      "rule_type": "range",
+      "column": "Aspect",
+      "params": {
+        "min": 0.0,
+        "max": 360.0
+      },
+      "rule_text": "Aspect should be between 0.0 and 360.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_aspect_005_005",
+      "rule_type": "not_null",
+      "column": "Aspect",
+      "params": {},
+      "rule_text": "Aspect should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_aspect_006_006",
+      "rule_type": "type",
+      "column": "Aspect",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Aspect should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_slope_007_007",
+      "rule_type": "range",
+      "column": "Slope",
+      "params": {
+        "min": 0.0,
+        "max": 66.0
+      },
+      "rule_text": "Slope should be between 0.0 and 66.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_slope_008_008",
+      "rule_type": "not_null",
+      "column": "Slope",
+      "params": {},
+      "rule_text": "Slope should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_slope_009_009",
+      "rule_type": "type",
+      "column": "Slope",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Slope should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_horizontal_distance_to_hydrology_010_010",
+      "rule_type": "range",
+      "column": "Horizontal_Distance_To_Hydrology",
+      "params": {
+        "min": 0.0,
+        "max": 1397.0
+      },
+      "rule_text": "Horizontal_Distance_To_Hydrology should be between 0.0 and 1397.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_horizontal_distance_to_hydrology_011_011",
+      "rule_type": "not_null",
+      "column": "Horizontal_Distance_To_Hydrology",
+      "params": {},
+      "rule_text": "Horizontal_Distance_To_Hydrology should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_horizontal_distance_to_hydrology_012_012",
+      "rule_type": "type",
+      "column": "Horizontal_Distance_To_Hydrology",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Horizontal_Distance_To_Hydrology should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_vertical_distance_to_hydrology_013_013",
+      "rule_type": "range",
+      "column": "Vertical_Distance_To_Hydrology",
+      "params": {
+        "min": -173.0,
+        "max": 601.0
+      },
+      "rule_text": "Vertical_Distance_To_Hydrology should be between -173.0 and 601.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_vertical_distance_to_hydrology_014_014",
+      "rule_type": "not_null",
+      "column": "Vertical_Distance_To_Hydrology",
+      "params": {},
+      "rule_text": "Vertical_Distance_To_Hydrology should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_vertical_distance_to_hydrology_015_015",
+      "rule_type": "type",
+      "column": "Vertical_Distance_To_Hydrology",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Vertical_Distance_To_Hydrology should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_horizontal_distance_to_roadways_016_016",
+      "rule_type": "range",
+      "column": "Horizontal_Distance_To_Roadways",
+      "params": {
+        "min": 0.0,
+        "max": 7117.0
+      },
+      "rule_text": "Horizontal_Distance_To_Roadways should be between 0.0 and 7117.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_horizontal_distance_to_roadways_017_017",
+      "rule_type": "not_null",
+      "column": "Horizontal_Distance_To_Roadways",
+      "params": {},
+      "rule_text": "Horizontal_Distance_To_Roadways should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_horizontal_distance_to_roadways_018_018",
+      "rule_type": "type",
+      "column": "Horizontal_Distance_To_Roadways",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Horizontal_Distance_To_Roadways should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_hillshade_9am_019_019",
+      "rule_type": "range",
+      "column": "Hillshade_9am",
+      "params": {
+        "min": 0.0,
+        "max": 254.0
+      },
+      "rule_text": "Hillshade_9am should be between 0.0 and 254.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_hillshade_9am_020_020",
+      "rule_type": "not_null",
+      "column": "Hillshade_9am",
+      "params": {},
+      "rule_text": "Hillshade_9am should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_hillshade_9am_021_021",
+      "rule_type": "type",
+      "column": "Hillshade_9am",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Hillshade_9am should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_hillshade_noon_022_022",
+      "rule_type": "range",
+      "column": "Hillshade_Noon",
+      "params": {
+        "min": 0.0,
+        "max": 254.0
+      },
+      "rule_text": "Hillshade_Noon should be between 0.0 and 254.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_hillshade_noon_023_023",
+      "rule_type": "not_null",
+      "column": "Hillshade_Noon",
+      "params": {},
+      "rule_text": "Hillshade_Noon should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_hillshade_noon_024_024",
+      "rule_type": "type",
+      "column": "Hillshade_Noon",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Hillshade_Noon should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_hillshade_3pm_025_025",
+      "rule_type": "range",
+      "column": "Hillshade_3pm",
+      "params": {
+        "min": 0.0,
+        "max": 254.0
+      },
+      "rule_text": "Hillshade_3pm should be between 0.0 and 254.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_hillshade_3pm_026_026",
+      "rule_type": "not_null",
+      "column": "Hillshade_3pm",
+      "params": {},
+      "rule_text": "Hillshade_3pm should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_hillshade_3pm_027_027",
+      "rule_type": "type",
+      "column": "Hillshade_3pm",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Hillshade_3pm should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_horizontal_distance_to_fire_points_028_028",
+      "rule_type": "range",
+      "column": "Horizontal_Distance_To_Fire_Points",
+      "params": {
+        "min": 0.0,
+        "max": 7173.0
+      },
+      "rule_text": "Horizontal_Distance_To_Fire_Points should be between 0.0 and 7173.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_horizontal_distance_to_fire_points_029_029",
+      "rule_type": "not_null",
+      "column": "Horizontal_Distance_To_Fire_Points",
+      "params": {},
+      "rule_text": "Horizontal_Distance_To_Fire_Points should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_horizontal_distance_to_fire_points_030_030",
+      "rule_type": "type",
+      "column": "Horizontal_Distance_To_Fire_Points",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Horizontal_Distance_To_Fire_Points should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_wilderness_area_0_031_031",
+      "rule_type": "range",
+      "column": "Wilderness_Area_0",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Wilderness_Area_0 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_wilderness_area_0_032_032",
+      "rule_type": "not_null",
+      "column": "Wilderness_Area_0",
+      "params": {},
+      "rule_text": "Wilderness_Area_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_wilderness_area_0_033_033",
+      "rule_type": "type",
+      "column": "Wilderness_Area_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Wilderness_Area_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_wilderness_area_1_034_034",
+      "rule_type": "range",
+      "column": "Wilderness_Area_1",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Wilderness_Area_1 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_wilderness_area_1_035_035",
+      "rule_type": "not_null",
+      "column": "Wilderness_Area_1",
+      "params": {},
+      "rule_text": "Wilderness_Area_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_wilderness_area_1_036_036",
+      "rule_type": "type",
+      "column": "Wilderness_Area_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Wilderness_Area_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_wilderness_area_2_037_037",
+      "rule_type": "range",
+      "column": "Wilderness_Area_2",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Wilderness_Area_2 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_wilderness_area_2_038_038",
+      "rule_type": "not_null",
+      "column": "Wilderness_Area_2",
+      "params": {},
+      "rule_text": "Wilderness_Area_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_wilderness_area_2_039_039",
+      "rule_type": "type",
+      "column": "Wilderness_Area_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Wilderness_Area_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_wilderness_area_3_040_040",
+      "rule_type": "range",
+      "column": "Wilderness_Area_3",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Wilderness_Area_3 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_wilderness_area_3_041_041",
+      "rule_type": "not_null",
+      "column": "Wilderness_Area_3",
+      "params": {},
+      "rule_text": "Wilderness_Area_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_wilderness_area_3_042_042",
+      "rule_type": "type",
+      "column": "Wilderness_Area_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Wilderness_Area_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_0_043_043",
+      "rule_type": "range",
+      "column": "Soil_Type_0",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_0 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_0_044_044",
+      "rule_type": "not_null",
+      "column": "Soil_Type_0",
+      "params": {},
+      "rule_text": "Soil_Type_0 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_0_045_045",
+      "rule_type": "type",
+      "column": "Soil_Type_0",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_0 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_1_046_046",
+      "rule_type": "range",
+      "column": "Soil_Type_1",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_1 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_1_047_047",
+      "rule_type": "not_null",
+      "column": "Soil_Type_1",
+      "params": {},
+      "rule_text": "Soil_Type_1 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_1_048_048",
+      "rule_type": "type",
+      "column": "Soil_Type_1",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_1 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_2_049_049",
+      "rule_type": "range",
+      "column": "Soil_Type_2",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_2 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_2_050_050",
+      "rule_type": "not_null",
+      "column": "Soil_Type_2",
+      "params": {},
+      "rule_text": "Soil_Type_2 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_2_051_051",
+      "rule_type": "type",
+      "column": "Soil_Type_2",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_2 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_3_052_052",
+      "rule_type": "range",
+      "column": "Soil_Type_3",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_3 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_3_053_053",
+      "rule_type": "not_null",
+      "column": "Soil_Type_3",
+      "params": {},
+      "rule_text": "Soil_Type_3 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_3_054_054",
+      "rule_type": "type",
+      "column": "Soil_Type_3",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_3 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_4_055_055",
+      "rule_type": "range",
+      "column": "Soil_Type_4",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_4 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_4_056_056",
+      "rule_type": "not_null",
+      "column": "Soil_Type_4",
+      "params": {},
+      "rule_text": "Soil_Type_4 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_4_057_057",
+      "rule_type": "type",
+      "column": "Soil_Type_4",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_4 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_5_058_058",
+      "rule_type": "range",
+      "column": "Soil_Type_5",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_5 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_5_059_059",
+      "rule_type": "not_null",
+      "column": "Soil_Type_5",
+      "params": {},
+      "rule_text": "Soil_Type_5 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_5_060_060",
+      "rule_type": "type",
+      "column": "Soil_Type_5",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_5 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_6_061_061",
+      "rule_type": "range",
+      "column": "Soil_Type_6",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_6 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_6_062_062",
+      "rule_type": "not_null",
+      "column": "Soil_Type_6",
+      "params": {},
+      "rule_text": "Soil_Type_6 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_6_063_063",
+      "rule_type": "type",
+      "column": "Soil_Type_6",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_6 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_7_064_064",
+      "rule_type": "range",
+      "column": "Soil_Type_7",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_7 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_7_065_065",
+      "rule_type": "not_null",
+      "column": "Soil_Type_7",
+      "params": {},
+      "rule_text": "Soil_Type_7 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_7_066_066",
+      "rule_type": "type",
+      "column": "Soil_Type_7",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_7 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_8_067_067",
+      "rule_type": "range",
+      "column": "Soil_Type_8",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_8 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_8_068_068",
+      "rule_type": "not_null",
+      "column": "Soil_Type_8",
+      "params": {},
+      "rule_text": "Soil_Type_8 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_8_069_069",
+      "rule_type": "type",
+      "column": "Soil_Type_8",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_8 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_9_070_070",
+      "rule_type": "range",
+      "column": "Soil_Type_9",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_9 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_9_071_071",
+      "rule_type": "not_null",
+      "column": "Soil_Type_9",
+      "params": {},
+      "rule_text": "Soil_Type_9 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_9_072_072",
+      "rule_type": "type",
+      "column": "Soil_Type_9",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_9 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_10_073_073",
+      "rule_type": "range",
+      "column": "Soil_Type_10",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_10 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_10_074_074",
+      "rule_type": "not_null",
+      "column": "Soil_Type_10",
+      "params": {},
+      "rule_text": "Soil_Type_10 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_10_075_075",
+      "rule_type": "type",
+      "column": "Soil_Type_10",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_10 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_11_076_076",
+      "rule_type": "range",
+      "column": "Soil_Type_11",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_11 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_11_077_077",
+      "rule_type": "not_null",
+      "column": "Soil_Type_11",
+      "params": {},
+      "rule_text": "Soil_Type_11 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_11_078_078",
+      "rule_type": "type",
+      "column": "Soil_Type_11",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_11 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_12_079_079",
+      "rule_type": "range",
+      "column": "Soil_Type_12",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_12 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_12_080_080",
+      "rule_type": "not_null",
+      "column": "Soil_Type_12",
+      "params": {},
+      "rule_text": "Soil_Type_12 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_12_081_081",
+      "rule_type": "type",
+      "column": "Soil_Type_12",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_12 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_13_082_082",
+      "rule_type": "range",
+      "column": "Soil_Type_13",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_13 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_13_083_083",
+      "rule_type": "not_null",
+      "column": "Soil_Type_13",
+      "params": {},
+      "rule_text": "Soil_Type_13 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_13_084_084",
+      "rule_type": "type",
+      "column": "Soil_Type_13",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_13 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_14_085_085",
+      "rule_type": "range",
+      "column": "Soil_Type_14",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_14 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_14_086_086",
+      "rule_type": "not_null",
+      "column": "Soil_Type_14",
+      "params": {},
+      "rule_text": "Soil_Type_14 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_14_087_087",
+      "rule_type": "type",
+      "column": "Soil_Type_14",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_14 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_15_088_088",
+      "rule_type": "range",
+      "column": "Soil_Type_15",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_15 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_15_089_089",
+      "rule_type": "not_null",
+      "column": "Soil_Type_15",
+      "params": {},
+      "rule_text": "Soil_Type_15 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_15_090_090",
+      "rule_type": "type",
+      "column": "Soil_Type_15",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_15 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_16_091_091",
+      "rule_type": "range",
+      "column": "Soil_Type_16",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_16 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_16_092_092",
+      "rule_type": "not_null",
+      "column": "Soil_Type_16",
+      "params": {},
+      "rule_text": "Soil_Type_16 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_16_093_093",
+      "rule_type": "type",
+      "column": "Soil_Type_16",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_16 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_17_094_094",
+      "rule_type": "range",
+      "column": "Soil_Type_17",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_17 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_17_095_095",
+      "rule_type": "not_null",
+      "column": "Soil_Type_17",
+      "params": {},
+      "rule_text": "Soil_Type_17 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_17_096_096",
+      "rule_type": "type",
+      "column": "Soil_Type_17",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_17 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_18_097_097",
+      "rule_type": "range",
+      "column": "Soil_Type_18",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_18 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_18_098_098",
+      "rule_type": "not_null",
+      "column": "Soil_Type_18",
+      "params": {},
+      "rule_text": "Soil_Type_18 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_18_099_099",
+      "rule_type": "type",
+      "column": "Soil_Type_18",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_18 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_19_100_100",
+      "rule_type": "range",
+      "column": "Soil_Type_19",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_19 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_19_101_101",
+      "rule_type": "not_null",
+      "column": "Soil_Type_19",
+      "params": {},
+      "rule_text": "Soil_Type_19 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_19_102_102",
+      "rule_type": "type",
+      "column": "Soil_Type_19",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_19 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_20_103_103",
+      "rule_type": "range",
+      "column": "Soil_Type_20",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_20 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_20_104_104",
+      "rule_type": "not_null",
+      "column": "Soil_Type_20",
+      "params": {},
+      "rule_text": "Soil_Type_20 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_20_105_105",
+      "rule_type": "type",
+      "column": "Soil_Type_20",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_20 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_21_106_106",
+      "rule_type": "range",
+      "column": "Soil_Type_21",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_21 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_21_107_107",
+      "rule_type": "not_null",
+      "column": "Soil_Type_21",
+      "params": {},
+      "rule_text": "Soil_Type_21 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_21_108_108",
+      "rule_type": "type",
+      "column": "Soil_Type_21",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_21 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_22_109_109",
+      "rule_type": "range",
+      "column": "Soil_Type_22",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_22 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_22_110_110",
+      "rule_type": "not_null",
+      "column": "Soil_Type_22",
+      "params": {},
+      "rule_text": "Soil_Type_22 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_22_111_111",
+      "rule_type": "type",
+      "column": "Soil_Type_22",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_22 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_23_112_112",
+      "rule_type": "range",
+      "column": "Soil_Type_23",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_23 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_23_113_113",
+      "rule_type": "not_null",
+      "column": "Soil_Type_23",
+      "params": {},
+      "rule_text": "Soil_Type_23 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_23_114_114",
+      "rule_type": "type",
+      "column": "Soil_Type_23",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_23 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_24_115_115",
+      "rule_type": "range",
+      "column": "Soil_Type_24",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_24 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_24_116_116",
+      "rule_type": "not_null",
+      "column": "Soil_Type_24",
+      "params": {},
+      "rule_text": "Soil_Type_24 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_24_117_117",
+      "rule_type": "type",
+      "column": "Soil_Type_24",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_24 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_25_118_118",
+      "rule_type": "range",
+      "column": "Soil_Type_25",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_25 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_25_119_119",
+      "rule_type": "not_null",
+      "column": "Soil_Type_25",
+      "params": {},
+      "rule_text": "Soil_Type_25 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_25_120_120",
+      "rule_type": "type",
+      "column": "Soil_Type_25",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_25 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_26_121_121",
+      "rule_type": "range",
+      "column": "Soil_Type_26",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_26 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_26_122_122",
+      "rule_type": "not_null",
+      "column": "Soil_Type_26",
+      "params": {},
+      "rule_text": "Soil_Type_26 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_26_123_123",
+      "rule_type": "type",
+      "column": "Soil_Type_26",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_26 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_27_124_124",
+      "rule_type": "range",
+      "column": "Soil_Type_27",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_27 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_27_125_125",
+      "rule_type": "not_null",
+      "column": "Soil_Type_27",
+      "params": {},
+      "rule_text": "Soil_Type_27 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_27_126_126",
+      "rule_type": "type",
+      "column": "Soil_Type_27",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_27 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_28_127_127",
+      "rule_type": "range",
+      "column": "Soil_Type_28",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_28 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_28_128_128",
+      "rule_type": "not_null",
+      "column": "Soil_Type_28",
+      "params": {},
+      "rule_text": "Soil_Type_28 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_28_129_129",
+      "rule_type": "type",
+      "column": "Soil_Type_28",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_28 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_29_130_130",
+      "rule_type": "range",
+      "column": "Soil_Type_29",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_29 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_29_131_131",
+      "rule_type": "not_null",
+      "column": "Soil_Type_29",
+      "params": {},
+      "rule_text": "Soil_Type_29 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_29_132_132",
+      "rule_type": "type",
+      "column": "Soil_Type_29",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_29 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_30_133_133",
+      "rule_type": "range",
+      "column": "Soil_Type_30",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_30 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_30_134_134",
+      "rule_type": "not_null",
+      "column": "Soil_Type_30",
+      "params": {},
+      "rule_text": "Soil_Type_30 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_30_135_135",
+      "rule_type": "type",
+      "column": "Soil_Type_30",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_30 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_31_136_136",
+      "rule_type": "range",
+      "column": "Soil_Type_31",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_31 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_31_137_137",
+      "rule_type": "not_null",
+      "column": "Soil_Type_31",
+      "params": {},
+      "rule_text": "Soil_Type_31 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_31_138_138",
+      "rule_type": "type",
+      "column": "Soil_Type_31",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_31 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_32_139_139",
+      "rule_type": "range",
+      "column": "Soil_Type_32",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_32 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_32_140_140",
+      "rule_type": "not_null",
+      "column": "Soil_Type_32",
+      "params": {},
+      "rule_text": "Soil_Type_32 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_32_141_141",
+      "rule_type": "type",
+      "column": "Soil_Type_32",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_32 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_33_142_142",
+      "rule_type": "range",
+      "column": "Soil_Type_33",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_33 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_33_143_143",
+      "rule_type": "not_null",
+      "column": "Soil_Type_33",
+      "params": {},
+      "rule_text": "Soil_Type_33 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_33_144_144",
+      "rule_type": "type",
+      "column": "Soil_Type_33",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_33 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_34_145_145",
+      "rule_type": "range",
+      "column": "Soil_Type_34",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_34 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_34_146_146",
+      "rule_type": "not_null",
+      "column": "Soil_Type_34",
+      "params": {},
+      "rule_text": "Soil_Type_34 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_34_147_147",
+      "rule_type": "type",
+      "column": "Soil_Type_34",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_34 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_35_148_148",
+      "rule_type": "range",
+      "column": "Soil_Type_35",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_35 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_35_149_149",
+      "rule_type": "not_null",
+      "column": "Soil_Type_35",
+      "params": {},
+      "rule_text": "Soil_Type_35 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_35_150_150",
+      "rule_type": "type",
+      "column": "Soil_Type_35",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_35 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_36_151_151",
+      "rule_type": "range",
+      "column": "Soil_Type_36",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_36 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_36_152_152",
+      "rule_type": "not_null",
+      "column": "Soil_Type_36",
+      "params": {},
+      "rule_text": "Soil_Type_36 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_36_153_153",
+      "rule_type": "type",
+      "column": "Soil_Type_36",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_36 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_37_154_154",
+      "rule_type": "range",
+      "column": "Soil_Type_37",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_37 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_37_155_155",
+      "rule_type": "not_null",
+      "column": "Soil_Type_37",
+      "params": {},
+      "rule_text": "Soil_Type_37 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_37_156_156",
+      "rule_type": "type",
+      "column": "Soil_Type_37",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_37 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_38_157_157",
+      "rule_type": "range",
+      "column": "Soil_Type_38",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_38 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_38_158_158",
+      "rule_type": "not_null",
+      "column": "Soil_Type_38",
+      "params": {},
+      "rule_text": "Soil_Type_38 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_38_159_159",
+      "rule_type": "type",
+      "column": "Soil_Type_38",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_38 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_soil_type_39_160_160",
+      "rule_type": "range",
+      "column": "Soil_Type_39",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "Soil_Type_39 should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_soil_type_39_161_161",
+      "rule_type": "not_null",
+      "column": "Soil_Type_39",
+      "params": {},
+      "rule_text": "Soil_Type_39 should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_soil_type_39_162_162",
+      "rule_type": "type",
+      "column": "Soil_Type_39",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Soil_Type_39 should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_range_cover_type_163_163",
+      "rule_type": "range",
+      "column": "Cover_Type",
+      "params": {
+        "min": 1,
+        "max": 7
+      },
+      "rule_text": "Cover_Type should be between 1 and 7",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_not_null_cover_type_164_164",
+      "rule_type": "not_null",
+      "column": "Cover_Type",
+      "params": {},
+      "rule_text": "Cover_Type should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "covertype_type_cover_type_165_165",
+      "rule_type": "type",
+      "column": "Cover_Type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Cover_Type should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

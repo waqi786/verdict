@@ -1,0 +1,492 @@
+{
+  "dataset": "air_quality",
+  "rules": [
+    {
+      "rule_id": "air_quality_not_null_date_time_001_001",
+      "rule_type": "not_null",
+      "column": "Date_Time",
+      "params": {},
+      "rule_text": "Date_Time should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_unique_date_time_002_002",
+      "rule_type": "unique",
+      "column": "Date_Time",
+      "params": {},
+      "rule_text": "Date_Time values should be unique",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_date_time_003_003",
+      "rule_type": "type",
+      "column": "Date_Time",
+      "params": {
+        "data_type": "string"
+      },
+      "rule_text": "Date_Time should be string",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_co_gt_004_004",
+      "rule_type": "range",
+      "column": "CO(GT)",
+      "params": {
+        "min": -200.0,
+        "max": 11.9
+      },
+      "rule_text": "CO(GT) should be between -200.0 and 11.9",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_co_gt_005_005",
+      "rule_type": "not_null",
+      "column": "CO(GT)",
+      "params": {},
+      "rule_text": "CO(GT) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_co_gt_006_006",
+      "rule_type": "type",
+      "column": "CO(GT)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "CO(GT) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_pt08_s1_co_007_007",
+      "rule_type": "range",
+      "column": "PT08.S1(CO)",
+      "params": {
+        "min": 647.0,
+        "max": 2040.0
+      },
+      "rule_text": "PT08.S1(CO) should be between 647.0 and 2040.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_pt08_s1_co_008_008",
+      "rule_type": "not_null",
+      "column": "PT08.S1(CO)",
+      "params": {},
+      "rule_text": "PT08.S1(CO) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_pt08_s1_co_009_009",
+      "rule_type": "type",
+      "column": "PT08.S1(CO)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "PT08.S1(CO) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_nmhc_gt_010_010",
+      "rule_type": "range",
+      "column": "NMHC(GT)",
+      "params": {
+        "min": 7.0,
+        "max": 1189.0
+      },
+      "rule_text": "NMHC(GT) should be between 7.0 and 1189.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_nmhc_gt_011_011",
+      "rule_type": "not_null",
+      "column": "NMHC(GT)",
+      "params": {},
+      "rule_text": "NMHC(GT) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_nmhc_gt_012_012",
+      "rule_type": "type",
+      "column": "NMHC(GT)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "NMHC(GT) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_c6h6_gt_013_013",
+      "rule_type": "range",
+      "column": "C6H6(GT)",
+      "params": {
+        "min": -200.0,
+        "max": 63.7
+      },
+      "rule_text": "C6H6(GT) should be between -200.0 and 63.7",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_c6h6_gt_014_014",
+      "rule_type": "not_null",
+      "column": "C6H6(GT)",
+      "params": {},
+      "rule_text": "C6H6(GT) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_c6h6_gt_015_015",
+      "rule_type": "type",
+      "column": "C6H6(GT)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "C6H6(GT) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_pt08_s2_nmhc_016_016",
+      "rule_type": "range",
+      "column": "PT08.S2(NMHC)",
+      "params": {
+        "min": 383.0,
+        "max": 2214.0
+      },
+      "rule_text": "PT08.S2(NMHC) should be between 383.0 and 2214.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_pt08_s2_nmhc_017_017",
+      "rule_type": "not_null",
+      "column": "PT08.S2(NMHC)",
+      "params": {},
+      "rule_text": "PT08.S2(NMHC) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_pt08_s2_nmhc_018_018",
+      "rule_type": "type",
+      "column": "PT08.S2(NMHC)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "PT08.S2(NMHC) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_nox_gt_019_019",
+      "rule_type": "range",
+      "column": "NOx(GT)",
+      "params": {
+        "min": 2.0,
+        "max": 1479.0
+      },
+      "rule_text": "NOx(GT) should be between 2.0 and 1479.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_nox_gt_020_020",
+      "rule_type": "not_null",
+      "column": "NOx(GT)",
+      "params": {},
+      "rule_text": "NOx(GT) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_nox_gt_021_021",
+      "rule_type": "type",
+      "column": "NOx(GT)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "NOx(GT) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_pt08_s3_nox_022_022",
+      "rule_type": "range",
+      "column": "PT08.S3(NOx)",
+      "params": {
+        "min": 322.0,
+        "max": 2683.0
+      },
+      "rule_text": "PT08.S3(NOx) should be between 322.0 and 2683.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_pt08_s3_nox_023_023",
+      "rule_type": "not_null",
+      "column": "PT08.S3(NOx)",
+      "params": {},
+      "rule_text": "PT08.S3(NOx) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_pt08_s3_nox_024_024",
+      "rule_type": "type",
+      "column": "PT08.S3(NOx)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "PT08.S3(NOx) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_no2_gt_025_025",
+      "rule_type": "range",
+      "column": "NO2(GT)",
+      "params": {
+        "min": 2.0,
+        "max": 340.0
+      },
+      "rule_text": "NO2(GT) should be between 2.0 and 340.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_no2_gt_026_026",
+      "rule_type": "not_null",
+      "column": "NO2(GT)",
+      "params": {},
+      "rule_text": "NO2(GT) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_no2_gt_027_027",
+      "rule_type": "type",
+      "column": "NO2(GT)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "NO2(GT) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_pt08_s4_no2_028_028",
+      "rule_type": "range",
+      "column": "PT08.S4(NO2)",
+      "params": {
+        "min": 551.0,
+        "max": 2775.0
+      },
+      "rule_text": "PT08.S4(NO2) should be between 551.0 and 2775.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_pt08_s4_no2_029_029",
+      "rule_type": "not_null",
+      "column": "PT08.S4(NO2)",
+      "params": {},
+      "rule_text": "PT08.S4(NO2) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_pt08_s4_no2_030_030",
+      "rule_type": "type",
+      "column": "PT08.S4(NO2)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "PT08.S4(NO2) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_pt08_s5_o3_031_031",
+      "rule_type": "range",
+      "column": "PT08.S5(O3)",
+      "params": {
+        "min": 221.0,
+        "max": 2523.0
+      },
+      "rule_text": "PT08.S5(O3) should be between 221.0 and 2523.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_pt08_s5_o3_032_032",
+      "rule_type": "not_null",
+      "column": "PT08.S5(O3)",
+      "params": {},
+      "rule_text": "PT08.S5(O3) should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_pt08_s5_o3_033_033",
+      "rule_type": "type",
+      "column": "PT08.S5(O3)",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "PT08.S5(O3) should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_t_034_034",
+      "rule_type": "range",
+      "column": "T",
+      "params": {
+        "min": -200.0,
+        "max": 44.6
+      },
+      "rule_text": "T should be between -200.0 and 44.6",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_t_035_035",
+      "rule_type": "not_null",
+      "column": "T",
+      "params": {},
+      "rule_text": "T should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_t_036_036",
+      "rule_type": "type",
+      "column": "T",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "T should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_rh_037_037",
+      "rule_type": "range",
+      "column": "RH",
+      "params": {
+        "min": -200.0,
+        "max": 88.7
+      },
+      "rule_text": "RH should be between -200.0 and 88.7",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_rh_038_038",
+      "rule_type": "not_null",
+      "column": "RH",
+      "params": {},
+      "rule_text": "RH should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_rh_039_039",
+      "rule_type": "type",
+      "column": "RH",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "RH should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_range_ah_040_040",
+      "rule_type": "range",
+      "column": "AH",
+      "params": {
+        "min": -200.0,
+        "max": 2.231
+      },
+      "rule_text": "AH should be between -200.0 and 2.231",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_not_null_ah_041_041",
+      "rule_type": "not_null",
+      "column": "AH",
+      "params": {},
+      "rule_text": "AH should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "air_quality_type_ah_042_042",
+      "rule_type": "type",
+      "column": "AH",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "AH should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "dataset": "linnerud",
+  "rules": [
+    {
+      "rule_id": "linnerud_range_chins_001_001",
+      "rule_type": "range",
+      "column": "Chins",
+      "params": {
+        "min": 1.0,
+        "max": 17.0
+      },
+      "rule_text": "Chins should be between 1.0 and 17.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_not_null_chins_002_002",
+      "rule_type": "not_null",
+      "column": "Chins",
+      "params": {},
+      "rule_text": "Chins should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_type_chins_003_003",
+      "rule_type": "type",
+      "column": "Chins",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Chins should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_range_situps_004_004",
+      "rule_type": "range",
+      "column": "Situps",
+      "params": {
+        "min": 50.0,
+        "max": 251.0
+      },
+      "rule_text": "Situps should be between 50.0 and 251.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_not_null_situps_005_005",
+      "rule_type": "not_null",
+      "column": "Situps",
+      "params": {},
+      "rule_text": "Situps should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_type_situps_006_006",
+      "rule_type": "type",
+      "column": "Situps",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Situps should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_range_jumps_007_007",
+      "rule_type": "range",
+      "column": "Jumps",
+      "params": {
+        "min": 25.0,
+        "max": 250.0
+      },
+      "rule_text": "Jumps should be between 25.0 and 250.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_not_null_jumps_008_008",
+      "rule_type": "not_null",
+      "column": "Jumps",
+      "params": {},
+      "rule_text": "Jumps should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_type_jumps_009_009",
+      "rule_type": "type",
+      "column": "Jumps",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Jumps should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_range_weight_010_010",
+      "rule_type": "range",
+      "column": "Weight",
+      "params": {
+        "min": 138.0,
+        "max": 247.0
+      },
+      "rule_text": "Weight should be between 138.0 and 247.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_not_null_weight_011_011",
+      "rule_type": "not_null",
+      "column": "Weight",
+      "params": {},
+      "rule_text": "Weight should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_type_weight_012_012",
+      "rule_type": "type",
+      "column": "Weight",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Weight should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_range_waist_013_013",
+      "rule_type": "range",
+      "column": "Waist",
+      "params": {
+        "min": 31.0,
+        "max": 46.0
+      },
+      "rule_text": "Waist should be between 31.0 and 46.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_not_null_waist_014_014",
+      "rule_type": "not_null",
+      "column": "Waist",
+      "params": {},
+      "rule_text": "Waist should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_type_waist_015_015",
+      "rule_type": "type",
+      "column": "Waist",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Waist should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_range_pulse_016_016",
+      "rule_type": "range",
+      "column": "Pulse",
+      "params": {
+        "min": 46.0,
+        "max": 74.0
+      },
+      "rule_text": "Pulse should be between 46.0 and 74.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_not_null_pulse_017_017",
+      "rule_type": "not_null",
+      "column": "Pulse",
+      "params": {},
+      "rule_text": "Pulse should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "linnerud_type_pulse_018_018",
+      "rule_type": "type",
+      "column": "Pulse",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Pulse should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

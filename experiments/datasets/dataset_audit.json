@@ -1,0 +1,362 @@
+{
+  "iris": {
+    "source": "sklearn.datasets.load_iris",
+    "expected_shape": [
+      150,
+      5
+    ],
+    "local_shape": [
+      150,
+      5
+    ],
+    "remote_shape": [
+      150,
+      5
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "wine": {
+    "source": "sklearn.datasets.load_wine",
+    "expected_shape": [
+      178,
+      14
+    ],
+    "local_shape": [
+      178,
+      14
+    ],
+    "remote_shape": [
+      178,
+      14
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "heart_disease": {
+    "source": "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data",
+    "expected_shape": [
+      303,
+      14
+    ],
+    "local_shape": [
+      303,
+      14
+    ],
+    "remote_shape": [
+      303,
+      14
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "titanic": {
+    "source": "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv",
+    "expected_shape": [
+      891,
+      12
+    ],
+    "local_shape": [
+      891,
+      12
+    ],
+    "remote_shape": [
+      891,
+      12
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "abalone": {
+    "source": "https://archive.ics.uci.edu/ml/machine-learning-databases/abalone/abalone.data",
+    "expected_shape": [
+      4177,
+      9
+    ],
+    "local_shape": [
+      4177,
+      9
+    ],
+    "remote_shape": [
+      4177,
+      9
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "breast_cancer": {
+    "source": "sklearn.datasets.load_breast_cancer",
+    "expected_shape": [
+      569,
+      31
+    ],
+    "local_shape": [
+      569,
+      31
+    ],
+    "remote_shape": [
+      569,
+      31
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "diabetes": {
+    "source": "sklearn.datasets.load_diabetes",
+    "expected_shape": [
+      442,
+      11
+    ],
+    "local_shape": [
+      442,
+      11
+    ],
+    "remote_shape": [
+      442,
+      11
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "digits": {
+    "source": "sklearn.datasets.load_digits",
+    "expected_shape": [
+      1797,
+      65
+    ],
+    "local_shape": [
+      1797,
+      65
+    ],
+    "remote_shape": [
+      1797,
+      65
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "linnerud": {
+    "source": "sklearn.datasets.load_linnerud",
+    "expected_shape": [
+      20,
+      6
+    ],
+    "local_shape": [
+      20,
+      6
+    ],
+    "remote_shape": [
+      20,
+      6
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "german_credit": {
+    "source": "https://archive.ics.uci.edu/ml/machine-learning-databases/statlog/german/german.data",
+    "expected_shape": [
+      1000,
+      21
+    ],
+    "local_shape": [
+      1000,
+      21
+    ],
+    "remote_shape": [
+      1000,
+      21
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "adult_census": {
+    "source": "https://huggingface.co/datasets/scikit-learn/adult-census-income/raw/main/adult.csv",
+    "expected_shape": [
+      32561,
+      15
+    ],
+    "local_shape": [
+      32561,
+      15
+    ],
+    "remote_shape": [
+      32561,
+      15
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "air_quality": {
+    "source": "https://gist.githubusercontent.com/JulesBelveze/99ecdbea62f81ce647b131e7badbb24a/raw/4dddab4cf29e86891b7486f2619cfeb6b581376d/AirQualityUCI.csv",
+    "expected_shape": [
+      9357,
+      14
+    ],
+    "local_shape": [
+      9357,
+      14
+    ],
+    "remote_shape": [
+      9357,
+      14
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "california_housing": {
+    "source": "sklearn.datasets.fetch_california_housing",
+    "expected_shape": [
+      20640,
+      9
+    ],
+    "local_shape": [
+      20640,
+      9
+    ],
+    "remote_shape": [
+      20640,
+      9
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "covertype": {
+    "source": "sklearn.datasets.fetch_covtype",
+    "expected_shape": [
+      581012,
+      55
+    ],
+    "local_shape": [
+      581012,
+      55
+    ],
+    "remote_shape": [
+      581012,
+      55
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "bank_marketing": {
+    "source": "https://archive.ics.uci.edu/ml/machine-learning-databases/00222/bank-additional.zip",
+    "expected_shape": [
+      41188,
+      21
+    ],
+    "local_shape": [
+      41188,
+      21
+    ],
+    "remote_shape": [
+      41188,
+      21
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "bike_sharing_hour": {
+    "source": "https://archive.ics.uci.edu/ml/machine-learning-databases/00275/Bike-Sharing-Dataset.zip",
+    "expected_shape": [
+      17379,
+      17
+    ],
+    "local_shape": [
+      17379,
+      17
+    ],
+    "remote_shape": [
+      17379,
+      17
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "online_shoppers": {
+    "source": "https://archive.ics.uci.edu/ml/machine-learning-databases/00468/online_shoppers_intention.csv",
+    "expected_shape": [
+      12330,
+      18
+    ],
+    "local_shape": [
+      12330,
+      18
+    ],
+    "remote_shape": [
+      12330,
+      18
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  },
+  "mushroom": {
+    "source": "https://archive.ics.uci.edu/ml/machine-learning-databases/mushroom/agaricus-lepiota.data",
+    "expected_shape": [
+      8124,
+      23
+    ],
+    "local_shape": [
+      8124,
+      23
+    ],
+    "remote_shape": [
+      8124,
+      23
+    ],
+    "local_shape_ok": true,
+    "remote_shape_ok": true,
+    "same_columns": true,
+    "same_first_five_rows": true,
+    "passed": true
+  }
+}

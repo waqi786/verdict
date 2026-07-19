@@ -1,0 +1,290 @@
+{
+  "dataset": "abalone",
+  "rules": [
+    {
+      "rule_id": "abalone_range_length",
+      "rule_type": "range",
+      "params": {
+        "min": 0.1,
+        "max": 0.8
+      },
+      "valid": true,
+      "notes": "manual biological plausibility range",
+      "column": "length"
+    },
+    {
+      "rule_id": "abalone_not_null_length",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete abalone measurement field",
+      "column": "length"
+    },
+    {
+      "rule_id": "abalone_type_length",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous or count measurement",
+      "column": "length"
+    },
+    {
+      "rule_id": "abalone_range_diameter",
+      "rule_type": "range",
+      "params": {
+        "min": 0.1,
+        "max": 0.6
+      },
+      "valid": true,
+      "notes": "manual biological plausibility range",
+      "column": "diameter"
+    },
+    {
+      "rule_id": "abalone_not_null_diameter",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete abalone measurement field",
+      "column": "diameter"
+    },
+    {
+      "rule_id": "abalone_type_diameter",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous or count measurement",
+      "column": "diameter"
+    },
+    {
+      "rule_id": "abalone_range_height",
+      "rule_type": "range",
+      "params": {
+        "min": 0.0,
+        "max": 0.3
+      },
+      "valid": true,
+      "notes": "manual biological plausibility range",
+      "column": "height"
+    },
+    {
+      "rule_id": "abalone_not_null_height",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete abalone measurement field",
+      "column": "height"
+    },
+    {
+      "rule_id": "abalone_type_height",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous or count measurement",
+      "column": "height"
+    },
+    {
+      "rule_id": "abalone_range_whole_weight",
+      "rule_type": "range",
+      "params": {
+        "min": 0.0,
+        "max": 3.0
+      },
+      "valid": true,
+      "notes": "manual biological plausibility range",
+      "column": "whole_weight"
+    },
+    {
+      "rule_id": "abalone_not_null_whole_weight",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete abalone measurement field",
+      "column": "whole_weight"
+    },
+    {
+      "rule_id": "abalone_type_whole_weight",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous or count measurement",
+      "column": "whole_weight"
+    },
+    {
+      "rule_id": "abalone_range_shucked_weight",
+      "rule_type": "range",
+      "params": {
+        "min": 0.0,
+        "max": 1.5
+      },
+      "valid": true,
+      "notes": "manual biological plausibility range",
+      "column": "shucked_weight"
+    },
+    {
+      "rule_id": "abalone_not_null_shucked_weight",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete abalone measurement field",
+      "column": "shucked_weight"
+    },
+    {
+      "rule_id": "abalone_type_shucked_weight",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous or count measurement",
+      "column": "shucked_weight"
+    },
+    {
+      "rule_id": "abalone_range_viscera_weight",
+      "rule_type": "range",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "valid": true,
+      "notes": "manual biological plausibility range",
+      "column": "viscera_weight"
+    },
+    {
+      "rule_id": "abalone_not_null_viscera_weight",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete abalone measurement field",
+      "column": "viscera_weight"
+    },
+    {
+      "rule_id": "abalone_type_viscera_weight",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous or count measurement",
+      "column": "viscera_weight"
+    },
+    {
+      "rule_id": "abalone_range_shell_weight",
+      "rule_type": "range",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "valid": true,
+      "notes": "manual biological plausibility range",
+      "column": "shell_weight"
+    },
+    {
+      "rule_id": "abalone_not_null_shell_weight",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete abalone measurement field",
+      "column": "shell_weight"
+    },
+    {
+      "rule_id": "abalone_type_shell_weight",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous or count measurement",
+      "column": "shell_weight"
+    },
+    {
+      "rule_id": "abalone_range_rings",
+      "rule_type": "range",
+      "params": {
+        "min": 1,
+        "max": 30
+      },
+      "valid": true,
+      "notes": "manual biological plausibility range",
+      "column": "rings"
+    },
+    {
+      "rule_id": "abalone_not_null_rings",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete abalone measurement field",
+      "column": "rings"
+    },
+    {
+      "rule_id": "abalone_type_rings",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "continuous or count measurement",
+      "column": "rings"
+    },
+    {
+      "rule_id": "abalone_not_null_sex",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "sex category required",
+      "column": "sex"
+    },
+    {
+      "rule_id": "abalone_type_sex",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "sex is M/F/I category",
+      "column": "sex"
+    },
+    {
+      "rule_id": "abalone_size_order",
+      "rule_type": "ordered_columns",
+      "params": {
+        "order": "height<diameter<length"
+      },
+      "valid": true,
+      "notes": "basic shell dimension ordering",
+      "columns": [
+        "height",
+        "diameter",
+        "length"
+      ]
+    },
+    {
+      "rule_id": "abalone_weight_sum",
+      "rule_type": "sum_approx",
+      "params": {
+        "target": "whole_weight",
+        "parts": [
+          "shucked_weight",
+          "viscera_weight",
+          "shell_weight"
+        ],
+        "tolerance": 0.35
+      },
+      "valid": true,
+      "notes": "whole weight should be close to sum of major measured parts",
+      "columns": [
+        "whole_weight",
+        "shucked_weight",
+        "viscera_weight",
+        "shell_weight"
+      ]
+    }
+  ]
+}

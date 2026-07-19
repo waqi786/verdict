@@ -1,0 +1,609 @@
+{
+  "dataset": "bike_sharing_hour",
+  "rules": [
+    {
+      "rule_id": "bike_sharing_hour_range_instant_001_001",
+      "rule_type": "range",
+      "column": "instant",
+      "params": {
+        "min": 1,
+        "max": 17379
+      },
+      "rule_text": "instant should be between 1 and 17379",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_instant_002_002",
+      "rule_type": "not_null",
+      "column": "instant",
+      "params": {},
+      "rule_text": "instant should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_unique_instant_003_003",
+      "rule_type": "unique",
+      "column": "instant",
+      "params": {},
+      "rule_text": "instant values should be unique",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_instant_004_004",
+      "rule_type": "type",
+      "column": "instant",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "instant should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_dteday_005_005",
+      "rule_type": "not_null",
+      "column": "dteday",
+      "params": {},
+      "rule_text": "dteday should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_dteday_006_006",
+      "rule_type": "type",
+      "column": "dteday",
+      "params": {
+        "data_type": "datetime"
+      },
+      "rule_text": "dteday should be datetime",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_regex_dteday_007_007",
+      "rule_type": "regex",
+      "column": "dteday",
+      "params": {
+        "pattern": "^[\\d\\-\\+\\(\\)\\s]{7,}$"
+      },
+      "rule_text": "dteday should match phone pattern",
+      "statistic_value": 0.95,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_season_008_008",
+      "rule_type": "range",
+      "column": "season",
+      "params": {
+        "min": 1,
+        "max": 4
+      },
+      "rule_text": "season should be between 1 and 4",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_season_009_009",
+      "rule_type": "not_null",
+      "column": "season",
+      "params": {},
+      "rule_text": "season should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_season_010_010",
+      "rule_type": "type",
+      "column": "season",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "season should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_yr_011_011",
+      "rule_type": "range",
+      "column": "yr",
+      "params": {
+        "min": 0,
+        "max": 1
+      },
+      "rule_text": "yr should be between 0 and 1",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_yr_012_012",
+      "rule_type": "not_null",
+      "column": "yr",
+      "params": {},
+      "rule_text": "yr should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_yr_013_013",
+      "rule_type": "type",
+      "column": "yr",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "yr should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_mnth_014_014",
+      "rule_type": "range",
+      "column": "mnth",
+      "params": {
+        "min": 1,
+        "max": 12
+      },
+      "rule_text": "mnth should be between 1 and 12",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_mnth_015_015",
+      "rule_type": "not_null",
+      "column": "mnth",
+      "params": {},
+      "rule_text": "mnth should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_mnth_016_016",
+      "rule_type": "type",
+      "column": "mnth",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "mnth should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_hr_017_017",
+      "rule_type": "range",
+      "column": "hr",
+      "params": {
+        "min": 0,
+        "max": 23
+      },
+      "rule_text": "hr should be between 0 and 23",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_hr_018_018",
+      "rule_type": "not_null",
+      "column": "hr",
+      "params": {},
+      "rule_text": "hr should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_hr_019_019",
+      "rule_type": "type",
+      "column": "hr",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "hr should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_holiday_020_020",
+      "rule_type": "range",
+      "column": "holiday",
+      "params": {
+        "min": 0,
+        "max": 1
+      },
+      "rule_text": "holiday should be between 0 and 1",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_holiday_021_021",
+      "rule_type": "not_null",
+      "column": "holiday",
+      "params": {},
+      "rule_text": "holiday should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_holiday_022_022",
+      "rule_type": "type",
+      "column": "holiday",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "holiday should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_weekday_023_023",
+      "rule_type": "range",
+      "column": "weekday",
+      "params": {
+        "min": 0,
+        "max": 6
+      },
+      "rule_text": "weekday should be between 0 and 6",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_weekday_024_024",
+      "rule_type": "not_null",
+      "column": "weekday",
+      "params": {},
+      "rule_text": "weekday should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_weekday_025_025",
+      "rule_type": "type",
+      "column": "weekday",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "weekday should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_workingday_026_026",
+      "rule_type": "range",
+      "column": "workingday",
+      "params": {
+        "min": 0,
+        "max": 1
+      },
+      "rule_text": "workingday should be between 0 and 1",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_workingday_027_027",
+      "rule_type": "not_null",
+      "column": "workingday",
+      "params": {},
+      "rule_text": "workingday should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_workingday_028_028",
+      "rule_type": "type",
+      "column": "workingday",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "workingday should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_weathersit_029_029",
+      "rule_type": "range",
+      "column": "weathersit",
+      "params": {
+        "min": 1,
+        "max": 4
+      },
+      "rule_text": "weathersit should be between 1 and 4",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_weathersit_030_030",
+      "rule_type": "not_null",
+      "column": "weathersit",
+      "params": {},
+      "rule_text": "weathersit should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_weathersit_031_031",
+      "rule_type": "type",
+      "column": "weathersit",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "weathersit should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_temp_032_032",
+      "rule_type": "range",
+      "column": "temp",
+      "params": {
+        "min": 0.02,
+        "max": 1.0
+      },
+      "rule_text": "temp should be between 0.02 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_temp_033_033",
+      "rule_type": "not_null",
+      "column": "temp",
+      "params": {},
+      "rule_text": "temp should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_temp_034_034",
+      "rule_type": "type",
+      "column": "temp",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "temp should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_atemp_035_035",
+      "rule_type": "range",
+      "column": "atemp",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "atemp should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_atemp_036_036",
+      "rule_type": "not_null",
+      "column": "atemp",
+      "params": {},
+      "rule_text": "atemp should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_atemp_037_037",
+      "rule_type": "type",
+      "column": "atemp",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "atemp should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_hum_038_038",
+      "rule_type": "range",
+      "column": "hum",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "hum should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_hum_039_039",
+      "rule_type": "not_null",
+      "column": "hum",
+      "params": {},
+      "rule_text": "hum should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_hum_040_040",
+      "rule_type": "type",
+      "column": "hum",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "hum should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_windspeed_041_041",
+      "rule_type": "range",
+      "column": "windspeed",
+      "params": {
+        "min": 0.0,
+        "max": 0.8507
+      },
+      "rule_text": "windspeed should be between 0.0 and 0.8507",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_windspeed_042_042",
+      "rule_type": "not_null",
+      "column": "windspeed",
+      "params": {},
+      "rule_text": "windspeed should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_windspeed_043_043",
+      "rule_type": "type",
+      "column": "windspeed",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "windspeed should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_casual_044_044",
+      "rule_type": "range",
+      "column": "casual",
+      "params": {
+        "min": 0,
+        "max": 367
+      },
+      "rule_text": "casual should be between 0 and 367",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_casual_045_045",
+      "rule_type": "not_null",
+      "column": "casual",
+      "params": {},
+      "rule_text": "casual should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_casual_046_046",
+      "rule_type": "type",
+      "column": "casual",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "casual should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_registered_047_047",
+      "rule_type": "range",
+      "column": "registered",
+      "params": {
+        "min": 0,
+        "max": 886
+      },
+      "rule_text": "registered should be between 0 and 886",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_registered_048_048",
+      "rule_type": "not_null",
+      "column": "registered",
+      "params": {},
+      "rule_text": "registered should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_registered_049_049",
+      "rule_type": "type",
+      "column": "registered",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "registered should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_range_cnt_050_050",
+      "rule_type": "range",
+      "column": "cnt",
+      "params": {
+        "min": 1,
+        "max": 977
+      },
+      "rule_text": "cnt should be between 1 and 977",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_not_null_cnt_051_051",
+      "rule_type": "not_null",
+      "column": "cnt",
+      "params": {},
+      "rule_text": "cnt should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bike_sharing_hour_type_cnt_052_052",
+      "rule_type": "type",
+      "column": "cnt",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "cnt should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+{
+  "dataset": "bank_marketing",
+  "rules": [
+    {
+      "rule_id": "bank_marketing_range_age_001_001",
+      "rule_type": "range",
+      "column": "age",
+      "params": {
+        "min": 17,
+        "max": 98
+      },
+      "rule_text": "age should be between 17 and 98",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_age_002_002",
+      "rule_type": "not_null",
+      "column": "age",
+      "params": {},
+      "rule_text": "age should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_age_003_003",
+      "rule_type": "type",
+      "column": "age",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "age should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_job_004_004",
+      "rule_type": "not_null",
+      "column": "job",
+      "params": {},
+      "rule_text": "job should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_job_005_005",
+      "rule_type": "type",
+      "column": "job",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "job should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_marital_006_006",
+      "rule_type": "not_null",
+      "column": "marital",
+      "params": {},
+      "rule_text": "marital should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_marital_007_007",
+      "rule_type": "type",
+      "column": "marital",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "marital should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_education_008_008",
+      "rule_type": "not_null",
+      "column": "education",
+      "params": {},
+      "rule_text": "education should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_education_009_009",
+      "rule_type": "type",
+      "column": "education",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "education should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_default_010_010",
+      "rule_type": "not_null",
+      "column": "default",
+      "params": {},
+      "rule_text": "default should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_default_011_011",
+      "rule_type": "type",
+      "column": "default",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "default should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_housing_012_012",
+      "rule_type": "not_null",
+      "column": "housing",
+      "params": {},
+      "rule_text": "housing should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_housing_013_013",
+      "rule_type": "type",
+      "column": "housing",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "housing should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_loan_014_014",
+      "rule_type": "not_null",
+      "column": "loan",
+      "params": {},
+      "rule_text": "loan should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_loan_015_015",
+      "rule_type": "type",
+      "column": "loan",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "loan should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_contact_016_016",
+      "rule_type": "not_null",
+      "column": "contact",
+      "params": {},
+      "rule_text": "contact should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_contact_017_017",
+      "rule_type": "type",
+      "column": "contact",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "contact should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_regex_contact_018_018",
+      "rule_type": "regex",
+      "column": "contact",
+      "params": {
+        "pattern": "^[\\d\\-\\+\\(\\)\\s]{7,}$"
+      },
+      "rule_text": "contact should match phone pattern",
+      "statistic_value": 0.95,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_month_019_019",
+      "rule_type": "not_null",
+      "column": "month",
+      "params": {},
+      "rule_text": "month should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_month_020_020",
+      "rule_type": "type",
+      "column": "month",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "month should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_day_of_week_021_021",
+      "rule_type": "not_null",
+      "column": "day_of_week",
+      "params": {},
+      "rule_text": "day_of_week should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_day_of_week_022_022",
+      "rule_type": "type",
+      "column": "day_of_week",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "day_of_week should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_range_duration_023_023",
+      "rule_type": "range",
+      "column": "duration",
+      "params": {
+        "min": 0,
+        "max": 4918
+      },
+      "rule_text": "duration should be between 0 and 4918",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_duration_024_024",
+      "rule_type": "not_null",
+      "column": "duration",
+      "params": {},
+      "rule_text": "duration should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_duration_025_025",
+      "rule_type": "type",
+      "column": "duration",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "duration should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_range_campaign_026_026",
+      "rule_type": "range",
+      "column": "campaign",
+      "params": {
+        "min": 1,
+        "max": 56
+      },
+      "rule_text": "campaign should be between 1 and 56",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_campaign_027_027",
+      "rule_type": "not_null",
+      "column": "campaign",
+      "params": {},
+      "rule_text": "campaign should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_campaign_028_028",
+      "rule_type": "type",
+      "column": "campaign",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "campaign should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_range_pdays_029_029",
+      "rule_type": "range",
+      "column": "pdays",
+      "params": {
+        "min": 0,
+        "max": 999
+      },
+      "rule_text": "pdays should be between 0 and 999",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_pdays_030_030",
+      "rule_type": "not_null",
+      "column": "pdays",
+      "params": {},
+      "rule_text": "pdays should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_pdays_031_031",
+      "rule_type": "type",
+      "column": "pdays",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "pdays should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_range_previous_032_032",
+      "rule_type": "range",
+      "column": "previous",
+      "params": {
+        "min": 0,
+        "max": 7
+      },
+      "rule_text": "previous should be between 0 and 7",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_previous_033_033",
+      "rule_type": "not_null",
+      "column": "previous",
+      "params": {},
+      "rule_text": "previous should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_previous_034_034",
+      "rule_type": "type",
+      "column": "previous",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "previous should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_poutcome_035_035",
+      "rule_type": "not_null",
+      "column": "poutcome",
+      "params": {},
+      "rule_text": "poutcome should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_poutcome_036_036",
+      "rule_type": "type",
+      "column": "poutcome",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "poutcome should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_range_emp_var_rate_037_037",
+      "rule_type": "range",
+      "column": "emp_var_rate",
+      "params": {
+        "min": -3.4,
+        "max": 1.4
+      },
+      "rule_text": "emp_var_rate should be between -3.4 and 1.4",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_emp_var_rate_038_038",
+      "rule_type": "not_null",
+      "column": "emp_var_rate",
+      "params": {},
+      "rule_text": "emp_var_rate should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_emp_var_rate_039_039",
+      "rule_type": "type",
+      "column": "emp_var_rate",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "emp_var_rate should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_range_cons_price_idx_040_040",
+      "rule_type": "range",
+      "column": "cons_price_idx",
+      "params": {
+        "min": 92.201,
+        "max": 94.767
+      },
+      "rule_text": "cons_price_idx should be between 92.201 and 94.767",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_cons_price_idx_041_041",
+      "rule_type": "not_null",
+      "column": "cons_price_idx",
+      "params": {},
+      "rule_text": "cons_price_idx should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_cons_price_idx_042_042",
+      "rule_type": "type",
+      "column": "cons_price_idx",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "cons_price_idx should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_range_cons_conf_idx_043_043",
+      "rule_type": "range",
+      "column": "cons_conf_idx",
+      "params": {
+        "min": -50.8,
+        "max": -26.9
+      },
+      "rule_text": "cons_conf_idx should be between -50.8 and -26.9",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_cons_conf_idx_044_044",
+      "rule_type": "not_null",
+      "column": "cons_conf_idx",
+      "params": {},
+      "rule_text": "cons_conf_idx should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_cons_conf_idx_045_045",
+      "rule_type": "type",
+      "column": "cons_conf_idx",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "cons_conf_idx should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_range_euribor3m_046_046",
+      "rule_type": "range",
+      "column": "euribor3m",
+      "params": {
+        "min": 0.634,
+        "max": 5.045
+      },
+      "rule_text": "euribor3m should be between 0.634 and 5.045",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_euribor3m_047_047",
+      "rule_type": "not_null",
+      "column": "euribor3m",
+      "params": {},
+      "rule_text": "euribor3m should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_euribor3m_048_048",
+      "rule_type": "type",
+      "column": "euribor3m",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "euribor3m should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_range_nr_employed_049_049",
+      "rule_type": "range",
+      "column": "nr_employed",
+      "params": {
+        "min": 4963.6,
+        "max": 5228.1
+      },
+      "rule_text": "nr_employed should be between 4963.6 and 5228.1",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_nr_employed_050_050",
+      "rule_type": "not_null",
+      "column": "nr_employed",
+      "params": {},
+      "rule_text": "nr_employed should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_nr_employed_051_051",
+      "rule_type": "type",
+      "column": "nr_employed",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "nr_employed should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_not_null_y_052_052",
+      "rule_type": "not_null",
+      "column": "y",
+      "params": {},
+      "rule_text": "y should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "bank_marketing_type_y_053_053",
+      "rule_type": "type",
+      "column": "y",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "y should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

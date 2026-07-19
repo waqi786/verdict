@@ -1,0 +1,583 @@
+{
+  "dataset": "online_shoppers",
+  "rules": [
+    {
+      "rule_id": "online_shoppers_range_administrative_001_001",
+      "rule_type": "range",
+      "column": "Administrative",
+      "params": {
+        "min": 0,
+        "max": 27
+      },
+      "rule_text": "Administrative should be between 0 and 27",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_administrative_002_002",
+      "rule_type": "not_null",
+      "column": "Administrative",
+      "params": {},
+      "rule_text": "Administrative should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_administrative_003_003",
+      "rule_type": "type",
+      "column": "Administrative",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Administrative should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_administrative_duration_004_004",
+      "rule_type": "range",
+      "column": "Administrative_Duration",
+      "params": {
+        "min": 0.0,
+        "max": 3398.75
+      },
+      "rule_text": "Administrative_Duration should be between 0.0 and 3398.75",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_administrative_duration_005_005",
+      "rule_type": "not_null",
+      "column": "Administrative_Duration",
+      "params": {},
+      "rule_text": "Administrative_Duration should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_administrative_duration_006_006",
+      "rule_type": "type",
+      "column": "Administrative_Duration",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Administrative_Duration should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_informational_007_007",
+      "rule_type": "range",
+      "column": "Informational",
+      "params": {
+        "min": 0,
+        "max": 24
+      },
+      "rule_text": "Informational should be between 0 and 24",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_informational_008_008",
+      "rule_type": "not_null",
+      "column": "Informational",
+      "params": {},
+      "rule_text": "Informational should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_informational_009_009",
+      "rule_type": "type",
+      "column": "Informational",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Informational should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_informational_duration_010_010",
+      "rule_type": "range",
+      "column": "Informational_Duration",
+      "params": {
+        "min": 0.0,
+        "max": 2549.375
+      },
+      "rule_text": "Informational_Duration should be between 0.0 and 2549.375",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_informational_duration_011_011",
+      "rule_type": "not_null",
+      "column": "Informational_Duration",
+      "params": {},
+      "rule_text": "Informational_Duration should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_informational_duration_012_012",
+      "rule_type": "type",
+      "column": "Informational_Duration",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Informational_Duration should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_productrelated_013_013",
+      "rule_type": "range",
+      "column": "ProductRelated",
+      "params": {
+        "min": 0,
+        "max": 705
+      },
+      "rule_text": "ProductRelated should be between 0 and 705",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_productrelated_014_014",
+      "rule_type": "not_null",
+      "column": "ProductRelated",
+      "params": {},
+      "rule_text": "ProductRelated should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_productrelated_015_015",
+      "rule_type": "type",
+      "column": "ProductRelated",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "ProductRelated should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_productrelated_duration_016_016",
+      "rule_type": "range",
+      "column": "ProductRelated_Duration",
+      "params": {
+        "min": 0.0,
+        "max": 63973.52223
+      },
+      "rule_text": "ProductRelated_Duration should be between 0.0 and 63973.52223",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_productrelated_duration_017_017",
+      "rule_type": "not_null",
+      "column": "ProductRelated_Duration",
+      "params": {},
+      "rule_text": "ProductRelated_Duration should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_productrelated_duration_018_018",
+      "rule_type": "type",
+      "column": "ProductRelated_Duration",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "ProductRelated_Duration should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_bouncerates_019_019",
+      "rule_type": "range",
+      "column": "BounceRates",
+      "params": {
+        "min": 0.0,
+        "max": 0.2
+      },
+      "rule_text": "BounceRates should be between 0.0 and 0.2",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_bouncerates_020_020",
+      "rule_type": "not_null",
+      "column": "BounceRates",
+      "params": {},
+      "rule_text": "BounceRates should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_bouncerates_021_021",
+      "rule_type": "type",
+      "column": "BounceRates",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "BounceRates should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_exitrates_022_022",
+      "rule_type": "range",
+      "column": "ExitRates",
+      "params": {
+        "min": 0.0,
+        "max": 0.2
+      },
+      "rule_text": "ExitRates should be between 0.0 and 0.2",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_exitrates_023_023",
+      "rule_type": "not_null",
+      "column": "ExitRates",
+      "params": {},
+      "rule_text": "ExitRates should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_exitrates_024_024",
+      "rule_type": "type",
+      "column": "ExitRates",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "ExitRates should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_pagevalues_025_025",
+      "rule_type": "range",
+      "column": "PageValues",
+      "params": {
+        "min": 0.0,
+        "max": 361.7637419
+      },
+      "rule_text": "PageValues should be between 0.0 and 361.7637419",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_pagevalues_026_026",
+      "rule_type": "not_null",
+      "column": "PageValues",
+      "params": {},
+      "rule_text": "PageValues should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_pagevalues_027_027",
+      "rule_type": "type",
+      "column": "PageValues",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "PageValues should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_specialday_028_028",
+      "rule_type": "range",
+      "column": "SpecialDay",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "rule_text": "SpecialDay should be between 0.0 and 1.0",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_specialday_029_029",
+      "rule_type": "not_null",
+      "column": "SpecialDay",
+      "params": {},
+      "rule_text": "SpecialDay should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_specialday_030_030",
+      "rule_type": "type",
+      "column": "SpecialDay",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "SpecialDay should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_month_031_031",
+      "rule_type": "not_null",
+      "column": "Month",
+      "params": {},
+      "rule_text": "Month should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_month_032_032",
+      "rule_type": "type",
+      "column": "Month",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "Month should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_operatingsystems_033_033",
+      "rule_type": "range",
+      "column": "OperatingSystems",
+      "params": {
+        "min": 1,
+        "max": 8
+      },
+      "rule_text": "OperatingSystems should be between 1 and 8",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_operatingsystems_034_034",
+      "rule_type": "not_null",
+      "column": "OperatingSystems",
+      "params": {},
+      "rule_text": "OperatingSystems should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_operatingsystems_035_035",
+      "rule_type": "type",
+      "column": "OperatingSystems",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "OperatingSystems should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_browser_036_036",
+      "rule_type": "range",
+      "column": "Browser",
+      "params": {
+        "min": 1,
+        "max": 13
+      },
+      "rule_text": "Browser should be between 1 and 13",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_browser_037_037",
+      "rule_type": "not_null",
+      "column": "Browser",
+      "params": {},
+      "rule_text": "Browser should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_browser_038_038",
+      "rule_type": "type",
+      "column": "Browser",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Browser should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_region_039_039",
+      "rule_type": "range",
+      "column": "Region",
+      "params": {
+        "min": 1,
+        "max": 9
+      },
+      "rule_text": "Region should be between 1 and 9",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_region_040_040",
+      "rule_type": "not_null",
+      "column": "Region",
+      "params": {},
+      "rule_text": "Region should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_region_041_041",
+      "rule_type": "type",
+      "column": "Region",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "Region should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_range_traffictype_042_042",
+      "rule_type": "range",
+      "column": "TrafficType",
+      "params": {
+        "min": 1,
+        "max": 20
+      },
+      "rule_text": "TrafficType should be between 1 and 20",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_traffictype_043_043",
+      "rule_type": "not_null",
+      "column": "TrafficType",
+      "params": {},
+      "rule_text": "TrafficType should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_traffictype_044_044",
+      "rule_type": "type",
+      "column": "TrafficType",
+      "params": {
+        "data_type": "numeric"
+      },
+      "rule_text": "TrafficType should be numeric",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_visitortype_045_045",
+      "rule_type": "not_null",
+      "column": "VisitorType",
+      "params": {},
+      "rule_text": "VisitorType should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_visitortype_046_046",
+      "rule_type": "type",
+      "column": "VisitorType",
+      "params": {
+        "data_type": "categorical"
+      },
+      "rule_text": "VisitorType should be categorical",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_weekend_047_047",
+      "rule_type": "not_null",
+      "column": "Weekend",
+      "params": {},
+      "rule_text": "Weekend should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_weekend_048_048",
+      "rule_type": "type",
+      "column": "Weekend",
+      "params": {
+        "data_type": "boolean"
+      },
+      "rule_text": "Weekend should be boolean",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_not_null_revenue_049_049",
+      "rule_type": "not_null",
+      "column": "Revenue",
+      "params": {},
+      "rule_text": "Revenue should not be null",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    },
+    {
+      "rule_id": "online_shoppers_type_revenue_050_050",
+      "rule_type": "type",
+      "column": "Revenue",
+      "params": {
+        "data_type": "boolean"
+      },
+      "rule_text": "Revenue should be boolean",
+      "statistic_value": 1.0,
+      "valid": true,
+      "notes": "profile-derived rule from verified public dataset"
+    }
+  ]
+}

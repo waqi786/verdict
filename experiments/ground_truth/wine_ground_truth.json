@@ -1,0 +1,425 @@
+{
+  "dataset": "wine",
+  "rules": [
+    {
+      "rule_id": "wine_range_alcohol",
+      "rule_type": "range",
+      "params": {
+        "min": 10.0,
+        "max": 15.5
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "alcohol"
+    },
+    {
+      "rule_id": "wine_not_null_alcohol",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "alcohol"
+    },
+    {
+      "rule_id": "wine_type_alcohol",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "alcohol"
+    },
+    {
+      "rule_id": "wine_range_malic_acid",
+      "rule_type": "range",
+      "params": {
+        "min": 0.5,
+        "max": 6.0
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "malic_acid"
+    },
+    {
+      "rule_id": "wine_not_null_malic_acid",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "malic_acid"
+    },
+    {
+      "rule_id": "wine_type_malic_acid",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "malic_acid"
+    },
+    {
+      "rule_id": "wine_range_ash",
+      "rule_type": "range",
+      "params": {
+        "min": 1.0,
+        "max": 3.5
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "ash"
+    },
+    {
+      "rule_id": "wine_not_null_ash",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "ash"
+    },
+    {
+      "rule_id": "wine_type_ash",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "ash"
+    },
+    {
+      "rule_id": "wine_range_alcalinity_of_ash",
+      "rule_type": "range",
+      "params": {
+        "min": 8.0,
+        "max": 35.0
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "alcalinity_of_ash"
+    },
+    {
+      "rule_id": "wine_not_null_alcalinity_of_ash",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "alcalinity_of_ash"
+    },
+    {
+      "rule_id": "wine_type_alcalinity_of_ash",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "alcalinity_of_ash"
+    },
+    {
+      "rule_id": "wine_range_magnesium",
+      "rule_type": "range",
+      "params": {
+        "min": 60,
+        "max": 170
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "magnesium"
+    },
+    {
+      "rule_id": "wine_not_null_magnesium",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "magnesium"
+    },
+    {
+      "rule_id": "wine_type_magnesium",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "magnesium"
+    },
+    {
+      "rule_id": "wine_range_total_phenols",
+      "rule_type": "range",
+      "params": {
+        "min": 0.8,
+        "max": 4.0
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "total_phenols"
+    },
+    {
+      "rule_id": "wine_not_null_total_phenols",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "total_phenols"
+    },
+    {
+      "rule_id": "wine_type_total_phenols",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "total_phenols"
+    },
+    {
+      "rule_id": "wine_range_flavanoids",
+      "rule_type": "range",
+      "params": {
+        "min": 0.0,
+        "max": 6.0
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "flavanoids"
+    },
+    {
+      "rule_id": "wine_not_null_flavanoids",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "flavanoids"
+    },
+    {
+      "rule_id": "wine_type_flavanoids",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "flavanoids"
+    },
+    {
+      "rule_id": "wine_range_nonflavanoid_phenols",
+      "rule_type": "range",
+      "params": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "nonflavanoid_phenols"
+    },
+    {
+      "rule_id": "wine_not_null_nonflavanoid_phenols",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "nonflavanoid_phenols"
+    },
+    {
+      "rule_id": "wine_type_nonflavanoid_phenols",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "nonflavanoid_phenols"
+    },
+    {
+      "rule_id": "wine_range_proanthocyanins",
+      "rule_type": "range",
+      "params": {
+        "min": 0.0,
+        "max": 4.0
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "proanthocyanins"
+    },
+    {
+      "rule_id": "wine_not_null_proanthocyanins",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "proanthocyanins"
+    },
+    {
+      "rule_id": "wine_type_proanthocyanins",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "proanthocyanins"
+    },
+    {
+      "rule_id": "wine_range_color_intensity",
+      "rule_type": "range",
+      "params": {
+        "min": 1.0,
+        "max": 14.0
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "color_intensity"
+    },
+    {
+      "rule_id": "wine_not_null_color_intensity",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "color_intensity"
+    },
+    {
+      "rule_id": "wine_type_color_intensity",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "color_intensity"
+    },
+    {
+      "rule_id": "wine_range_hue",
+      "rule_type": "range",
+      "params": {
+        "min": 0.4,
+        "max": 1.8
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "hue"
+    },
+    {
+      "rule_id": "wine_not_null_hue",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "hue"
+    },
+    {
+      "rule_id": "wine_type_hue",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "hue"
+    },
+    {
+      "rule_id": "wine_range_od280_od315_of_diluted_wines",
+      "rule_type": "range",
+      "params": {
+        "min": 1.0,
+        "max": 4.5
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "od280_od315_of_diluted_wines"
+    },
+    {
+      "rule_id": "wine_not_null_od280_od315_of_diluted_wines",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "od280_od315_of_diluted_wines"
+    },
+    {
+      "rule_id": "wine_type_od280_od315_of_diluted_wines",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "od280_od315_of_diluted_wines"
+    },
+    {
+      "rule_id": "wine_range_proline",
+      "rule_type": "range",
+      "params": {
+        "min": 200,
+        "max": 1800
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "proline"
+    },
+    {
+      "rule_id": "wine_not_null_proline",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "proline"
+    },
+    {
+      "rule_id": "wine_type_proline",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "proline"
+    },
+    {
+      "rule_id": "wine_range_target",
+      "rule_type": "range",
+      "params": {
+        "min": 0,
+        "max": 2
+      },
+      "valid": true,
+      "notes": "manual chemistry range around public wine dataset",
+      "column": "target"
+    },
+    {
+      "rule_id": "wine_not_null_target",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "complete curated chemical measurements",
+      "column": "target"
+    },
+    {
+      "rule_id": "wine_type_target",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "wine features are numeric",
+      "column": "target"
+    },
+    {
+      "rule_id": "wine_alcohol_color_corr",
+      "rule_type": "correlation",
+      "params": {
+        "direction": "negative",
+        "min_abs_correlation": 0.2
+      },
+      "valid": true,
+      "notes": "reported as a domain comparison rule, kept manual for evaluation",
+      "columns": [
+        "alcohol",
+        "color_intensity"
+      ]
+    }
+  ]
+}

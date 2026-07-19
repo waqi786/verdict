@@ -1,0 +1,306 @@
+{
+  "dataset": "titanic",
+  "rules": [
+    {
+      "rule_id": "titanic_range_Age",
+      "rule_type": "range",
+      "params": {
+        "min": 0,
+        "max": 100
+      },
+      "valid": true,
+      "notes": "manual passenger plausibility range",
+      "column": "Age"
+    },
+    {
+      "rule_id": "titanic_range_Fare",
+      "rule_type": "range",
+      "params": {
+        "min": 0,
+        "max": 600
+      },
+      "valid": true,
+      "notes": "manual passenger plausibility range",
+      "column": "Fare"
+    },
+    {
+      "rule_id": "titanic_range_SibSp",
+      "rule_type": "range",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "valid": true,
+      "notes": "manual passenger plausibility range",
+      "column": "SibSp"
+    },
+    {
+      "rule_id": "titanic_range_Parch",
+      "rule_type": "range",
+      "params": {
+        "min": 0,
+        "max": 10
+      },
+      "valid": true,
+      "notes": "manual passenger plausibility range",
+      "column": "Parch"
+    },
+    {
+      "rule_id": "titanic_range_PassengerId",
+      "rule_type": "range",
+      "params": {
+        "min": 1,
+        "max": 1000
+      },
+      "valid": true,
+      "notes": "manual passenger plausibility range",
+      "column": "PassengerId"
+    },
+    {
+      "rule_id": "titanic_range_Survived",
+      "rule_type": "range",
+      "params": {
+        "min": 0,
+        "max": 1
+      },
+      "valid": true,
+      "notes": "manual passenger plausibility range",
+      "column": "Survived"
+    },
+    {
+      "rule_id": "titanic_range_Pclass",
+      "rule_type": "range",
+      "params": {
+        "min": 1,
+        "max": 3
+      },
+      "valid": true,
+      "notes": "manual passenger plausibility range",
+      "column": "Pclass"
+    },
+    {
+      "rule_id": "titanic_not_null_PassengerId",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "PassengerId"
+    },
+    {
+      "rule_id": "titanic_not_null_Survived",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "Survived"
+    },
+    {
+      "rule_id": "titanic_not_null_Pclass",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "Pclass"
+    },
+    {
+      "rule_id": "titanic_not_null_Name",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "Name"
+    },
+    {
+      "rule_id": "titanic_not_null_Sex",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "Sex"
+    },
+    {
+      "rule_id": "titanic_not_null_SibSp",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "SibSp"
+    },
+    {
+      "rule_id": "titanic_not_null_Parch",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "Parch"
+    },
+    {
+      "rule_id": "titanic_not_null_Ticket",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "Ticket"
+    },
+    {
+      "rule_id": "titanic_not_null_Fare",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "Fare"
+    },
+    {
+      "rule_id": "titanic_not_null_Embarked",
+      "rule_type": "not_null",
+      "params": {},
+      "valid": true,
+      "notes": "expected required field, cabin excluded",
+      "column": "Embarked"
+    },
+    {
+      "rule_id": "titanic_type_Age",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "numeric passenger field",
+      "column": "Age"
+    },
+    {
+      "rule_id": "titanic_type_Fare",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "numeric passenger field",
+      "column": "Fare"
+    },
+    {
+      "rule_id": "titanic_type_SibSp",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "numeric passenger field",
+      "column": "SibSp"
+    },
+    {
+      "rule_id": "titanic_type_Parch",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "numeric passenger field",
+      "column": "Parch"
+    },
+    {
+      "rule_id": "titanic_type_PassengerId",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "numeric passenger field",
+      "column": "PassengerId"
+    },
+    {
+      "rule_id": "titanic_type_Survived",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "numeric passenger field",
+      "column": "Survived"
+    },
+    {
+      "rule_id": "titanic_type_Pclass",
+      "rule_type": "type",
+      "params": {
+        "data_type": "numeric"
+      },
+      "valid": true,
+      "notes": "numeric passenger field",
+      "column": "Pclass"
+    },
+    {
+      "rule_id": "titanic_type_Sex",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "categorical passenger field",
+      "column": "Sex"
+    },
+    {
+      "rule_id": "titanic_type_Embarked",
+      "rule_type": "type",
+      "params": {
+        "data_type": "categorical"
+      },
+      "valid": true,
+      "notes": "categorical passenger field",
+      "column": "Embarked"
+    },
+    {
+      "rule_id": "titanic_type_Name",
+      "rule_type": "type",
+      "params": {
+        "data_type": "string"
+      },
+      "valid": true,
+      "notes": "passenger name is text",
+      "column": "Name"
+    },
+    {
+      "rule_id": "titanic_unique_passenger",
+      "rule_type": "unique",
+      "params": {},
+      "valid": true,
+      "notes": "PassengerId is the row identifier",
+      "column": "PassengerId"
+    },
+    {
+      "rule_id": "titanic_name_title",
+      "rule_type": "regex",
+      "params": {
+        "pattern": ".*(Mr\\.|Mrs\\.|Miss\\.|Master\\.|Dr\\.|Rev\\.).*"
+      },
+      "valid": true,
+      "notes": "names commonly contain honorific titles",
+      "column": "Name"
+    },
+    {
+      "rule_id": "titanic_female_child_title",
+      "rule_type": "conditional",
+      "params": {
+        "sex": "female",
+        "age_max": 18,
+        "name_contains": "Miss"
+      },
+      "valid": true,
+      "notes": "female children generally carry Miss title",
+      "columns": [
+        "Sex",
+        "Age",
+        "Name"
+      ]
+    },
+    {
+      "rule_id": "titanic_positive_fare",
+      "rule_type": "positive",
+      "params": {
+        "min": 0
+      },
+      "valid": true,
+      "notes": "fare should be non-negative",
+      "column": "Fare"
+    }
+  ]
+}
