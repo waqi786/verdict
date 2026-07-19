@@ -1,0 +1,4 @@
+check,reference,expected,computed,absolute_error,pass
+Permutation p-value,(1 + count(null >= observed)) / (B + 1) = 2 / 5,0.4,0.4,0.0,True
+Benjamini-Hochberg q-values vs manual,"Manual sorted BH adjustment for p=[0.01,0.02,0.20,0.04]",0.040000000000;0.040000000000;0.200000000000;0.053333333333,0.040000000000;0.040000000000;0.200000000000;0.053333333333,0.0,True
+Benjamini-Hochberg q-values vs statsmodels,statsmodels.stats.multitest.multipletests(method='fdr_bh'),0.040000000000;0.040000000000;0.200000000000;0.053333333333,0.040000000000;0.040000000000;0.200000000000;0.053333333333,0.0,True

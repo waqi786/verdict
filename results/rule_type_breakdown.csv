@@ -1,0 +1,73 @@
+dataset,rule_family,method,precision,recall,f1,false_positive_rate,true_positive,false_positive,false_negative,predicted_rules,truth_rules
+iris,single_column,SmallDQ-FDR,1.0,1.0,1.0,0.0,15,0,0,15,15
+iris,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,15,0,0,15,15
+iris,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,15,0,15
+iris,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,15,0,15
+iris,cross_column,SmallDQ-FDR,0.16666666666666666,1.0,0.2857142857142857,0.8333333333333334,1,5,0,6,1
+iris,cross_column,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,1,0,1
+iris,cross_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,1,0,1
+iris,cross_column,CORDS-Style Baseline,0.1,1.0,0.18181818181818182,0.9,1,9,0,10,1
+wine,single_column,SmallDQ-FDR,1.0,1.0,1.0,0.0,42,0,0,42,42
+wine,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,42,0,0,42,42
+wine,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,42,0,42
+wine,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,42,0,42
+wine,cross_column,SmallDQ-FDR,0.0,0.0,0.0,1.0,0,5,1,5,1
+wine,cross_column,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,1,0,1
+wine,cross_column,TANE Exact FD Baseline,0.0,0.0,0.0,1.0,0,1,1,1,1
+wine,cross_column,CORDS-Style Baseline,0.014492753623188406,1.0,0.02857142857142857,0.9855072463768116,1,68,0,69,1
+heart_disease,single_column,SmallDQ-FDR,0.7619047619047619,1.0,0.8648648648648648,0.23809523809523808,32,10,0,42,32
+heart_disease,single_column,Heuristic Baseline,0.7619047619047619,1.0,0.8648648648648648,0.23809523809523808,32,10,0,42,32
+heart_disease,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,32,0,32
+heart_disease,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,32,0,32
+heart_disease,semantic_or_conditional,SmallDQ-FDR,0.0,0.0,0.0,0.0,0,0,1,0,1
+heart_disease,semantic_or_conditional,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,1,0,1
+heart_disease,semantic_or_conditional,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,1,0,1
+heart_disease,semantic_or_conditional,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,1,0,1
+titanic,single_column,SmallDQ-FDR,0.90625,1.0,0.9508196721311475,0.09375,29,3,0,32,29
+titanic,single_column,Heuristic Baseline,0.9032258064516129,0.9655172413793104,0.9333333333333333,0.0967741935483871,28,3,1,31,29
+titanic,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,29,0,29
+titanic,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,29,0,29
+titanic,semantic_or_conditional,SmallDQ-FDR,1.0,1.0,1.0,0.0,2,0,0,2,2
+titanic,semantic_or_conditional,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,2,0,2
+titanic,semantic_or_conditional,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,2,0,2
+titanic,semantic_or_conditional,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,2,0,2
+abalone,single_column,SmallDQ-FDR,1.0,1.0,1.0,0.0,26,0,0,26,26
+abalone,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,26,0,0,26,26
+abalone,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,26,0,26
+abalone,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,26,0,26
+abalone,cross_column,SmallDQ-FDR,0.08695652173913043,1.0,0.16,0.9130434782608695,2,21,0,23,2
+abalone,cross_column,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,2,0,2
+abalone,cross_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,2,0,2
+abalone,cross_column,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,36,2,36,2
+breast_cancer,single_column,SmallDQ-FDR,1.0,1.0,1.0,0.0,93,0,0,93,93
+breast_cancer,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,93,0,0,93,93
+breast_cancer,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,93,0,93
+breast_cancer,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,93,0,93
+diabetes,single_column,SmallDQ-FDR,1.0,1.0,1.0,0.0,33,0,0,33,33
+diabetes,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,33,0,0,33,33
+diabetes,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,33,0,33
+diabetes,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,33,0,33
+digits,single_column,SmallDQ-FDR,1.0,1.0,1.0,0.0,195,0,0,195,195
+digits,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,195,0,0,195,195
+digits,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,195,0,195
+digits,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,195,0,195
+linnerud,single_column,SmallDQ-FDR,0.0,0.0,0.0,0.0,0,0,18,0,18
+linnerud,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,18,0,0,18,18
+linnerud,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,18,0,18
+linnerud,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,18,0,18
+german_credit,single_column,SmallDQ-FDR,1.0,1.0,1.0,0.0,50,0,0,50,50
+german_credit,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,50,0,0,50,50
+german_credit,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,50,0,50
+german_credit,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,50,0,50
+german_credit,semantic_or_conditional,SmallDQ-FDR,0.0,0.0,0.0,0.0,0,0,1,0,1
+german_credit,semantic_or_conditional,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,1,0,1
+german_credit,semantic_or_conditional,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,1,0,1
+german_credit,semantic_or_conditional,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,1,0,1
+adult_census,single_column,SmallDQ-FDR,1.0,1.0,1.0,0.0,34,0,0,34,34
+adult_census,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,34,0,0,34,34
+adult_census,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,34,0,34
+adult_census,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,34,0,34
+air_quality,single_column,SmallDQ-FDR,1.0,1.0,1.0,0.0,42,0,0,42,42
+air_quality,single_column,Heuristic Baseline,1.0,1.0,1.0,0.0,42,0,0,42,42
+air_quality,single_column,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,42,0,42
+air_quality,single_column,CORDS-Style Baseline,0.0,0.0,0.0,0.0,0,0,42,0,42

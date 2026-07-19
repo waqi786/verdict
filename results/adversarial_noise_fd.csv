@@ -1,0 +1,13 @@
+dataset,sample_size,noise_rate,candidate_true_fd_rules,accepted_true_fd_rules,rejected_true_fd_rules,accepted_any_fd_rules,mean_fd_statistic
+synthetic_fd_noise,20,0.0,2,2,0,2,1.0
+synthetic_fd_noise,20,0.05,0,0,0,0,0.0
+synthetic_fd_noise,20,0.1,0,0,0,0,0.0
+synthetic_fd_noise,50,0.0,2,2,0,2,1.0
+synthetic_fd_noise,50,0.05,0,0,0,0,0.0
+synthetic_fd_noise,50,0.1,0,0,0,0,0.0
+synthetic_fd_noise,100,0.0,2,2,0,2,1.0
+synthetic_fd_noise,100,0.05,0,0,0,0,0.0
+synthetic_fd_noise,100,0.1,0,0,0,0,0.0
+synthetic_fd_noise,500,0.0,2,2,0,2,1.0
+synthetic_fd_noise,500,0.05,0,0,0,0,0.0
+synthetic_fd_noise,500,0.1,0,0,0,0,0.0

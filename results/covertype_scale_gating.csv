@@ -1,0 +1,4 @@
+dataset,full_rows,evaluated_rows,columns,candidate_rules,accepted_rules,rejected_rules,rejection_rate,mean_confidence,latency_seconds
+covertype,581012,1000,55,187,165,22,0.11764705882352941,1.0,10.284264299989445
+covertype,581012,10000,55,187,165,22,0.11764705882352941,1.0,12.776182600005995
+covertype,581012,100000,55,167,165,2,0.011976047904191617,1.0,37.24961289999192

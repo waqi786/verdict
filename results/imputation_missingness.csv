@@ -1,0 +1,5 @@
+dataset,missingness_rate,accepted_rules,discounted_rules,mean_original_confidence,mean_discounted_confidence
+iris_controlled_missingness,0.0,21,0,0.9859390028486456,0.9859390028486456
+iris_controlled_missingness,0.1,17,5,0.9821307216506949,0.8961016254726283
+iris_controlled_missingness,0.3,17,14,0.9792474375978534,0.6057430668403223
+iris_controlled_missingness,0.5,17,14,0.9603287587510064,0.4389253600581961

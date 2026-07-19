@@ -1,0 +1,13 @@
+dataset,method,version,precision,recall,f1,false_positive_rate,true_positive,false_positive,false_negative,accepted_rules,tested_expectations,coverage,hardware,cost,latency_seconds
+iris,Great Expectations official engine,1.19.0,1.0,0.625,0.7692307692307693,0.0,10,0,6,10,10,profile-derived single-column expectations validated by official GX engine,CPU,0.0,0.4087862968444824
+wine,Great Expectations official engine,1.19.0,1.0,0.6511627906976745,0.7887323943661972,0.0,28,0,15,28,28,profile-derived single-column expectations validated by official GX engine,CPU,0.0,1.0014936923980713
+heart_disease,Great Expectations official engine,1.19.0,0.6923076923076923,0.5454545454545454,0.6101694915254238,0.3076923076923077,18,8,15,26,28,profile-derived single-column expectations validated by official GX engine,CPU,0.0,1.3553857803344727
+titanic,Great Expectations official engine,1.19.0,0.9473684210526315,0.5806451612903226,0.72,0.05263157894736842,18,1,13,19,20,profile-derived single-column expectations validated by official GX engine,CPU,0.0,1.086427927017212
+abalone,Great Expectations official engine,1.19.0,1.0,0.6071428571428571,0.7555555555555554,0.0,17,0,11,17,17,profile-derived single-column expectations validated by official GX engine,CPU,0.0,0.6900026798248291
+breast_cancer,Great Expectations official engine,1.19.0,1.0,0.6666666666666666,0.8,0.0,62,0,31,62,62,profile-derived single-column expectations validated by official GX engine,CPU,0.0,2.911076307296753
+diabetes,Great Expectations official engine,1.19.0,1.0,0.6666666666666666,0.8,0.0,22,0,11,22,22,profile-derived single-column expectations validated by official GX engine,CPU,0.0,0.9469258785247803
+digits,Great Expectations official engine,1.19.0,1.0,0.6666666666666666,0.8,0.0,130,0,65,130,130,profile-derived single-column expectations validated by official GX engine,CPU,0.0,6.507263898849487
+linnerud,Great Expectations official engine,1.19.0,1.0,0.6666666666666666,0.8,0.0,12,0,6,12,12,profile-derived single-column expectations validated by official GX engine,CPU,0.0,0.47551655769348145
+german_credit,Great Expectations official engine,1.19.0,1.0,0.5686274509803921,0.725,0.0,29,0,22,29,29,profile-derived single-column expectations validated by official GX engine,CPU,0.0,1.8573968410491943
+adult_census,Great Expectations official engine,1.19.0,1.0,0.5294117647058824,0.6923076923076924,0.0,18,0,16,18,19,profile-derived single-column expectations validated by official GX engine,CPU,0.0,3.755899429321289
+air_quality,Great Expectations official engine,1.19.0,1.0,0.6666666666666666,0.8,0.0,28,0,14,28,28,profile-derived single-column expectations validated by official GX engine,CPU,0.0,2.1841399669647217

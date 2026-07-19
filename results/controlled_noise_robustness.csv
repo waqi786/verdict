@@ -1,0 +1,9 @@
+scenario,sample_size,permutations,candidate_rules,accepted_rules,rejected_rules,precision,recall,f1,false_positive_rate,true_positive,false_positive,false_negative,mean_confidence,noise_rate
+functional_dependency_noise,50,100,4,2,2,1.0,1.0,1.0,0.0,2,0,0,0.9801980198019802,0.0
+functional_dependency_noise,50,100,4,2,2,0.0,0.0,0.0,1.0,0,2,0,0.9801980198019802,0.05
+functional_dependency_noise,50,100,4,2,2,0.0,0.0,0.0,1.0,0,2,0,0.9801980198019802,0.1
+functional_dependency_noise,50,100,4,2,2,0.0,0.0,0.0,1.0,0,2,0,0.9801980198019802,0.2
+functional_dependency_noise,100,100,4,2,2,1.0,1.0,1.0,0.0,2,0,0,0.9801980198019802,0.0
+functional_dependency_noise,100,100,4,2,2,0.0,0.0,0.0,1.0,0,2,0,0.9801980198019802,0.05
+functional_dependency_noise,100,100,4,2,2,0.0,0.0,0.0,1.0,0,2,0,0.9801980198019802,0.1
+functional_dependency_noise,100,100,4,2,2,0.0,0.0,0.0,1.0,0,2,0,0.9801980198019802,0.2

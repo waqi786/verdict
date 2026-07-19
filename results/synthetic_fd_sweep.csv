@@ -1,0 +1,25 @@
+dataset,sample_size,method,precision,recall,f1,false_positive_rate,true_positive,false_positive,false_negative,rule_count
+synthetic_fd_A_to_B,20,SmallDQ-FDR,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,20,TANE Exact FD Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,20,CORDS-Style Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,20,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,2,0
+synthetic_fd_A_to_B,30,SmallDQ-FDR,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,30,TANE Exact FD Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,30,CORDS-Style Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,30,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,2,0
+synthetic_fd_A_to_B,50,SmallDQ-FDR,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,50,TANE Exact FD Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,50,CORDS-Style Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,50,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,2,0
+synthetic_fd_A_to_B,100,SmallDQ-FDR,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,100,TANE Exact FD Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,100,CORDS-Style Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,100,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,2,0
+synthetic_fd_A_to_B,200,SmallDQ-FDR,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,200,TANE Exact FD Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,200,CORDS-Style Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,200,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,2,0
+synthetic_fd_A_to_B,500,SmallDQ-FDR,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,500,TANE Exact FD Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,500,CORDS-Style Baseline,1.0,1.0,1.0,0.0,2,0,0,2
+synthetic_fd_A_to_B,500,Heuristic Baseline,0.0,0.0,0.0,0.0,0,0,2,0

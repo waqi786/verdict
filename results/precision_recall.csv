@@ -1,0 +1,49 @@
+dataset,method,precision,recall,f1,false_positive_rate,true_positive,false_positive,false_negative,coverage,hardware,cost,runtime
+iris,SmallDQ-FDR,0.7619047619047619,1.0,0.8648648648648648,0.23809523809523808,16,5,0,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+iris,Heuristic Baseline,1.0,0.9375,0.967741935483871,0.0,15,0,1,single-column only,CPU,0.0,seconds
+iris,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,16,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+iris,CORDS-Style Baseline,0.1,0.0625,0.07692307692307693,0.9,1,9,15,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+wine,SmallDQ-FDR,0.8936170212765957,0.9767441860465116,0.9333333333333332,0.10638297872340426,42,5,1,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+wine,Heuristic Baseline,1.0,0.9767441860465116,0.988235294117647,0.0,42,0,1,single-column only,CPU,0.0,seconds
+wine,TANE Exact FD Baseline,0.0,0.0,0.0,1.0,0,1,43,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+wine,CORDS-Style Baseline,0.014492753623188406,0.023255813953488372,0.017857142857142856,0.9855072463768116,1,68,42,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+heart_disease,SmallDQ-FDR,0.7619047619047619,0.9696969696969697,0.8533333333333334,0.23809523809523808,32,10,1,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+heart_disease,Heuristic Baseline,0.7619047619047619,0.9696969696969697,0.8533333333333334,0.23809523809523808,32,10,1,single-column only,CPU,0.0,seconds
+heart_disease,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,33,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+heart_disease,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,39,33,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+titanic,SmallDQ-FDR,0.9117647058823529,1.0,0.9538461538461539,0.08823529411764706,31,3,0,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+titanic,Heuristic Baseline,0.9032258064516129,0.9032258064516129,0.9032258064516129,0.0967741935483871,28,3,3,single-column only,CPU,0.0,seconds
+titanic,TANE Exact FD Baseline,0.0,0.0,0.0,1.0,0,9,31,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+titanic,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,44,31,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+abalone,SmallDQ-FDR,0.5714285714285714,1.0,0.7272727272727273,0.42857142857142855,28,21,0,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+abalone,Heuristic Baseline,1.0,0.9285714285714286,0.962962962962963,0.0,26,0,2,single-column only,CPU,0.0,seconds
+abalone,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,28,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+abalone,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,36,28,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+breast_cancer,SmallDQ-FDR,0.543859649122807,1.0,0.7045454545454546,0.45614035087719296,93,78,0,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+breast_cancer,Heuristic Baseline,1.0,1.0,1.0,0.0,93,0,0,single-column only,CPU,0.0,seconds
+breast_cancer,TANE Exact FD Baseline,0.0,0.0,0.0,1.0,0,75,93,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+breast_cancer,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,100,93,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+diabetes,SmallDQ-FDR,0.9428571428571428,1.0,0.9705882352941176,0.05714285714285714,33,2,0,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+diabetes,Heuristic Baseline,1.0,1.0,1.0,0.0,33,0,0,single-column only,CPU,0.0,seconds
+diabetes,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,33,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+diabetes,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,45,33,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+digits,SmallDQ-FDR,0.9653465346534653,1.0,0.982367758186398,0.034653465346534656,195,7,0,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+digits,Heuristic Baseline,1.0,1.0,1.0,0.0,195,0,0,single-column only,CPU,0.0,seconds
+digits,TANE Exact FD Baseline,0.0,0.0,0.0,1.0,0,100,195,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+digits,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,100,195,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+linnerud,SmallDQ-FDR,0.0,0.0,0.0,0.0,0,0,18,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+linnerud,Heuristic Baseline,1.0,1.0,1.0,0.0,18,0,0,single-column only,CPU,0.0,seconds
+linnerud,TANE Exact FD Baseline,0.0,0.0,0.0,0.0,0,0,18,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+linnerud,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,1,18,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+german_credit,SmallDQ-FDR,1.0,0.9803921568627451,0.99009900990099,0.0,50,0,1,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+german_credit,Heuristic Baseline,1.0,0.9803921568627451,0.99009900990099,0.0,50,0,1,single-column only,CPU,0.0,seconds
+german_credit,TANE Exact FD Baseline,0.0,0.0,0.0,1.0,0,1,51,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+german_credit,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,100,51,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+adult_census,SmallDQ-FDR,0.9444444444444444,1.0,0.9714285714285714,0.05555555555555555,34,2,0,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+adult_census,Heuristic Baseline,1.0,1.0,1.0,0.0,34,0,0,single-column only,CPU,0.0,seconds
+adult_census,TANE Exact FD Baseline,0.0,0.0,0.0,1.0,0,2,34,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+adult_census,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,81,34,sampled chi-square correlations + soft FDs,CPU,0.0,seconds
+air_quality,SmallDQ-FDR,0.7368421052631579,1.0,0.8484848484848484,0.2631578947368421,42,15,0,single-column + cross-column + semantic + imputation-aware + BH-FDR,CPU,0.0,seconds
+air_quality,Heuristic Baseline,1.0,1.0,1.0,0.0,42,0,0,single-column only,CPU,0.0,seconds
+air_quality,TANE Exact FD Baseline,0.0,0.0,0.0,1.0,0,2,42,functional dependencies only; local levelwise implementation,CPU,0.0,seconds
+air_quality,CORDS-Style Baseline,0.0,0.0,0.0,1.0,0,79,42,sampled chi-square correlations + soft FDs,CPU,0.0,seconds

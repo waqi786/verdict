@@ -1,0 +1,2 @@
+annotators,annotator_description,rules,cohen_kappa_3class,cohen_kappa_valid_invalid_only,exact_agreement_rules,exact_agreement_rate,validator1_mean_confidence,validator2_mean_confidence,mean_confidence,valid_valid_agreements,invalid_invalid_agreements,unsure_unsure_agreements,disagreements
+2,two independent final-year undergraduate Data Science students,50,0.7340425531914894,0.7836990595611285,45,0.9,4.34,4.06,4.2,36,7,2,5

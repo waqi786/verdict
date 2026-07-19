@@ -1,0 +1,10 @@
+scenario,sample_size,permutations,candidate_rules,accepted_rules,rejected_rules,precision,recall,f1,false_positive_rate,true_positive,false_positive,false_negative,mean_confidence
+single_column_quality,30,100,5,0,5,0.0,0.0,0.0,0.0,0,0,3,0.0
+single_column_quality,50,100,5,0,5,0.0,0.0,0.0,0.0,0,0,3,0.0
+single_column_quality,100,100,5,3,2,1.0,1.0,1.0,0.0,3,0,0,0.9901324512994435
+functional_dependency,30,100,4,2,2,1.0,1.0,1.0,0.0,2,0,0,0.9801980198019802
+functional_dependency,50,100,4,2,2,1.0,1.0,1.0,0.0,2,0,0,0.9801980198019802
+functional_dependency,100,100,4,2,2,1.0,1.0,1.0,0.0,2,0,0,0.9801980198019802
+correlation,30,100,4,1,3,1.0,1.0,1.0,0.0,1,0,0,0.9603960396039604
+correlation,50,100,4,1,3,1.0,1.0,1.0,0.0,1,0,0,0.9603960396039604
+correlation,100,100,4,1,3,1.0,1.0,1.0,0.0,1,0,0,0.9603960396039604
