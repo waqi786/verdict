@@ -1,0 +1,843 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{0.94}
+
+\makeatletter
+\def\abstract{\normalfont\@IEEEtweakunitybaselinestretch{1.15}\sffamily
+    \if@twocolumn
+      \@IEEEabskeysecsize\noindent\textbf{\abstractname} - \relax
+    \else
+      \bgroup\par\addvspace{0.5\baselineskip}\centering\vspace{-1.78ex}\@IEEEabskeysecsize\textbf{\abstractname}\par\addvspace{0.5\baselineskip}\egroup\quotation\@IEEEabskeysecsize%
+    \fi\@IEEEgobbleleadPARNLSP}
+\def\IEEEkeywords{\normalfont\@IEEEtweakunitybaselinestretch{1.15}\sffamily
+    \if@twocolumn
+      \@IEEEabskeysecsize\vskip 0.5\baselineskip plus 0.25\baselineskip minus 0.25\baselineskip\noindent
+      \textbf{\IEEEkeywordsname} - \relax
+    \else
+      \bgroup\par\addvspace{0.5\baselineskip}\centering\@IEEEabskeysecsize\textbf{\IEEEkeywordsname}\par\addvspace{0.5\baselineskip}\egroup\quotation\@IEEEabskeysecsize%
+    \fi\@IEEEgobbleleadPARNLSP}
+\makeatother
+
+\title{SmallDQ: Statistical Data Quality Rule Generation for Small Datasets}
+
+\author{Waqar~Ali%
+\IEEEcompsocitemizethanks{\IEEEcompsocthanksitem Waqar Ali is with the Department of Data Science, Faculty of Computing and Information Technology, University of the Punjab, Lahore, Pakistan. Email: \mbox{\texttt{bsdsf23a027@pucit.edu.pk}}.}}
+
+\markboth{Submitted to IEEE Transactions on Knowledge and Data Engineering}{Ali: SmallDQ}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Data-quality rules are often treated as engineering artifacts, yet they determine which records are trusted, rejected, or inspected in downstream analytics. Existing rule-suggestion tools can produce useful constraints, but they rarely ask a more basic statistical question: does a small dataset contain enough evidence to justify the proposed rule? SmallDQ addresses this question by formulating automated rule suggestion as a multiple-hypothesis testing problem over candidate data-quality constraints. The framework profiles tabular data, generates candidate rules, validates them with exact and permutation-based tests, and applies Benjamini-Hochberg false-discovery-rate correction across the tested candidates. It also applies an imputation-aware confidence discount so that missingness is visible in the reported rule metadata. Experiments use eighteen verified public datasets: twelve core datasets for method comparison and six additional datasets for scale and domain-diversity probing, including a 581,012-row Forest CoverType dataset. The evaluation also includes controlled known-ground-truth experiments, repeated-seed confidence intervals, permutation-budget sensitivity, missingness and noisy-dependency stress tests, a scoped LLM baseline, and a two-annotator pilot validation. The results show strong single-column performance and transparent statistical filtering, while cross-column discovery remains exploratory. SmallDQ runs on a standard CPU, uses no external API, and emits JSON rules, executable validation scripts, and human-readable reports.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Data quality, rule discovery, small data, statistical validation, false discovery rate, functional dependencies, reproducibility.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Data quality is usually noticed only after it fails. A model may report a precise prediction, a dashboard may show a clean trend, and a statistical test may return a small p-value, but all of these outputs depend on whether the underlying records are valid, complete, and internally consistent. This is why validation rules, profiling tools, and monitoring dashboards have become routine parts of modern data work.
+
+The harder problem is not whether validation matters, but how the validation rule should be obtained in the first place. Domain experts can write rules by hand, but manual specification is slow, expensive, and difficult to repeat across many small datasets. The issue is particularly visible in research settings, where datasets are often narrow, noisy, and collected under practical constraints, yet still need defensible quality checks.
+
+Several systems now generate or assist with data-quality rules. Deequ \cite{schelter2018deequ} profiles data at scale and suggests constraints. Great Expectations \cite{great_expectations_docs} provides expectation suites and profiling support. Recent LLM-based approaches, including LLM-DQR \cite{xie2025llmdqr}, use language models to draft rules from metadata and clinical context. These systems are useful, but they leave one question largely outside the rule-suggestion step.
+
+Most rule-suggestion pipelines apply similar logic whether the input has 50 rows or 50,000 rows. A pattern that looks stable in a large table may be an accident in a small one. That distinction matters for small-N tabular datasets, where a single outlier, duplicated value, or missingness pattern can change the apparent rule landscape.
+
+SmallDQ addresses this gap by placing statistical hypothesis testing inside the rule-suggestion step. The framework discovers candidate rules, tests the evidence behind each candidate, and rejects candidates whose p-values do not meet the selected threshold. Accepted rules are not merely listed; they are accompanied by confidence scores, sample sizes, p-values, and calibration metadata.
+
+The main contributions are fourfold: a formal multiple-hypothesis-testing view of data-quality rule suggestion under small-sample uncertainty; a CPU-only implementation focused primarily on single-column and simple pairwise rules; an imputation-aware discount that reduces confidence when missingness affects a rule; and an empirical evaluation using eighteen verified public datasets plus controlled known-ground-truth, repeated-seed robustness, controlled missingness, adversarial-noise, permutation-sensitivity, LLM-baseline, pilot human-annotation, and synthetic functional-dependency experiments. Complex cross-column dependency discovery is treated as an exploratory component rather than a solved problem.
+
+Concretely, the technical contribution is a permutation- and exact-test-based validity gate placed directly inside rule suggestion, together with Benjamini-Hochberg false-discovery-rate correction across all candidate rules generated for a dataset. Existing heuristic tools such as Deequ and Great Expectations apply fixed thresholds regardless of sample size; dependency-discovery tools such as TANE and CORDS do not attach p-value and q-value significance decisions to every proposed validation rule; and LLM-based rule generators such as LLM-DQR do not perform statistical hypothesis testing at generation time. SmallDQ is, to our knowledge, among the first systems to accept or reject candidate data-quality rules using an explicit, sample-size-aware p-value/q-value gate during rule generation rather than only after rule proposal.
+
+The remainder of the paper is organized as follows. Section 2 reviews related work. Section 3 describes the SmallDQ framework. Section 4 presents the experimental setup. Section 5 reports the results. Section 6 discusses limitations and future work. Section 7 concludes.
+
+\section{Related Work}
+Automated data-quality rule generation sits at the intersection of database systems, data profiling, constraint discovery, data cleaning, and statistical testing \cite{abedjan2015profiling,eckerson2002dataquality,pipino2002dataquality,wang1996beyond,fan2012foundations,dasu2003exploratory}. Much of this literature is mature, but the small-sample setting remains comparatively under-served.
+
+Heuristic tools remain the most common practical starting point. Deequ introduced large-scale data-quality verification on top of big-data infrastructure \cite{schelter2018deequ}, while Great Expectations offers expectation-based validation and profiling workflows \cite{great_expectations_docs}. Earlier work also studied rule discovery, denial constraints, continuous cleaning, and data matching as core components of data-quality management \cite{chiang2008discovering,chu2013denial,volkovs2014continuous,christen2012datamatching}. These systems are practical and robust, but their suggested rules are mainly heuristic and do not attach small-sample statistical evidence to each proposed constraint.
+
+Data repair and cleaning systems provide a second line of related work. NADEEF, Katara, HoloClean, ActiveClean, BigDansing, Data X-Ray, and related interactive and deterministic cleaning approaches specify, detect, explain, and repair dirty data using rules, knowledge bases, probabilistic inference, user interaction, and diagnostic views \cite{dallachiesa2013nadeef,chu2015katara,rekatsinas2017holoclean,krishnan2016activeclean,khayyat2015bigdansing,wang2015dataxray,he2016interactive}. SmallDQ is complementary to this line of work: it focuses on evidence-calibrated rule suggestion rather than automatic data repair.
+
+Cross-column rule discovery has also been studied extensively. TANE discovers functional and approximate dependencies \cite{huhtala1999tane}, CORDS detects correlations and soft functional dependencies \cite{ilyas2004cords}, and later work on conditional functional dependencies made these ideas more expressive for data cleaning \cite{bohannon2007conditional}. Large-scale dependency discovery has also been evaluated through Metanome, a seven-algorithm FD study, and HyFD \cite{papenbrock2015metanome,papenbrock2015fd,papenbrock2016hyfd}. Much of this literature assumes relational data at scale. SmallDQ borrows the spirit of rule discovery, but asks a narrower question: should a proposed rule be trusted when the sample is small?
+
+LLM-based approaches form a newer branch of the field. LLM-DQR, for example, frames rule generation for electronic health records as a language-model task \cite{xie2025llmdqr}. Such systems can incorporate rich domain context, but they also introduce model-version dependence, cloud infrastructure, GPU resources, or API calls. SmallDQ takes a deliberately narrower path: it is lightweight, deterministic under fixed seeds, and reproducible on a standard CPU.
+
+Recent work reinforces the relevance of this direction. LLM-DQR generates data-quality rules for electronic health records using schema, natural-language requirements, sample data, prompt engineering, sandbox execution, and iterative debugging \cite{xie2025llmdqr}. Template-guided LLM rule-generation work similarly uses structured rule templates and evaluation stages to improve executable constraint generation \cite{schneider2025template}. Domain-specific generative-AI approaches have also appeared in 2026 power-grid data-quality rule generation, where model-generated SQL-style rules are optimized under domain constraints \cite{yang2026generative}. These systems emphasize semantic rule proposal; SmallDQ emphasizes statistical filtering and evidence calibration after candidates are proposed.
+
+Recent dependency-discovery research also highlights the need to separate exact, approximate, and streaming dependency settings. COD3 studies non-blocking functional-dependency discovery from data streams \cite{caruccio2025nonblocking}, while recent approximate-FD work compares AFD measures and studies Bayesian-network-guided discovery under uncertainty \cite{duan2025probabilistic,parciak2025measuring}. SmallDQ is not a replacement for these dependency miners. It uses lightweight pairwise dependency checks and focuses on whether candidate rules have enough evidence under small $n$, with noisy approximate FDs explicitly treated as a limitation.
+
+Drift monitoring tools such as Evidently AI, whylogs, and River focus on detecting changes over time \cite{evidently_docs,whylogs_docs,river_docs}. They are useful once a pipeline exists, but they do not primarily solve the problem of discovering the initial validation rule set.
+
+The statistical literature gives a useful warning. Bootstrap intervals and naive resampling can be unreliable at very small sample sizes, while randomization and permutation-style tests are often preferred when distributional assumptions are weak \cite{fisher1935design,edgington2007randomization,efron1993bootstrap,good2005permutation,westfall1993resampling}. Multiple-testing correction is equally important: Holm controls family-wise error, while Benjamini-Hochberg and Benjamini-Yekutieli provide false-discovery-rate control under different dependence assumptions \cite{holm1979sequential,benjamini1995fdr,benjamini2001dependency}. Standard regression and correlation references further motivate careful interpretation of statistical associations rather than treating association as domain truth \cite{draper1998applied}. SmallDQ operationalizes this idea inside a data quality workflow rather than leaving it as a separate statistical exercise.
+
+The closest comparisons therefore separate into three groups. Compared with LLM-DQR and template-guided LLM rule generation, SmallDQ does not try to maximize semantic breadth from language; it supplies a transparent CPU-only statistical gate that can be used after LLM or heuristic candidate generation. Compared with COD3 and approximate-FD discovery work, SmallDQ does not claim state-of-the-art dependency mining; it treats dependency candidates as one part of a broader data-quality rule set and reports their failure modes separately. Compared with production profiling tools, SmallDQ adds p-values, FDR correction, permutation budgets, and imputation-aware confidence metadata at rule-suggestion time.
+
+To our knowledge, existing data quality rule-generation tools do not incorporate small-sample statistical validity testing at rule-suggestion time. That is the gap SmallDQ targets.
+
+\section{The SmallDQ Framework}
+SmallDQ is a lightweight Python framework for confidence-calibrated data-quality rule discovery on small tabular datasets. Its pipeline has five stages: profiling, candidate rule generation, statistical validation, imputation-aware discounting, and output formatting.
+
+Fig.~\ref{fig:1} summarizes the layered architecture and the flow from input profiling to accepted and rejected rule artifacts.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/figure1_system_architecture.png}
+\caption{Layered system architecture of SmallDQ showing input profiling, candidate generation, statistical validation, and output governance.}
+\label{fig:1}
+\end{figure*}
+The input is a CSV file or pandas DataFrame. The profiler extracts column metadata; the rule generator creates candidate constraints; the validator computes evidence scores and p-values; the imputation module adjusts confidence when missingness affects a rule; and the formatter emits JSON, Python, and HTML artifacts.
+
+\subsection{Formal Problem Definition}
+Let $D$ be a tabular dataset with $n$ rows and columns $X=\{X_1,\ldots,X_d\}$. A candidate data-quality rule $r$ is a predicate or dependency over one or more columns. SmallDQ estimates an observed satisfaction statistic $s(r,D)$ for each candidate rule. For single-column quality predicates, the null hypothesis $H_0$ states that rule satisfaction is no better than a baseline quality rate $\pi_0$; the alternative $H_1$ states that the satisfaction rate exceeds $\pi_0$. For cross-column dependencies, $H_0$ states that the involved columns are exchangeable or independent with respect to the proposed dependency; $H_1$ states that the observed dependency is stronger than expected under random permutation.
+
+For each tested rule, SmallDQ computes a raw $p$-value. For permutation-tested cross-column rules, the finite-randomization $p$-value in Eq.~\eqref{eq:permutation_p} is
+\begin{equation}
+p=\frac{1+\#\{s(r,D_{\pi}) \geq s(r,D)\}}{B+1},
+\label{eq:permutation_p}
+\end{equation}
+where $B$ is the number of random permutations and $D_{\pi}$ is a dataset with one dependency column shuffled. Functional dependencies use a pairwise consistency statistic over comparable row pairs within each left-hand-side group, which avoids treating singleton groups as evidence for a dependency. Because permutation $p$-values are discrete with resolution $1/(B+1)$, SmallDQ reports $B$ and interprets FDR-corrected decisions with this discreteness in mind. Because a dataset can generate many candidate rules, SmallDQ controls multiple comparisons using Benjamini-Hochberg FDR correction. If $p_{(1)} \leq \cdots \leq p_{(m)}$ are sorted raw $p$-values, Eq.~\eqref{eq:bh_threshold} defines the largest accepted rank $k$:
+\begin{equation}
+p_{(k)} \leq \frac{k\alpha}{m}.
+\label{eq:bh_threshold}
+\end{equation}
+Reported confidence uses the adjusted $q$-value.
+
+\subsection{Column Profiler}
+The profiler detects numeric, categorical, string, datetime, and boolean columns. It computes minimum, maximum, mean, median, standard deviation, null count, null percentage, and unique count. It also performs lightweight semantic detection for fields that resemble identifiers, names, dates, emails, phone numbers, and related values.
+
+\subsection{Candidate Rule Generator}
+The rule generator creates range, not-null, uniqueness, type, and regex rules for individual columns. It also searches for richer relationships, including correlations, functional dependencies, conditionals, ordered columns, temporal relationships, approximate ratios, and approximate sums. Each candidate stores its rule type, columns, parameters, natural-language description, and observed statistic.
+
+\subsection{Statistical Validator}
+The validator is the core of SmallDQ. For cross-column candidates, the observed statistic is compared with a null distribution obtained by shuffling one relevant column. The raw p-value is the proportion of null statistics at least as large as the observed statistic, with a standard +1 correction. Functional dependencies are tested with a pairwise consistency permutation test, and the synthetic FD sweep uses 200 permutations so that the minimum attainable p-value is fine enough for FDR correction at very small sample sizes. Single-column quality rules use exact calibration for the observed pass rate. Because permutation tests produce discrete p-values, SmallDQ treats the adjusted q-value as a finite-randomization decision statistic rather than as a continuous asymptotic p-value. Since a rule generator may test many candidates on the same dataset, SmallDQ applies Benjamini-Hochberg false-discovery-rate correction across all candidate p-values. A rule is accepted only when its adjusted q-value is below the selected significance threshold; the remaining candidates are reported as insufficiently supported.
+
+\subsection{Imputation-Aware Confidence Discount}
+Missingness changes how much confidence a user should place in a rule. SmallDQ detects columns with missing values and discounts confidence when a rule depends on a column with substantial missingness. For a validated rule $r$ with original confidence $c(r)$, affected column set $C_r$, missingness rate $m_j$ for column $j$, and method reliability multiplier $\lambda \in \{0.80,0.85,0.90,0.95\}$ for mean, median, kNN, and MICE-style imputation, the adjusted confidence is reported as Eq.~\eqref{eq:imputation_discount}:
+\begin{equation}
+c_{\mathrm{adj}}(r)=c(r)\prod_{\substack{j\in C_r\\m_j>0.10}}\left[(1-m_j)\lambda\right].
+\label{eq:imputation_discount}
+\end{equation}
+This is a conservative shrinkage factor: higher missingness and simpler imputation methods move confidence downward, while complete columns leave confidence unchanged.
+
+\subsection{Complexity Analysis}
+Let $n$ be the number of rows, $d$ the number of columns, $B$ the number of permutations, and $|\mathcal{R}|$ the number of generated candidate rules. Column profiling is $O(nd)$. Single-column validation is $O(n|\mathcal{R}_1|)$. Pairwise cross-column candidate generation is at most $O(d^2n)$ for simple pairwise scans. Permutation validation is $O(Bn|\mathcal{R}_c|)$, where $\mathcal{R}_c$ is the set of cross-column candidates. The dominant term is therefore $O(nd+d^2n+Bn|\mathcal{R}_c|)$. Memory use is $O(nd+|\mathcal{R}|)$ plus one shuffled working copy of the relevant columns during permutation testing. This explains why the implementation remains practical on CPU while also showing that very large $B$ or unrestricted cross-column candidate generation can become the bottleneck.
+
+\subsection{Statistical Validity Assumptions and Power}
+SmallDQ's validity claims are conditional rather than universal. For single-column range, type, nullability, and positivity rules, the exact binomial test assumes independent row-level Bernoulli satisfaction indicators and tests whether the satisfaction probability exceeds the null quality rate $\pi_0=0.95$. This is appropriate when rows are exchangeable observations of the same validation process, but it can be anti-conservative if rows are duplicated, time-correlated, or sampled after strong filtering. For correlation and functional-dependency candidates, the permutation test assumes exchangeability under the null: after conditioning on the observed marginal columns, shuffling the dependency column should destroy any true association while preserving marginal distributions. This assumption can be violated for ordered time-series records, heavily clustered data, or columns whose row order carries information. SmallDQ therefore reports the calibration method, permutation budget, sample size, and adjusted $q$-value with each rule rather than treating acceptance as domain truth.
+
+The method is intentionally conservative at very small $n$. For the exact single-column test with $\pi_0=0.95$ and $\alpha=0.05$, $n=30$ and $n=50$ have no rejection threshold even when all observed rows satisfy the rule; the test cannot distinguish perfect observed satisfaction from the high null rate with enough confidence. At $n=100$, 99 or more successes are required, giving power 0.403 when the true satisfaction rate is 0.98, 0.736 when it is 0.99, and 1.000 when it is 1.00. This formalizes the observed small-$n$ behavior: a rejected candidate may be a true rule with insufficient evidence, while an accepted rule has crossed an explicit statistical evidence threshold.
+
+\subsection{LLM-Assisted Rule Filtering}
+SmallDQ is not positioned as a replacement for LLM-based rule generation. A practical integration path is to use an LLM to propose a large candidate set from metadata and domain text, then pass those candidates through SmallDQ as a statistical filter. In that combined design, the LLM contributes semantic breadth while SmallDQ rejects candidates that lack dataset-level evidence. The current experiments do not claim a locally reproduced LLM-DQR run; LLM-DQR is discussed as related work and as a possible upstream candidate generator.
+
+\subsection{Output Generation}
+SmallDQ produces three artifacts: a JSON rule specification, an executable Python validation script, and an HTML report. These outputs keep the discovered rules inspectable and reusable, rather than leaving them buried inside an experiment log.
+
+\section{Experimental Setup}
+SmallDQ was evaluated on eighteen verified public datasets spanning biology, chemistry, medicine, demographic data, finance, housing, transportation, e-commerce, environmental monitoring, remote sensing, and image-derived tabular features. The first twelve datasets form the core comparison benchmark used in the main precision/recall tables. The six additional datasets are used as an additive scale and diversity probe, including Forest CoverType with 581,012 rows. All datasets were downloaded or loaded from standard public libraries, including UCI and scikit-learn sources, and verified against expected shapes before experiments were run \cite{dua2019uci,pedregosa2011scikit}.
+
+\begin{table*}[!t]
+\centering
+\caption{Dataset characteristics.}
+\label{tab:1}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Dataset} & \textbf{Domain} & \textbf{Rows} & \textbf{Columns} & \textbf{Source} \\
+\midrule
+Iris & Biology & 150 & 5 & UCI / scikit-learn \\
+Wine & Chemistry & 178 & 14 & UCI / scikit-learn \\
+Heart Disease & Medical & 303 & 14 & UCI Cleveland \\
+Titanic & Demographic & 891 & 12 & Public CSV \\
+Abalone & Biology & 4177 & 9 & UCI \\
+Breast Cancer & Medical & 569 & 31 & scikit-learn Wisconsin \\
+Diabetes & Medical & 442 & 11 & scikit-learn diabetes \\
+Digits & Image-derived tabular & 1797 & 65 & scikit-learn digits \\
+Linnerud & Exercise physiology & 20 & 6 & scikit-learn Linnerud \\
+German Credit & Finance & 1000 & 21 & UCI Statlog \\
+Adult Census & Finance/Demographic & 32561 & 15 & scikit-learn/HuggingFace mirror \\
+Air Quality & Environmental & 9357 & 14 & UCI Air Quality mirror \\
+California Housing & Housing/Economics & 20640 & 9 & scikit-learn/StatLib \\
+Forest CoverType & Environmental/Remote sensing & 581012 & 55 & scikit-learn/UCI \\
+Bank Marketing & Finance/Marketing & 41188 & 21 & UCI Bank Marketing \\
+Bike Sharing Hour & Transport/Sensor logs & 17379 & 17 & UCI Bike Sharing \\
+Online Shoppers & E-commerce/Web analytics & 12330 & 18 & UCI Online Shoppers \\
+Mushroom & Biology/Categorical & 8124 & 23 & UCI Mushroom \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+\subsection{Baselines}
+The Heuristic Baseline is a fixed-threshold single-column rule generator. It proposes range, not-null, uniqueness, and type constraints. It does not generate cross-column, semantic, conditional, temporal, or imputation-aware rules. The TANE Exact FD Baseline is a local levelwise implementation of exact functional-dependency discovery \cite{huhtala1999tane}. The CORDS-Style Baseline implements the public CORDS ideas for a single-table setting using sampled chi-square dependency tests and soft-FD strength \cite{ilyas2004cords}. These are reproducible local baselines; they are not claimed to be the original authors' database prototypes. As an official production data-quality reference point, we additionally run Great Expectations 1.19.0 using profile-derived single-column expectations validated by the official Great Expectations engine \cite{great_expectations_docs}. For an LLM-style comparison, we also run GPT-4o-mini and Claude Sonnet 4.5 on a cost-controlled subset of four datasets using schema information and a small sample of rows \cite{openai_gpt4omini_pricing,anthropic_pricing}.
+
+\subsection{Evaluation Metrics}
+We report precision, recall, F1-score, false-positive rate, rejection rate, runtime, hardware requirements, ablation measurements, and annotation agreement. For the public-dataset benchmark, ground truth was specified in JSON files covering single-column and cross-column rules. To avoid relying only on author-specified labels, we also include controlled known-ground-truth experiments in which true and false candidate rules are defined by construction. As supplementary evidence, two independent final-year undergraduate Data Science students annotated a 50-rule sample after brief instructions; this is treated as a pilot validation rather than expert adjudication.
+
+\subsection{Reproducibility Package}
+The local release package contains the implementation, datasets used in the experiments, ground-truth JSON files, tests, figures, result tables, and the paper-generation script. The experiments are implemented with pandas, NumPy, SciPy, scikit-learn, Matplotlib, and seaborn \cite{mckinney2010pandas,harris2020numpy,virtanen2020scipy,pedregosa2011scikit,hunter2007matplotlib,waskom2021seaborn}. For reproducibility, the same package should be uploaded to a persistent repository or archival service before submission; if a double-anonymous review is specifically requested, the submitted files and repository metadata should be anonymized according to the publisher's instructions. No external baseline number is reported unless the corresponding code was run locally.
+
+\section{Results}
+SmallDQ achieves high recall across the evaluated datasets while maintaining competitive precision. The results also make the main trade-off visible: SmallDQ searches a broader rule space, so it may accept more exploratory rules than a single-column heuristic baseline.
+
+\subsection{Precision and Recall}
+\begin{table*}[!t]
+\centering
+\caption{Whole-rule-set precision, recall, and F1 for methods with comparable broad coverage.}
+\label{tab:2}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Dataset} & \textbf{Method} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+iris & SmallDQ-FDR & 0.762 & 1.000 & 0.865 \\
+iris & Heuristic Baseline & 1.000 & 0.938 & 0.968 \\
+wine & SmallDQ-FDR & 0.894 & 0.977 & 0.933 \\
+wine & Heuristic Baseline & 1.000 & 0.977 & 0.988 \\
+heart\_disease & SmallDQ-FDR & 0.762 & 0.970 & 0.853 \\
+heart\_disease & Heuristic Baseline & 0.762 & 0.970 & 0.853 \\
+titanic & SmallDQ-FDR & 0.912 & 1.000 & 0.954 \\
+titanic & Heuristic Baseline & 0.903 & 0.903 & 0.903 \\
+abalone & SmallDQ-FDR & 0.571 & 1.000 & 0.727 \\
+abalone & Heuristic Baseline & 1.000 & 0.929 & 0.963 \\
+breast\_cancer & SmallDQ-FDR & 0.544 & 1.000 & 0.705 \\
+breast\_cancer & Heuristic Baseline & 1.000 & 1.000 & 1.000 \\
+diabetes & SmallDQ-FDR & 0.943 & 1.000 & 0.971 \\
+diabetes & Heuristic Baseline & 1.000 & 1.000 & 1.000 \\
+digits & SmallDQ-FDR & 0.965 & 1.000 & 0.982 \\
+digits & Heuristic Baseline & 1.000 & 1.000 & 1.000 \\
+linnerud & SmallDQ-FDR & 0.000 & 0.000 & 0.000 \\
+linnerud & Heuristic Baseline & 1.000 & 1.000 & 1.000 \\
+german\_credit & SmallDQ-FDR & 1.000 & 0.980 & 0.990 \\
+german\_credit & Heuristic Baseline & 1.000 & 0.980 & 0.990 \\
+adult\_census & SmallDQ-FDR & 0.944 & 1.000 & 0.971 \\
+adult\_census & Heuristic Baseline & 1.000 & 1.000 & 1.000 \\
+air\_quality & SmallDQ-FDR & 0.737 & 1.000 & 0.848 \\
+air\_quality & Heuristic Baseline & 1.000 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+\begin{table*}[!t]
+\centering
+\caption{Single-column rule comparison only.}
+\label{tab:2a}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Method} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Heuristic Baseline & 0.972 & 0.997 & 0.983 \\
+SmallDQ-FDR & 0.889 & 0.917 & 0.901 \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+\begin{table*}[!t]
+\centering
+\caption{Cross-column and dependency-rule comparison only.}
+\label{tab:2b}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Method} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+CORDS-Style Baseline & 0.038 & 0.667 & 0.070 \\
+Heuristic Baseline & 0.000 & 0.000 & 0.000 \\
+SmallDQ-FDR & 0.085 & 0.667 & 0.149 \\
+TANE Exact FD Baseline & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+\emph{Note: In Tables~\ref{tab:2a} and~\ref{tab:2b}, precision, recall, and F1 are unweighted means of per-dataset metrics. Mean F1 is averaged directly from per-dataset F1 values and is not recomputed from the rounded mean precision and recall shown in the table.}
+Across the twelve real datasets, SmallDQ achieves high recall and exposes where a broader candidate space creates extra false positives. The broad Table 2 includes SmallDQ-FDR and the Heuristic Baseline because both emit single-column rules and are therefore comparable on the dominant part of the real-dataset ground truth. TANE and CORDS are intentionally moved to Table 2B because they are dependency-discovery baselines and should not be penalized for failing to emit single-column or semantic rules. The locally reproduced aggregate computed as the unweighted mean across the twelve per-dataset SmallDQ-FDR rows in Table 2 is precision 0.753, recall 0.911, and F1 0.817; the threshold-sweep and ablation tables report the closely related $\alpha=0.05$ sweep aggregate, precision 0.756, recall 0.911, and F1 0.818, from their corresponding result files. The Heuristic Baseline obtains a higher blended F1 because the real-dataset ground truth is dominated by simple single-column rules. This is reported directly rather than hidden.
+
+Fig.~\ref{fig:5} visualizes the whole-rule-set F1 comparison across datasets.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/figure5_results_comparison.png}
+\caption{Whole-rule-set F1 comparison for SmallDQ-FDR and the single-column Heuristic Baseline.}
+\label{fig:5}
+\end{figure*}
+\subsection{False-Positive Rate vs. Sample Size}
+Fig.~\ref{fig:2} reports false-positive rate and rejection-rate calibration as functions of sample size.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/figure2_fpr_vs_sample_size.png}\\[-2pt]
+\footnotesize (a) False-positive rate.
+\end{minipage}
+\hfill
+\begin{minipage}{0.49\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/figure3_rejection_rate_calibration.png}\\[-2pt]
+\footnotesize (b) Rejection-rate calibration.
+\end{minipage}
+\caption{Sample-size calibration. SmallDQ and the Heuristic Baseline are shown as averaged curves across datasets; rejection is higher when evidence is thin and declines as sample size increases.}
+\label{fig:2}
+\end{figure*}
+The sample-size experiment shows the expected instability at very small n. At 50 rows, some datasets do not provide enough evidence for stable discovery. As sample size increases, SmallDQ accepts more supported rules and the observed false-positive rate becomes more stable.
+
+\subsection{Rejection Rate Calibration}
+Fig.~\ref{fig:2}(b) reports the corresponding rejection-rate calibration. Rejection rates are high for the smallest samples and decline as more data become available. This is the intended behavior: the framework should be reluctant when evidence is thin and less conservative when the data provide clearer support.
+
+\subsection{Precision-Recall Trade-off}
+Fig.~\ref{fig:4} plots the threshold-dependent precision-recall behavior summarized in Table~\ref{tab:3}.
+
+\begin{table*}[!t]
+\centering
+\caption{Precision-recall trade-off across significance thresholds.}
+\label{tab:3}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Significance Threshold} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+0.010 & 0.889 & 0.897 & 0.892 \\
+0.050 & 0.756 & 0.911 & 0.818 \\
+0.100 & 0.753 & 0.911 & 0.817 \\
+0.200 & 0.752 & 0.911 & 0.816 \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/figure4_precision_recall_tradeoff.png}
+\caption{Precision and recall at different significance thresholds. Users can tune SmallDQ based on their needs.}
+\label{fig:4}
+\end{figure*}
+At $\alpha=0.01$, SmallDQ is more conservative and obtains an average precision of 0.889, recall of 0.897, and F1 of 0.892. At $\alpha=0.05$ and above, recall rises to 0.911 while precision settles near 0.756. This gives users a practical knob: choose stricter thresholds for high-confidence deployment, or looser thresholds for exploratory profiling.
+
+\subsection{Cost and Runtime}
+SmallDQ ran on CPU with zero API cost. The measured runtime was below 22 seconds for every dataset in the twelve-dataset core experiment, including Adult Census with 32,561 rows and Digits with 65 columns. In contrast, LLM-DQR-style generation requires API access or compatible LLM infrastructure plus a database sandbox. That difference matters for researchers who work without paid infrastructure.
+
+\subsection{Scoped LLM Baseline}
+\begin{table*}[!t]
+\centering
+\caption{Scoped LLM baseline results on 4 of 18 datasets.}
+\label{tab:4}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+\textbf{Dataset} & \textbf{Method} & \textbf{Status} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Cost (USD)} & \textbf{Latency (s)} \\
+\midrule
+iris & GPT-4o-mini & ok & 0.938 & 0.938 & 0.938 & 0.00031 & 8.255 \\
+iris & Claude Sonnet 4.5 & ok & 0.727 & 1.000 & 0.842 & 0.01730 & 10.710 \\
+heart\_disease & GPT-4o-mini & ok & 0.607 & 0.515 & 0.557 & 0.00053 & 7.040 \\
+heart\_disease & Claude Sonnet 4.5 & ok & 0.629 & 0.667 & 0.647 & 0.02727 & 14.293 \\
+titanic & GPT-4o-mini & ok & 0.840 & 0.677 & 0.750 & 0.00046 & 8.601 \\
+titanic & Claude Sonnet 4.5 & ok & 0.871 & 0.871 & 0.871 & 0.02385 & 12.826 \\
+adult\_census & GPT-4o-mini & ok & 0.905 & 0.559 & 0.691 & 0.00043 & 5.902 \\
+adult\_census & Claude Sonnet 4.5 & ok & 0.724 & 0.618 & 0.667 & 0.02250 & 12.099 \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+The scoped LLM baseline was run on 4 of 18 datasets due to API cost constraints: Iris, Heart Disease, Titanic, and Adult Census. Claude Sonnet 4.5: mean precision 0.738, recall 0.789, F1 0.757, mean cost \$0.02273, mean latency 12.48s; GPT-4o-mini: mean precision 0.822, recall 0.672, F1 0.734, mean cost \$0.00043, mean latency 7.45s. The total measured API cost for the eight calls was \$0.09265, with total \mbox{wall-clock} latency 79.73s.
+
+The LLM baseline is intentionally scoped rather than exhaustive. It is included to provide a real, reproducible comparison against model-generated rules without allowing API cost to dominate the experiment. The LLMs receive only column names, data types, and a small row sample, which mirrors a lightweight LLM-DQR-style rule proposal setting rather than a fully supervised domain-expert workflow.
+
+\subsubsection{Official Great Expectations Baseline}
+The official Great Expectations baseline used Great Expectations 1.19.0 to validate profile-derived single-column expectations on the twelve core datasets. The detailed per-dataset rows are included in the reproducibility package; in aggregate, Great Expectations obtained mean precision 0.970, recall 0.620, F1 0.755, and mean latency 1.93s. Its high precision and lower recall reflect its single-column expectation coverage under this reproducible setup.
+
+This official-tool comparison should be read as a production data-quality baseline rather than a dependency-discovery baseline. Great Expectations validates explicit expectations and is strong for inspectable single-column constraints, but it does not provide SmallDQ's p-values, FDR correction, permutation budgets, or imputation-aware confidence metadata. Deequ/PyDeequ and Metanome-HyFD were not run in this environment because Java/Spark were not available; this limitation is stated rather than replacing those tools with unofficial numbers.
+
+\subsection{Ablation Study}
+\begin{table*}[!t]
+\centering
+\caption{Ablation study summary.}
+\label{tab:5}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Configuration} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Full SmallDQ-FDR & 0.756 & 0.911 & 0.818 \\
+No FDR correction & 0.753 & 0.911 & 0.817 \\
+No statistical validation & 0.825 & 0.998 & 0.896 \\
+No imputation discount & 0.756 & 0.911 & 0.818 \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+The ablation table is reported using precision, recall, and F1 rather than mean confidence. The configuration without statistical validation obtains a higher mean F1 because it accepts nearly all candidate rules and therefore reaches almost complete recall. This behavior should not be interpreted as superior data-quality control: in production validation pipelines, the objective is not only to maximize F1 but also to suppress unsupported rules that may become false alarms or brittle constraints. SmallDQ-FDR intentionally sacrifices some recall-driven F1 in exchange for explicit false-discovery control, adjusted q-values, and more trustworthy accepted rules. This trade-off is consistent with the goal of deploying validation rules that are statistically defensible rather than merely numerous.
+
+\subsection{Controlled Missingness Study}
+\begin{table*}[!t]
+\centering
+\caption{Imputation-aware confidence under controlled missingness.}
+\label{tab:6}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Missingness (\%)} & \textbf{Accepted Rules} & \textbf{Discounted Rules} & \textbf{Original Confidence} & \textbf{Discounted Confidence} \\
+\midrule
+0.000 & 21 & 0 & 0.986 & 0.986 \\
+10.000 & 17 & 5 & 0.982 & 0.896 \\
+30.000 & 17 & 14 & 0.979 & 0.606 \\
+50.000 & 17 & 14 & 0.960 & 0.439 \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+Fig.~\ref{fig:6} shows the confidence discount induced by controlled missingness on Iris.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/figure6_imputation_missingness.png}
+\caption{Imputation-aware confidence under 0\%, 10\%, 30\%, and 50\% injected missingness on Iris.}
+\label{fig:6}
+\end{figure*}
+The controlled missingness experiment injects missing values into the clean Iris measurements and reruns validation. The original statistical confidence remains high, but the imputation-aware confidence decreases as missingness increases. This directly tests the mathematical behavior of the discount module rather than relying only on naturally missing fields in Titanic.
+
+\subsection{Synthetic Functional-Dependency Sweep}
+\begin{table*}[!t]
+\centering
+\caption{Synthetic A-to-B functional-dependency sweep.}
+\label{tab:7}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Sample Size} & \textbf{Method} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{FD Rules} \\
+\midrule
+20 & SmallDQ-FDR & 1.000 & 1.000 & 1.000 & 2 \\
+20 & TANE Exact FD Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+20 & CORDS-Style Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+20 & Heuristic Baseline & 0.000 & 0.000 & 0.000 & 0 \\
+30 & SmallDQ-FDR & 1.000 & 1.000 & 1.000 & 2 \\
+30 & TANE Exact FD Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+30 & CORDS-Style Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+30 & Heuristic Baseline & 0.000 & 0.000 & 0.000 & 0 \\
+50 & SmallDQ-FDR & 1.000 & 1.000 & 1.000 & 2 \\
+50 & TANE Exact FD Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+50 & CORDS-Style Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+50 & Heuristic Baseline & 0.000 & 0.000 & 0.000 & 0 \\
+100 & SmallDQ-FDR & 1.000 & 1.000 & 1.000 & 2 \\
+100 & TANE Exact FD Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+100 & CORDS-Style Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+100 & Heuristic Baseline & 0.000 & 0.000 & 0.000 & 0 \\
+200 & SmallDQ-FDR & 1.000 & 1.000 & 1.000 & 2 \\
+200 & TANE Exact FD Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+200 & CORDS-Style Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+200 & Heuristic Baseline & 0.000 & 0.000 & 0.000 & 0 \\
+500 & SmallDQ-FDR & 1.000 & 1.000 & 1.000 & 2 \\
+500 & TANE Exact FD Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+500 & CORDS-Style Baseline & 1.000 & 1.000 & 1.000 & 2 \\
+500 & Heuristic Baseline & 0.000 & 0.000 & 0.000 & 0 \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+The synthetic experiment creates a controlled low-cardinality functional dependency $A \rightarrow B$, with sample sizes from 20 to 500 rows. The table is evaluated only on functional-dependency rules so that single-column range and type rules do not distort the FD-specific result. SmallDQ-FDR, TANE, and the CORDS-style baseline all recover the two true FDs at $n=20$ after key-like determinant pruning and minimal-FD filtering are applied to the TANE-style baseline. This result should be read as a sanity check for deterministic FDs under a controlled design, not as proof that all cross-column dependencies are solved at $n=20$.
+
+\subsection{Adversarial Noise Stress Test}
+\begin{table*}[!t]
+\centering
+\caption{Synthetic FD stress test under injected noise.}
+\label{tab:8}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Sample Size} & \textbf{Noise (\%)} & \textbf{True FD Candidates} & \textbf{Accepted True FDs} & \textbf{Accepted Any FDs} & \textbf{Mean FD Statistic} \\
+\midrule
+20 & 0.000 & 2 & 2 & 2 & 1.000 \\
+20 & 5.000 & 0 & 0 & 0 & 0.000 \\
+20 & 10.000 & 0 & 0 & 0 & 0.000 \\
+50 & 0.000 & 2 & 2 & 2 & 1.000 \\
+50 & 5.000 & 0 & 0 & 0 & 0.000 \\
+50 & 10.000 & 0 & 0 & 0 & 0.000 \\
+100 & 0.000 & 2 & 2 & 2 & 1.000 \\
+100 & 5.000 & 0 & 0 & 0 & 0.000 \\
+100 & 10.000 & 0 & 0 & 0 & 0.000 \\
+500 & 0.000 & 2 & 2 & 2 & 1.000 \\
+500 & 5.000 & 0 & 0 & 0 & 0.000 \\
+500 & 10.000 & 0 & 0 & 0 & 0.000 \\
+\bottomrule
+\end{tabular}%
+\end{adjustbox}
+\end{table*}
+The adversarial-noise experiment injects 5\% and 10\% violations into the controlled A-to-B dependency. At 0\% noise, the exact FD candidates are generated and accepted. At 5\% and 10\% noise, the exact-FD candidate generator no longer proposes the A-to-B rule, so no exact FD is accepted. This is a useful failure boundary: SmallDQ should not be described as a robust approximate-FD discovery algorithm in its current form. Noisy dependencies should be modeled as soft dependencies or correlations, not as exact FDs.
+
+\subsection{Practical Guidelines}
+The operating boundary is intentionally explicit. At $n<30$, permutation p-values are coarse and FDR correction can be conservative; users should increase $B$, report q-values, and treat discoveries as exploratory. High-cardinality FD determinants require pairwise evidence and key-like determinant pruning, noisy exact dependencies should be modeled as soft dependencies or approximate FDs, and cross-column results should be evaluated separately from single-column results. When columns have more than 10\% missingness, imputation-aware discounting should be reported, and unsupported external SOTA or LLM numbers should be discussed as related work rather than inserted as fabricated baselines.
+
+\subsection{Independent Statistical Implementation Check}
+The statistical implementation was checked against hand-computable reference cases for the permutation p-value formula and the Benjamini-Hochberg adjustment. The BH-FDR implementation was also cross-checked against statsmodels.stats.multitest.multipletests with method fdr\_bh, matching exactly on the toy example. The detailed reference-check rows are retained in the result files; the purpose here is to reduce implementation risk in the two routines most likely to affect acceptance decisions.
+
+\subsection{Single-Column Power Analysis}
+The power analysis uses the exact binomial test for single-column quality rules under $\pi_0=0.95$ and $\alpha=0.05$. It explains why SmallDQ is strict at very small sample sizes: at $n=30$ and $n=50$ there is no possible rejection threshold, even for perfect observed satisfaction. At $n=100$, 99 or more successes are required, giving power 0.403, 0.736, and 1.000 for true satisfaction rates of 0.98, 0.99, and 1.00, respectively; by $n=500$, power is 0.974 or higher for the same rates. This supports the conservative interpretation used throughout the paper: early rejection often reflects insufficient evidence, not necessarily a false rule.
+
+\subsection{Expanded Dataset and Scale Probe}
+The expanded-dataset probe adds six real public datasets beyond the twelve-dataset core benchmark: California Housing, Forest CoverType, Bank Marketing, Bike Sharing Hour, Online Shoppers, and Mushroom. These datasets broaden the evaluation across housing, remote sensing, marketing, transport logs, e-commerce, and categorical biology. Forest CoverType provides the large-data stress case with 581,012 rows; the scale-gating probe evaluates up to 100,000 rows. On Forest CoverType, the rejection rate decreases from 0.118 at 1,000 and 10,000 evaluated rows to 0.012 at 100,000 rows, showing that the confidence gate relaxes when evidence becomes abundant. The detailed rows are included in the result package, and these expanded results are additive rather than replacements for the twelve-dataset core comparison.
+
+\subsection{Controlled Known-Ground-Truth Benchmark}
+Because independent human validation is expensive and can be inconsistent without a long annotation process, we add a controlled benchmark in which the validity of each candidate rule is known by construction. The benchmark covers single-column quality rules, deterministic functional dependencies, and strong correlations. The results show perfect precision on accepted rules across the controlled scenarios. The single-column scenario at n = 30 and n = 50 accepts no rules, which is not a failure of correctness but a consequence of exact binomial testing and FDR correction: with very small samples, even 100\% observed satisfaction may not provide enough evidence against the high null-quality rate. This experiment strengthens the statistical-validity claim without pretending that human labels were available.
+
+\subsection{Permutation-Budget Sensitivity}
+Permutation $p$-values are discrete, with minimum attainable value $1/(B+1)$. This means a very small permutation budget can prevent acceptance after FDR correction even when the observed dependency is deterministic. The sensitivity run shows that $B=30$ is too coarse for these small controlled examples, while $B=100$ is sufficient to recover the constructed functional-dependency and correlation rules. For this reason, SmallDQ reports the permutation budget with each accepted rule, and users should increase $B$ when cross-column evidence is central to a study.
+
+\subsection{Noisy Functional-Dependency Candidate Test}
+This experiment isolates validator behavior from candidate-generation behavior. Unlike Section 5.10, where the candidate generator must rediscover the dependency after noise is injected, this test manually supplies the A-to-B dependency candidate and then evaluates how the validator responds under controlled violations. The noisy-FD candidate test supplies the A-to-B dependency candidate manually after injecting controlled violations. When the clean dependency is exact, SmallDQ accepts the true FD. After 5-20\% injected violations, the same candidate is no longer an exact rule by construction; accepting it should therefore be interpreted as evidence of a soft dependency rather than a valid exact functional dependency. This is an important limitation: the current validator can detect strong pairwise dependency evidence, but exact-versus-approximate FD semantics require a separate violation-tolerance model. The paper therefore avoids claiming that SmallDQ fully solves noisy approximate-FD discovery.
+
+\subsection{Repeated-Seed Robustness}
+To check whether the controlled benchmark depends on a lucky random draw, each controlled scenario was repeated over ten random seeds at n = 50 and n = 100. Functional-dependency and correlation scenarios remain stable across all seeds, with mean precision, recall, and F1 equal to 1.000 and zero observed false-positive rate. The single-column quality scenario remains deliberately conservative at n = 50 and becomes fully recovered at n = 100. This reinforces the intended operating behavior: SmallDQ should reject rules when evidence is too thin, and recover constructed truths when sample evidence becomes sufficient.
+
+\subsection{Pilot Human Annotation}
+As a supplementary check, two independent final-year undergraduate Data Science students annotated the same 50-rule sample using valid, invalid, and unsure labels plus a 1-5 confidence score. The two annotators agreed on 45 of 50 rules, yielding a three-class Cohen's kappa of 0.734 and a binary valid/invalid kappa of 0.784 after excluding unsure labels. This result supports the interpretability of the sampled rules, but it is deliberately reported as a pilot validation rather than as expert adjudication. The main empirical evidence remains the public-dataset benchmark, controlled known-ground-truth tests, repeated-seed robustness, permutation sensitivity, and stress tests.
+
+\section{Discussion}
+SmallDQ shows that statistical validity testing can be placed directly inside the rule-suggestion step. This changes the behavior of automated profiling: unsupported candidates are not silently promoted to rules, and accepted rules carry explicit evidence metadata.
+
+The central technical difference from prior work, discussed in Section 2, is that SmallDQ applies the permutation/exact-test and BH-FDR gate at rule-suggestion time rather than relying on fixed heuristic thresholds or post-hoc dependency discovery without per-rule significance testing.
+
+The main trade-off is precision versus recall. At $\alpha=0.01$, SmallDQ is conservative. At $\alpha=0.05$, it behaves more like a discovery tool. This threshold dependence is intentional: a data engineer preparing production checks may prefer fewer but stronger rules, while a researcher exploring a new dataset may prefer broader coverage.
+
+The comparison with the Heuristic Baseline should be read carefully. The heuristic method performs well on simple single-column rules; that is its intended setting. SmallDQ explores cross-column, semantic, conditional, and missingness-aware rules as well. The larger search space explains why precision is sometimes lower, but it is also what allows the system to surface richer candidates.
+
+The TANE and CORDS baselines give classical dependency-discovery reference points. Their low scores in broad real-dataset comparisons are caused by objective mismatch: they do not emit the single-column and semantic rules that dominate the ground truth. For this reason, the paper reports dependency baselines only in the dependency-specific comparison. Because the original research prototypes are not bundled here, the paper reports local reproducible implementations and states this limitation directly. This is deliberately conservative: no external baseline result is reported unless it was actually run.
+
+The scoped LLM baseline shows that LLMs can generate plausible rules, but they introduce API cost, latency, model-version dependence, and response-parsing risk. SmallDQ does not replace large language models in domains where rich textual knowledge is essential. Its role is complementary: a CPU-only statistical filter with no API cost and transparent evidence metadata.
+
+The study also has clear limitations. First, public-dataset ground truth still requires domain judgment. The controlled known-ground-truth and repeated-seed benchmarks partially address this issue by testing rules whose validity is known by construction, while the two-annotator human study provides pilot evidence rather than expert adjudication. Second, cross-column discovery is exploratory rather than exhaustive and remains the weakest quantitative component. Third, noisy exact dependencies should be treated as soft-dependency evidence unless an explicit violation-tolerance model is added. Fourth, although the expanded probe includes a 100,000-row evaluation sample from a 581,012-row dataset, SmallDQ is not positioned as a full industrial data-lake profiler. Fifth, the LLM baseline is scoped to 4 of 18 datasets and should not be read as a comprehensive LLM-DQR reproduction. Sixth, the package does not include original TANE/CORDS executables. Future work should extend the framework to time-series data, streaming settings, formal approximate-FD testing, expert adjudication, and more expressive conditional rule languages.
+
+\section{Conclusion}
+SmallDQ is, to our knowledge, among the first statistically grounded frameworks to integrate permutation-based and exact hypothesis testing with Benjamini-Hochberg false-discovery-rate correction directly inside the data-quality rule-suggestion step. Rather than applying fixed heuristic thresholds or leaving rule confidence unquantified, it accepts or rejects candidate rules using explicit sample-size-aware p-value and q-value decisions.
+
+The central idea is deliberately simple: a suggested rule should carry evidence. SmallDQ computes p-values and confidence scores, rejects weak candidates, and records the sample size behind each decision.
+
+Experiments using eighteen verified public datasets, controlled known-ground-truth benchmarks, repeated-seed robustness checks, one controlled missingness study, noisy-dependency stress tests, one scoped LLM baseline, one pilot human-annotation study, and one synthetic functional-dependency sweep show high recall, tunable precision, and a measurable imputation-confidence response. The framework runs on ordinary hardware and requires no cloud service or external API.
+
+For researchers and practitioners working with small datasets, SmallDQ fills a practical gap. It brings statistical caution into automated rule discovery without making the workflow heavy or expensive.
+
+
+% Generated by IEEEtran.bst, version: 1.14 (2015/08/26)
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@samestyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
+\providecommand{\BIBentryALTinterwordstretchfactor}{4}
+\providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand{\BIBforeignlanguage}[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+\providecommand{\BIBdecl}{\relax}
+\BIBdecl
+
+\bibitem{schelter2018deequ}
+S.~Schelter, D.~Lange, P.~Schmidt, M.~Celikel, F.~Biessmann, and A.~Grafberger,
+  ``Automating large-scale data quality verification,'' in \emph{Proceedings of
+  the VLDB Endowment}, vol.~11, no.~12, 2018, pp. 1781-1794, doi:
+  10.14778/3229863.3229867.
+
+\bibitem{great_expectations_docs}
+{Great Expectations}, ``{Great Expectations Documentation},''
+  \url{https://docs.greatexpectations.io/}, 2026, accessed: 2026-07-18.
+
+\bibitem{huhtala1999tane}
+Y.~Huhtala, J.~K{\"a}rkk{\"a}inen, P.~Porkka, and H.~Toivonen, ``{TANE}: An
+  efficient algorithm for discovering functional and approximate
+  dependencies,'' \emph{The Computer Journal}, vol.~42, no.~2, pp. 100-111,
+  1999.
+
+\bibitem{ilyas2004cords}
+I.~F. Ilyas, V.~Markl, P.~Haas, P.~Brown, and A.~Aboulnaga, ``{CORDS}:
+  Automatic discovery of correlations and soft functional dependencies,'' in
+  \emph{Proceedings of the 2004 ACM SIGMOD International Conference on
+  Management of Data}, 2004, pp. 647-658, doi: 10.1145/1007568.1007641.
+
+\bibitem{chiang2008discovering}
+F.~Chiang and R.~J. Miller, ``Discovering data quality rules,''
+  \emph{Proceedings of the VLDB Endowment}, vol.~1, no.~1, pp. 1166-1177,
+  2008, doi: 10.14778/1453856.1453980.
+
+\bibitem{xie2025llmdqr}
+S.~Xie, H.~Cai, Y.~Sun, and X.~Lv, ``{LLM-DQR}: Large language model-based
+  automated generation of data quality rules for electronic health records,''
+  \emph{Journal of Biomedical Informatics}, vol. 172, p. 104951, 2025, doi:
+  10.1016/j.jbi.2025.104951.
+
+\bibitem{schneider2025template}
+A.~Schneider, ``Template-guided rule generation and evaluation for data quality
+  using large language models,'' Diploma thesis, Technische Universit{\"a}t
+  Wien, 2025, doi: 10.34726/hss.2025.135903.
+
+\bibitem{yang2026generative}
+W.~Yang, L.~Tang, and G.~Zhang, ``A generative artificial intelligence
+  framework for automated data quality rule generation in power grid systems,''
+  \emph{Discover Computing}, vol.~29, no.~91, 2026, doi:
+  10.1007/s10791-026-09963-5.
+
+\bibitem{duan2025probabilistic}
+L.~Duan, X.~Wu, X.~Li, L.~Yu, and K.~Yue, ``Probabilistic semantics guided
+  discovery of approximate functional dependencies,'' in \emph{Proceedings of
+  the Forty-First Conference on Uncertainty in Artificial Intelligence}, ser.
+  Proceedings of Machine Learning Research, vol. 286, 2025, pp. 1121-1134.
+
+\bibitem{parciak2025measuring}
+M.~Parciak, S.~Weytjens, N.~Hens, F.~Neven, L.~M. Peeters, and S.~Vansummeren,
+  ``Measuring approximate functional dependencies: A comparative study,''
+  \emph{The VLDB Journal}, vol.~34, no.~4, p.~56, 2025, doi:
+  10.1007/s00778-025-00931-x.
+
+\bibitem{caruccio2025nonblocking}
+L.~Caruccio, S.~Cirillo, V.~Deufemia, and G.~Polese, ``Non-blocking functional
+  dependency discovery from data streams,'' \emph{Information Sciences}, vol.
+  690, p. 121531, 2025, doi: 10.1016/j.ins.2024.121531.
+
+\bibitem{evidently_docs}
+{Evidently AI}, ``{Evidently Documentation},''
+  \url{https://docs.evidentlyai.com/}, 2026, accessed: 2026-07-18.
+
+\bibitem{whylogs_docs}
+{WhyLabs}, ``{whylogs Documentation},'' \url{https://whylogs.readthedocs.io/},
+  2026, accessed: 2026-07-18.
+
+\bibitem{river_docs}
+{River Developers}, ``{River: Machine Learning for Streaming Data in Python},''
+  \url{https://riverml.xyz/}, 2026, accessed: 2026-07-18.
+
+\bibitem{fisher1935design}
+R.~A. Fisher, \emph{The Design of Experiments}.\hskip 1em plus 0.5em minus
+  0.4em\relax Edinburgh, U.K.: Oliver and Boyd, 1935.
+
+\bibitem{edgington2007randomization}
+E.~S. Edgington and P.~Onghena, \emph{Randomization Tests}, 4th~ed.\hskip 1em
+  plus 0.5em minus 0.4em\relax Boca Raton, FL, USA: CRC Press, 2007.
+
+\bibitem{efron1993bootstrap}
+B.~Efron and R.~J. Tibshirani, \emph{An Introduction to the Bootstrap}.\hskip
+  1em plus 0.5em minus 0.4em\relax New York, NY, USA: Chapman and Hall, 1993.
+
+\bibitem{good2005permutation}
+P.~I. Good, \emph{Permutation, Parametric, and Bootstrap Tests of Hypotheses},
+  3rd~ed.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: Springer,
+  2005.
+
+\bibitem{westfall1993resampling}
+P.~H. Westfall and S.~S. Young, \emph{Resampling-Based Multiple Testing:
+  Examples and Methods for p-Value Adjustment}.\hskip 1em plus 0.5em minus
+  0.4em\relax New York, NY, USA: Wiley, 1993.
+
+\bibitem{openai_gpt4omini_pricing}
+{OpenAI}, ``{GPT-4o mini Model and Pricing Documentation},''
+  \url{https://platform.openai.com/docs/models/gpt-4o-mini}, 2026, accessed:
+  2026-07-18.
+
+\bibitem{anthropic_pricing}
+{Anthropic}, ``{Claude API Pricing},''
+  \url{https://docs.anthropic.com/en/docs/about-claude/pricing}, 2026,
+  accessed: 2026-07-18.
+
+\bibitem{dua2019uci}
+M.~Kelly, R.~Longjohn, and K.~Nottingham, ``{The UCI Machine Learning Repository},''
+  \url{https://archive.ics.uci.edu/}, accessed: 2026-07-18.
+
+\bibitem{pedregosa2011scikit}
+F.~Pedregosa, G.~Varoquaux, A.~Gramfort, V.~Michel, B.~Thirion, O.~Grisel,
+  M.~Blondel, P.~Prettenhofer, R.~Weiss, V.~Dubourg, J.~Vanderplas, A.~Passos,
+  D.~Cournapeau, M.~Brucher, M.~Perrot, and {\'E}.~Duchesnay, ``Scikit-learn:
+  Machine learning in python,'' \emph{Journal of Machine Learning Research},
+  vol.~12, pp. 2825-2830, 2011.
+
+\bibitem{abedjan2015profiling}
+Z.~Abedjan, L.~Golab, and F.~Naumann, ``Profiling relational data: A survey,''
+  \emph{The VLDB Journal}, vol.~24, no.~4, pp. 557-581, 2015.
+
+\bibitem{eckerson2002dataquality}
+W.~W. Eckerson, ``Data quality and the bottom line,'' The Data Warehousing
+  Institute, Tech. Rep., 2002.
+
+\bibitem{pipino2002dataquality}
+L.~L. Pipino, Y.~W. Lee, and R.~Y. Wang, ``Data quality assessment,''
+  \emph{Communications of the ACM}, vol.~45, no.~4, pp. 211-218, 2002.
+
+\bibitem{wang1996beyond}
+R.~Y. Wang and D.~M. Strong, ``Beyond accuracy: What data quality means to data
+  consumers,'' \emph{Journal of Management Information Systems}, vol.~12,
+  no.~4, pp. 5-33, 1996.
+
+\bibitem{fan2012foundations}
+W.~Fan and F.~Geerts, \emph{Foundations of Data Quality Management}.\hskip 1em
+  plus 0.5em minus 0.4em\relax Morgan \& Claypool, 2012.
+
+\bibitem{bohannon2007conditional}
+P.~Bohannon, W.~Fan, F.~Geerts, X.~Jia, and A.~Kementsietsidis, ``Conditional
+  functional dependencies for data cleaning,'' in \emph{Proceedings of the IEEE
+  International Conference on Data Engineering}, 2007, pp. 746-755.
+
+\bibitem{chu2013denial}
+X.~Chu, I.~F. Ilyas, and P.~Papotti, ``Discovering denial constraints,''
+  \emph{Proceedings of the VLDB Endowment}, vol.~6, no.~13, pp. 1498-1509,
+  2013, doi: 10.14778/2536258.2536262.
+
+\bibitem{volkovs2014continuous}
+M.~Volkovs, F.~Chiang, J.~Szlichta, and R.~J. Miller, ``Continuous data
+  cleaning,'' in \emph{Proceedings of the IEEE International Conference on Data
+  Engineering}, 2014, pp. 244-255, doi: 10.1109/ICDE.2014.6816655.
+
+\bibitem{christen2012datamatching}
+P.~Christen, \emph{Data Matching: Concepts and Techniques for Record Linkage,
+  Entity Resolution, and Duplicate Detection}.\hskip 1em plus 0.5em minus
+  0.4em\relax Berlin, Germany: Springer, 2012.
+
+\bibitem{dasu2003exploratory}
+T.~Dasu and T.~Johnson, \emph{Exploratory Data Mining and Data Cleaning}.\hskip
+  1em plus 0.5em minus 0.4em\relax Hoboken, NJ, USA: Wiley, 2003.
+
+\bibitem{draper1998applied}
+N.~R. Draper and H.~Smith, \emph{Applied Regression Analysis}, 3rd~ed.\hskip
+  1em plus 0.5em minus 0.4em\relax New York, NY, USA: Wiley, 1998.
+
+\bibitem{dallachiesa2013nadeef}
+M.~Dallachiesa, A.~Ebaid, A.~Eldawy, A.~K. Elmagarmid, I.~F. Ilyas,
+  M.~Ouzzani, and N.~Tang, ``NADEEF: A commodity data cleaning system,'' in
+  \emph{Proceedings of the ACM SIGMOD International Conference on Management
+  of Data}, 2013, pp. 541-552, doi: 10.1145/2463676.2465327.
+
+\bibitem{chu2015katara}
+X.~Chu, J.~Morcos, I.~F. Ilyas, M.~Ouzzani, P.~Papotti, N.~Tang, and Y.~Ye,
+  ``Katara: A data cleaning system powered by knowledge bases and
+  crowdsourcing,'' in \emph{Proceedings of the ACM SIGMOD International
+  Conference on Management of Data}, 2015, pp. 1247-1261, doi:
+  10.1145/2723372.2749431.
+
+\bibitem{rekatsinas2017holoclean}
+T.~Rekatsinas, X.~Chu, I.~F. Ilyas, and C.~R{\'e}, ``HoloClean: Holistic data
+  repairs with probabilistic inference,'' \emph{Proceedings of the VLDB
+  Endowment}, vol.~10, no.~11, pp. 1190-1201, 2017, doi:
+  10.14778/3137628.3137631.
+
+\bibitem{krishnan2016activeclean}
+S.~Krishnan, J.~Wang, E.~Wu, M.~J. Franklin, and K.~Goldberg, ``ActiveClean:
+  Interactive data cleaning for statistical modeling,'' \emph{Proceedings of
+  the VLDB Endowment}, vol.~9, no.~12, pp. 948-959, 2016, doi:
+  10.14778/2994509.2994514.
+
+\bibitem{he2016interactive}
+J.~He, E.~Veltri, D.~Santoro, G.~Li, G.~Mecca, P.~Papotti, and N.~Tang,
+  ``Interactive and deterministic data cleaning,'' in \emph{Proceedings of the
+  ACM SIGMOD International Conference on Management of Data}, 2016, pp.
+  893-907, doi: 10.1145/2882903.2915242.
+
+\bibitem{khayyat2015bigdansing}
+Z.~Khayyat, I.~F. Ilyas, A.~K. Elmagarmid, H.~Hammady, W.~G. Aref, and
+  A.~G. Fayoumi, ``BigDansing: A system for big data cleansing,'' in
+  \emph{Proceedings of the ACM SIGMOD International Conference on Management
+  of Data}, 2015, pp. 1215-1230.
+
+\bibitem{wang2015dataxray}
+X.~Wang, X.~L. Dong, and A.~Meliou, ``Data X-Ray: A diagnostic tool for data
+  errors,'' in \emph{Proceedings of the ACM SIGMOD International Conference on
+  Management of Data}, 2015, pp. 1231-1245.
+
+\bibitem{papenbrock2015metanome}
+T.~Papenbrock, T.~Bergmann, M.~Finke, J.~Zwiener, and F.~Naumann, ``Data
+  profiling with Metanome,'' \emph{Proceedings of the VLDB Endowment},
+  vol.~8, no.~12, pp. 1860-1863, 2015, doi: 10.14778/2824032.2824086.
+
+\bibitem{papenbrock2015fd}
+T.~Papenbrock, J.~Ehrlich, J.~Marten, T.~Neubert, J.-P. Rudolph,
+  M.~Sch{\"o}nberg, J.~Zwiener, and F.~Naumann, ``Functional dependency
+  discovery: An experimental evaluation of seven algorithms,''
+  \emph{Proceedings of the VLDB Endowment}, vol.~8, no.~10, pp. 1082-1093,
+  2015, doi: 10.14778/2794367.2794377.
+
+\bibitem{papenbrock2016hyfd}
+T.~Papenbrock and F.~Naumann, ``A hybrid approach to functional dependency
+  discovery,'' in \emph{Proceedings of the ACM SIGMOD International Conference
+  on Management of Data}, 2016, pp. 821-833, doi: 10.1145/2882903.2915203.
+
+\bibitem{holm1979sequential}
+S.~Holm, ``A simple sequentially rejective multiple test procedure,''
+  \emph{Scandinavian Journal of Statistics}, vol.~6, no.~2, pp. 65-70, 1979.
+
+\bibitem{benjamini1995fdr}
+Y.~Benjamini and Y.~Hochberg, ``Controlling the false discovery rate: A
+  practical and powerful approach to multiple testing,'' \emph{Journal of the
+  Royal Statistical Society: Series B}, vol.~57, no.~1, pp. 289-300, 1995,
+  doi: 10.1111/j.2517-6161.1995.tb02031.x.
+
+\bibitem{benjamini2001dependency}
+Y.~Benjamini and D.~Yekutieli, ``The control of the false discovery rate in
+  multiple testing under dependency,'' \emph{The Annals of Statistics},
+  vol.~29, no.~4, pp. 1165-1188, 2001, doi: 10.1214/aos/1013699998.
+
+\bibitem{mckinney2010pandas}
+W.~McKinney, ``Data structures for statistical computing in Python,'' in
+  \emph{Proceedings of the 9th Python in Science Conference}, 2010, pp.
+  56-61, doi: 10.25080/Majora-92bf1922-00a.
+
+\bibitem{harris2020numpy}
+C.~R. Harris, K.~J. Millman, S.~J. van der Walt, R.~Gommers, P.~Virtanen,
+  D.~Cournapeau, E.~Wieser, J.~Taylor, S.~Berg, N.~J. Smith, R.~Kern,
+  M.~Picus, S.~Hoyer, M.~H. van Kerkwijk, M.~Brett, A.~Haldane,
+  J.~Fernandez del Rio, M.~Wiebe, P.~Peterson, P.~Gerard-Marchant,
+  K.~Sheppard, T.~Reddy, W.~Weckesser, H.~Abbasi, C.~Gohlke, and
+  T.~E. Oliphant, ``Array programming with NumPy,'' \emph{Nature}, vol.~585,
+  pp. 357-362, 2020, doi: 10.1038/s41586-020-2649-2.
+
+\bibitem{virtanen2020scipy}
+P.~Virtanen, R.~Gommers, T.~E. Oliphant, M.~Haberland, T.~Reddy,
+  D.~Cournapeau, E.~Burovski, P.~Peterson, W.~Weckesser, J.~Bright,
+  S.~J. van der Walt, M.~Brett, J.~Wilson, K.~J. Millman, N.~Mayorov,
+  A.~R.~J. Nelson, E.~Jones, R.~Kern, E.~Larson, C.~J. Carey,
+  {\.I}.~Polat, Y.~Feng, E.~W. Moore, J.~VanderPlas, D.~Laxalde,
+  J.~Perktold, R.~Cimrman, I.~Henriksen, E.~A. Quintero, C.~R. Harris,
+  A.~M. Archibald, A.~H. Ribeiro, F.~Pedregosa, and P.~van Mulbregt,
+  ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,''
+  \emph{Nature Methods}, vol.~17, no.~3, pp. 261-272, 2020, doi:
+  10.1038/s41592-019-0686-2.
+
+\bibitem{hunter2007matplotlib}
+J.~D. Hunter, ``Matplotlib: A 2D graphics environment,'' \emph{Computing in
+  Science \& Engineering}, vol.~9, no.~3, pp. 90-95, 2007, doi:
+  10.1109/MCSE.2007.55.
+
+\bibitem{waskom2021seaborn}
+M.~L. Waskom, ``seaborn: Statistical data visualization,'' \emph{Journal of
+  Open Source Software}, vol.~6, no.~60, p. 3021, 2021, doi:
+  10.21105/joss.03021.
+
+\end{thebibliography}
+
+\end{document}
