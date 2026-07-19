@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use SmallDQ, please cite the submitted manuscript or the final published paper when available."
+title: "SmallDQ: Statistical Data Quality Rule Generation for Small Datasets"
+authors:
+  - family-names: "Ali"
+    given-names: "Waqar"
+    affiliation: "Department of Data Science, Faculty of Computing and Information Technology, University of the Punjab, Lahore, Pakistan"
+year: 2026
+repository-code: "https://github.com/waqi786/SmallDQ"
+type: software
+
