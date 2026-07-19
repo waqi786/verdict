@@ -1,34 +1,25 @@
+<p align="center">
+  <img src="assets/smalldq_banner.svg" alt="SmallDQ banner" width="100%">
+</p>
+
 # SmallDQ
 
 SmallDQ is a lightweight Python framework for statistically validated data-quality rule generation on small tabular datasets. It profiles a dataset, proposes candidate validation rules, tests whether the evidence is strong enough for each rule, and reports accepted rules with reproducible metadata.
 
-> Status: submitted manuscript support repository. Keep private until the paper policy and review timeline allow public release.
+<p>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-8%20passed%20%7C%201%20documented%20skip-2E7D32?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-0A1220?style=flat-square">
+  <img alt="Reproducibility" src="https://img.shields.io/badge/reproducibility-code%20%2B%20results%20%2B%20provenance-FF8A3D?style=flat-square">
+</p>
 
-## Why SmallDQ?
+## Overview
 
 Many data-quality tools can suggest constraints such as ranges, non-null checks, uniqueness rules, or simple dependency rules. SmallDQ focuses on a narrower question: when a dataset is small, is there enough statistical evidence to trust a suggested rule?
 
 SmallDQ treats rule suggestion as a multiple-hypothesis testing problem. Candidate rules are checked using exact and permutation-based tests, Benjamini-Hochberg false-discovery-rate correction, and an imputation-aware confidence discount for missingness.
 
-## Repository Contents
-
-```text
-SmallDQ/
-├── src/                         # Core SmallDQ implementation
-├── experiments/                 # Experiment runners and baseline comparisons
-│   ├── baselines/               # Heuristic, TANE-style, CORDS-style baselines
-│   ├── datasets/                # Verified public datasets small enough for GitHub
-│   └── ground_truth/            # Rule files used for scoring
-├── results/                     # CSV result tables used in the manuscript
-├── figures/                     # Final figures used by the manuscript
-├── tests/                       # Focused unit tests
-├── docs/                        # Reproducibility and dataset notes
-├── paper/                       # Submitted manuscript files for private archive
-├── dataset_audit.json           # Dataset verification summary
-└── dataset_provenance.json      # Dataset source metadata
-```
-
-## Main Features
+## Highlights
 
 - Statistical rule validation for small tabular datasets
 - Exact and permutation-based testing
@@ -37,6 +28,25 @@ SmallDQ/
 - JSON rule output, executable validation scripts, and HTML reports
 - Reproducible experiments on verified public datasets
 - Baselines for heuristic rules, dependency discovery, Great Expectations, and scoped LLM rule generation
+
+## Repository Structure
+
+```text
+SmallDQ/
+|-- assets/                      # README banner and repository visuals
+|-- src/                         # Core SmallDQ implementation
+|-- experiments/                 # Experiment runners and baseline comparisons
+|   |-- baselines/               # Heuristic, TANE-style, CORDS-style baselines
+|   |-- datasets/                # Verified public datasets small enough for GitHub
+|   `-- ground_truth/            # Rule files used for scoring
+|-- results/                     # CSV result tables used in the manuscript
+|-- figures/                     # Final manuscript figures
+|-- tests/                       # Focused unit tests
+|-- docs/                        # Reproducibility and dataset notes
+|-- paper/                       # Manuscript archive
+|-- dataset_audit.json           # Dataset verification summary
+`-- dataset_provenance.json      # Dataset source metadata
+```
 
 ## Installation
 
@@ -80,15 +90,17 @@ See [docs/DATASETS.md](docs/DATASETS.md) for details.
 
 ## Reproducibility
 
-The result tables in `results/` correspond to the submitted manuscript experiments. To regenerate results, install the dependencies and run the scripts in `experiments/`. Some optional baselines may require additional packages or API credentials supplied through environment variables.
+The result tables in `results/` correspond to the manuscript experiments. To regenerate results, install the dependencies and run the scripts in `experiments/`. Some optional baselines may require additional packages or API credentials supplied through environment variables.
 
-See [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for a more detailed guide.
+See [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for a detailed guide.
 
-## Figures
+## Results and Figures
 
-Final manuscript figures are stored in `figures/`.
+Result CSVs are stored in [results/](results/), and the main manuscript figures are stored in [figures/](figures/).
 
-![SmallDQ system architecture](figures/figure1_system_architecture.png)
+<p align="center">
+  <img src="figures/figure1_system_architecture.png" alt="SmallDQ system architecture" width="90%">
+</p>
 
 ## Citation
 

@@ -12,5 +12,4 @@ pytest
 
 ## Sensitive Files
 
-Do not commit API keys, credentials, private reviewer correspondence, submission-system exports, or local temporary files.
-
+Do not commit API keys, credentials, confidential reviewer correspondence, submission-system exports, or local temporary files.

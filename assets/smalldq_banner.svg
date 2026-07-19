@@ -1,0 +1,114 @@
+<svg width="2000" height="600" viewBox="0 0 2000 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1220"/>
+      <stop offset="50%" stop-color="#0E1B2E"/>
+      <stop offset="100%" stop-color="#0A1622"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF8A3D"/>
+      <stop offset="100%" stop-color="#3D8BFF"/>
+    </linearGradient>
+    <linearGradient id="badgeFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#182741"/>
+      <stop offset="100%" stop-color="#101C30"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#3D8BFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3D8BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FF8A3D" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FF8A3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fillOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF8A3D" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E8672A" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="fillBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5AA3FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#2F6FE0" stop-opacity="0.95"/>
+    </linearGradient>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="2000" height="600" fill="url(#bg)"/>
+  <rect width="2000" height="600" fill="url(#grid)"/>
+  <circle cx="1620" cy="150" r="380" fill="url(#glowBlue)"/>
+  <circle cx="140"  cy="470" r="280" fill="url(#glowOrange)"/>
+
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="2000" height="6" fill="url(#accent)"/>
+
+  <!-- Left illustrative motif: scattered candidate points funneling through a statistical gate -->
+  <g>
+    <!-- scattered raw candidate dots (orange = untested candidates) -->
+    <circle cx="120" cy="150" r="7" fill="url(#fillOrange)"/>
+    <circle cx="185" cy="110" r="6" fill="url(#fillOrange)"/>
+    <circle cx="95"  cy="215" r="6" fill="url(#fillOrange)"/>
+    <circle cx="195" cy="195" r="7" fill="url(#fillOrange)"/>
+    <circle cx="140" cy="265" r="6" fill="url(#fillOrange)"/>
+    <circle cx="70"  cy="165" r="5" fill="url(#fillOrange)"/>
+    <circle cx="220" cy="255" r="6" fill="url(#fillOrange)"/>
+    <circle cx="165" cy="315" r="6" fill="url(#fillOrange)"/>
+    <circle cx="110" cy="330" r="7" fill="url(#fillOrange)"/>
+    <circle cx="230" cy="150" r="5" fill="url(#fillOrange)"/>
+    <circle cx="60"  cy="290" r="5" fill="url(#fillOrange)"/>
+
+    <!-- funnel / statistical gate shape -->
+    <path d="M45 120 L330 218 L330 312 L45 410 Z" fill="#132038" stroke="#3D8BFF" stroke-opacity="0.55" stroke-width="2"/>
+    <line x1="330" y1="218" x2="330" y2="312" stroke="url(#accent)" stroke-width="4"/>
+    <text x="120" y="270" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#7C93B8" text-anchor="middle" transform="rotate(-14 120 270)">p &lt; &#945;</text>
+
+    <!-- accepted rules passing through (blue = statistically validated) -->
+    <circle cx="395" cy="230" r="8" fill="url(#fillBlue)"/>
+    <circle cx="435" cy="255" r="8" fill="url(#fillBlue)"/>
+    <circle cx="395" cy="280" r="8" fill="url(#fillBlue)"/>
+    <circle cx="440" cy="300" r="7" fill="url(#fillBlue)"/>
+    <circle cx="390" cy="305" r="6" fill="url(#fillBlue)"/>
+
+    <!-- rejected candidate dropping below, dimmed -->
+    <circle cx="170" cy="380" r="5" fill="#E24B4A" opacity="0.65"/>
+    <line x1="170" y1="380" x2="195" y2="420" stroke="#E24B4A" stroke-width="1.5" opacity="0.45"/>
+    <circle cx="90" cy="400" r="4" fill="#E24B4A" opacity="0.55"/>
+    <line x1="90" y1="400" x2="70" y2="430" stroke="#E24B4A" stroke-width="1.5" opacity="0.4"/>
+  </g>
+
+  <!-- Divider accent line -->
+  <rect x="540" y="110" width="4" height="330" rx="2" fill="url(#accent)" opacity="0.7"/>
+
+  <!-- Title block -->
+  <text x="600" y="255" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" fill="#F7FAFF">SmallDQ</text>
+  <text x="600" y="310" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="400" fill="#A9BBD6">Confidence-calibrated data quality rule discovery</text>
+  <text x="600" y="348" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="400" fill="#A9BBD6">for small tabular datasets</text>
+
+  <!-- Feature badge strip -->
+  <g font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="500">
+    <rect x="600" y="392" width="270" height="52" rx="26" fill="url(#badgeFill)" stroke="#FF8A3D" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="630" cy="418" r="5" fill="#FF8A3D"/>
+    <text x="648" y="424" fill="#E7EEF9">Permutation testing</text>
+
+    <rect x="885" y="392" width="240" height="52" rx="26" fill="url(#badgeFill)" stroke="#3D8BFF" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="912" cy="418" r="5" fill="#3D8BFF"/>
+    <text x="930" y="424" fill="#E7EEF9">BH-FDR correction</text>
+
+    <rect x="1140" y="392" width="185" height="52" rx="26" fill="url(#badgeFill)" stroke="#FF8A3D" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="1167" cy="418" r="5" fill="#FF8A3D"/>
+    <text x="1185" y="424" fill="#E7EEF9">CPU-only</text>
+
+    <rect x="1340" y="392" width="205" height="52" rx="26" fill="url(#badgeFill)" stroke="#3D8BFF" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="1367" cy="418" r="5" fill="#3D8BFF"/>
+    <text x="1385" y="424" fill="#E7EEF9">18 datasets</text>
+  </g>
+
+  <!-- Footer strip -->
+  <line x1="600" y1="490" x2="1920" y2="490" stroke="#233252" stroke-width="1.5"/>
+  <text x="600" y="528" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#7C8FAD">Statistical rule validation &#183; small-sample aware &#183; reproducible on standard hardware</text>
+  <text x="1920" y="528" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#7C8FAD">by Waqar Ali</text>
+
+  <!-- Bottom accent bar -->
+  <rect x="0" y="594" width="2000" height="6" fill="url(#accent)"/>
+</svg>
