@@ -1,0 +1,40 @@
+{
+  "extension_2_real_controlled_ses": {
+    "folds": 10,
+    "selected_n0_values": [
+      5
+    ],
+    "mean_ses_auc": 0.9928571428571429,
+    "std_ses_auc": 0.015058465048420847,
+    "mean_raw_confidence_auc": 0.9964285714285716,
+    "std_raw_confidence_auc": 0.011293848786315635,
+    "real_datasets_checked": 18,
+    "total_accepted_rules_scored": 1166
+  },
+  "extension_3_real_sapt": {
+    "datasets_checked": 18,
+    "cross_column_candidates_tested": 228,
+    "decision_mismatches": 0,
+    "overall_mismatch_rate": 0.0,
+    "overall_mean_b_used": 152.10526315789474,
+    "fixed_budget": 200,
+    "overall_mean_permutation_saving": 0.23947368421052628
+  },
+  "extension_4_real_power": {
+    "datasets_checked": 18,
+    "total_single_column_rules": 1017,
+    "rules_enough_for_80_power": 997,
+    "rules_enough_for_90_power": 997,
+    "monte_carlo_cases": 40,
+    "nonperfect_monte_carlo_cases": 10,
+    "max_absolute_simulation_error": 0.0054386147152305,
+    "mean_absolute_simulation_error": 0.000458952871779435
+  },
+  "source_files": {
+    "ses_controlled_cv": "eswa_real_extension2_ses_controlled_cv.csv",
+    "ses_real_dataset_summary": "eswa_real_extension2_ses_real_dataset_summary.csv",
+    "sapt_real_dataset_summary": "eswa_real_extension3_sapt_real_dataset_summary.csv",
+    "power_real_dataset_summary": "eswa_real_extension4_power_real_dataset_summary.csv",
+    "power_real_dataset_monte_carlo": "eswa_real_extension4_power_real_dataset_monte_carlo.csv"
+  }
+}

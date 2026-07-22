@@ -12,9 +12,7 @@ def test_saved_dataset_shapes_match_expected_sources():
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "experiments", "datasets"))
     for name, expected in DATASET_SOURCES.items():
         path = os.path.join(base_dir, f"{name}.csv")
-        if not os.path.exists(path):
-            if name == "covertype":
-                pytest.skip("covertype.csv is omitted from the GitHub repository because it exceeds the standard single-file size limit")
-            raise AssertionError(f"Missing cached dataset: {name}")
+        if name == "covertype" and not os.path.exists(path):
+            pytest.skip("Forest CoverType is documented in provenance but not committed as a raw CSV.")
         df = pd.read_csv(path)
         assert df.shape == (expected["rows"], expected["columns"])

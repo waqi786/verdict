@@ -1,0 +1,33 @@
+{
+  "extension_1": {
+    "datasets_checked": 18,
+    "datasets_where_fixed_200_feasible": 0,
+    "max_candidate_rules": 223,
+    "max_minimum_feasible_budget": 4459
+  },
+  "extension_2": {
+    "folds": 10,
+    "mean_ses_auc": 0.9741719444444443,
+    "mean_old_confidence_auc": 0.9994263888888888,
+    "selected_n0_values": [
+      10
+    ]
+  },
+  "extension_3": {
+    "audited_settings": 32,
+    "mean_mismatch_rate": 0.0040625,
+    "max_mismatch_rate": 0.05,
+    "mean_saving_fraction": 0.70600625
+  },
+  "extension_4": {
+    "settings_checked": 12,
+    "max_absolute_simulation_error": 0.011227912216836389
+  },
+  "extension_5": {
+    "datasets_checked": 18,
+    "mean_flat_f1": 0.8624509582631377,
+    "mean_grouped_f1": 0.8631676866786172,
+    "mean_flat_precision": 0.8072573944362004,
+    "mean_grouped_precision": 0.8086501499127267
+  }
+}

@@ -8,7 +8,7 @@ SmallDQ is a lightweight Python framework for statistically validated data-quali
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-8%20passed%20%7C%201%20documented%20skip-2E7D32?style=flat-square">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-16%20passed%20%7C%201%20documented%20skip-2E7D32?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0A1220?style=flat-square">
   <img alt="Reproducibility" src="https://img.shields.io/badge/reproducibility-code%20%2B%20results%20%2B%20provenance-FF8A3D?style=flat-square">
 </p>
@@ -25,6 +25,7 @@ SmallDQ treats rule suggestion as a multiple-hypothesis testing problem. Candida
 - Exact and permutation-based testing
 - Benjamini-Hochberg false-discovery-rate correction
 - Imputation-aware confidence discount
+- ESWA extensions for permutation budgeting, evidence scoring, and power analysis
 - JSON rule output, executable validation scripts, and HTML reports
 - Reproducible experiments on verified public datasets
 - Baselines for heuristic rules, dependency discovery, Great Expectations, and scoped LLM rule generation
@@ -94,6 +95,18 @@ The result tables in `results/` correspond to the manuscript experiments. To reg
 
 See [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for a detailed guide.
 
+## ESWA Extension Package
+
+The ESWA revision adds five traceable extensions: adaptive permutation budgets, the SmallDQ Evidence Score, sequential adaptive permutation testing, inverse-power sample-size recommendation, and grouped FDR for column-sharing rules. The corresponding scripts are:
+
+```bash
+python experiments/eswa_extension_experiments.py
+python experiments/eswa_end_to_end_validation.py
+python experiments/real_data_extension_integration.py
+```
+
+See [docs/ESWA_EXTENSIONS.md](docs/ESWA_EXTENSIONS.md) and [docs/ESWA_RESULTS_PROVENANCE.md](docs/ESWA_RESULTS_PROVENANCE.md) for the exact script-to-result mapping.
+
 ## Results and Figures
 
 Result CSVs are stored in [results/](results/), and the main manuscript figures are stored in [figures/](figures/).
@@ -107,7 +120,7 @@ Result CSVs are stored in [results/](results/), and the main manuscript figures 
 If you use this repository before formal publication, cite the repository as:
 
 ```text
-Waqar Ali. SmallDQ: Statistical Data Quality Rule Generation for Small Datasets. Submitted manuscript, 2026.
+Waqar Ali. SmallDQ-ESWA: Statistically Grounded Data Quality Rule Generation for Small Tabular Datasets. Submitted manuscript, 2026.
 ```
 
 After publication, update this section with the final DOI and journal citation.

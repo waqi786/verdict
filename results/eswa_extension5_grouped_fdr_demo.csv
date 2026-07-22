@@ -1,0 +1,9 @@
+rule_id,primary_group,raw_p_value,inner_group_q_value,group_q_value,grouped_fdr_accepted
+age_range,age,0.001,0.004,0.003,True
+age_not_null,age,0.02,0.04,0.003,True
+age_unique_false,age,0.21,0.21,0.003,False
+income_range,income,0.004,0.008,0.006,True
+income_positive,income,0.03,0.03,0.006,True
+noise_rule_1,noise,0.4,0.7,0.4000000000000001,False
+noise_rule_2,noise,0.7,0.7,0.4000000000000001,False
+fd_age_income,age,0.045,0.06,0.003,False

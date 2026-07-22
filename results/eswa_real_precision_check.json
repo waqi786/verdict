@@ -1,0 +1,28 @@
+{
+  "sapt_precision_check": {
+    "cross_column_candidates": 228,
+    "decision_mismatches": 0,
+    "overall_mismatch_rate_exact": 0.0,
+    "fixed_reference_accepts": 27,
+    "sapt_accepts": 27,
+    "minimum_fixed_raw_p_value": 0.004975124378109453,
+    "maximum_fixed_raw_p_value": 1.0,
+    "minimum_alpha_over_m_threshold": 0.000641025641025641,
+    "maximum_alpha_over_m_threshold": 0.05,
+    "mean_permutations_used": 152.10526315789474,
+    "mean_permutation_saving": 0.23947368421052628,
+    "interpretation": "The reported SAPT mismatch rate is exactly zero in the saved real-data audit, not a four-decimal rounding artifact. The audit includes 27 accepted decisions under both the fixed-budget reference and SAPT."
+  },
+  "power_precision_check": {
+    "single_column_rules": 1017,
+    "rules_enough_for_80_power": 997,
+    "rules_enough_for_90_power": 997,
+    "monte_carlo_cases": 40,
+    "nonperfect_monte_carlo_cases": 10,
+    "max_absolute_simulation_error_exact": 0.0054386147152305,
+    "mean_absolute_simulation_error_exact": 0.000458952871779435,
+    "nonzero_simulation_error_cases": 10,
+    "simulation_replicates_per_case": 20000,
+    "interpretation": "The earlier zero-error Power audit came from selecting only perfect-satisfaction real rules. The corrected audit prioritizes non-perfect real rules and therefore reports a nonzero Monte Carlo error."
+  }
+}

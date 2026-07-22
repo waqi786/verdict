@@ -3,6 +3,8 @@ import pandas as pd
 import numpy as np
 from scipy.stats import binomtest
 
+from src.eswa_extensions import compute_adaptive_budget, compute_min_budget, grouped_fdr_correction
+
 
 def evaluate_rule(rule, df):
     rule_type = rule.get("rule_type")
@@ -249,7 +251,24 @@ def adjust_p_values(p_values, method="fdr_bh"):
     raise ValueError(f"Unsupported multiple testing correction: {method}")
 
 
-def validate_all_rules(candidate_rules, df, n_permutations=200, alpha=0.05, multiple_testing="fdr_bh"):
+def validate_all_rules(
+    candidate_rules,
+    df,
+    n_permutations=200,
+    alpha=0.05,
+    multiple_testing="fdr_bh",
+    adaptive_permutation_budget=False,
+    permutation_safety_factor=2.0,
+):
+    requested_permutations = int(n_permutations)
+    budget_min = compute_min_budget(len(candidate_rules), alpha)
+    if adaptive_permutation_budget:
+        n_permutations = compute_adaptive_budget(
+            len(candidate_rules),
+            alpha=alpha,
+            requested_budget=requested_permutations,
+            safety_factor=permutation_safety_factor,
+        )
     tested = []
     for rule in candidate_rules:
         if rule.get("rule_type") in ["range", "not_null", "unique", "regex", "type", "positive"]:
@@ -268,6 +287,9 @@ def validate_all_rules(candidate_rules, df, n_permutations=200, alpha=0.05, mult
         result.update({
             "raw_p_value": float(p_value),
             "n_permutations": int(n_permutations),
+            "requested_permutation_budget": int(requested_permutations),
+            "minimum_feasible_permutation_budget": int(budget_min),
+            "adaptive_permutation_budget_enabled": bool(adaptive_permutation_budget),
             "sample_size": int(len(df)),
             "observed_statistic": float(observed),
             "calibration_method": method
@@ -275,13 +297,28 @@ def validate_all_rules(candidate_rules, df, n_permutations=200, alpha=0.05, mult
         result.update(extra)
         tested.append(result)
 
-    adjusted = adjust_p_values([rule["raw_p_value"] for rule in tested], method=multiple_testing)
+    if multiple_testing == "grouped_fdr":
+        grouped = grouped_fdr_correction(tested, alpha=alpha)
+        adjusted = [rule["inner_group_q_value"] for rule in grouped]
+        grouped_acceptance = [rule["grouped_fdr_accepted"] for rule in grouped]
+        grouped_metadata = grouped
+    else:
+        adjusted = adjust_p_values([rule["raw_p_value"] for rule in tested], method=multiple_testing)
+        grouped_acceptance = None
+        grouped_metadata = None
     validated = []
     rejected = []
-    for result, adjusted_p in zip(tested, adjusted):
+    for idx, (result, adjusted_p) in enumerate(zip(tested, adjusted)):
         confidence = max(0.0, min(1.0, 1 - adjusted_p))
+        accepted = bool(grouped_acceptance[idx]) if grouped_acceptance is not None else bool(adjusted_p < alpha)
+        if grouped_metadata is not None:
+            result.update({
+                "group_id": grouped_metadata[idx]["group_id"],
+                "group_q_value": grouped_metadata[idx]["group_q_value"],
+                "inner_group_q_value": grouped_metadata[idx]["inner_group_q_value"],
+            })
         result.update({
-            "accepted": bool(adjusted_p < alpha),
+            "accepted": accepted,
             "p_value": float(adjusted_p),
             "adjusted_p_value": float(adjusted_p),
             "confidence_score": float(confidence),

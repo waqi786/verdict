@@ -1,0 +1,4 @@
+scenario,true_exceedance_rate,threshold,fixed_budget,sequential_permutations_used,permutation_saving_fraction,sequential_decision,sequential_p_hat,fixed_p_value,same_binary_decision_as_fixed
+strong_rule,0.001,0.01,1000,380,0.62,accept_early,0.0026246719160104987,0.000999000999000999,True
+null_rule,0.4,0.01,1000,20,0.98,reject_early,0.3333333333333333,0.3756243756243756,True
+borderline_rule,0.02,0.01,1000,80,0.92,reject_early,0.06172839506172839,0.015984015984015984,True
