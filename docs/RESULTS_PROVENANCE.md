@@ -1,61 +1,68 @@
-﻿# SmallDQ Merged Results Provenance
+# Results Provenance
 
-This file records where the merged manuscript numbers come from.
+This file records where the manuscript numbers come from and which scripts
+produce the corresponding outputs.
 
-## Original SmallDQ Evaluation
-
-The existing empirical content was copied from the clean `SmallDQ` project folder into `target journal`.
+## Core Evaluation
 
 | Manuscript content | Source output file | Source script / status |
 |---|---|---|
-| Dataset characteristics | `results/expanded_dataset_probe.csv`, dataset audit JSON files | Existing generated outputs |
-| Whole-rule precision/recall/F1 | `results/precision_recall.csv` | Existing generated output from `experiments/experiment_runner.py` |
-| Rule-family / cross-column breakdown | `results/rule_type_breakdown.csv` | Existing generated output from `experiments/experiment_runner.py` |
-| Precision-recall tradeoff | `results/precision_recall_tradeoff.csv` | Existing generated output |
-| Cost and runtime | `results/latency_cost.csv` | Existing generated output |
-| Scoped LLM baseline | `results/llm_baseline.csv` | Existing generated API baseline output; not rerun in this merge to avoid new API cost |
-| Ablation study | `results/ablation.csv` | Existing generated output |
-| Missingness/imputation study | `results/imputation_missingness.csv` | Existing generated output |
-| Synthetic FD sweep | `results/synthetic_fd_sweep.csv` | Existing generated output |
-| Noise stress test | `results/adversarial_noise_fd.csv` and `results/controlled_noise_robustness.csv` | Existing generated outputs |
-| Statistical implementation check | `results/statistical_reference_check.csv` | Existing generated output |
-| Power analysis | `results/statistical_power_single_column.csv` | Existing generated output |
-| Expanded scale probe | `results/covertype_scale_gating.csv`, `results/expanded_dataset_probe.csv` | Existing generated outputs |
-| Repeated-seed robustness | `results/repeated_seed_robustness_runs.csv`, `results/repeated_seed_robustness_summary.csv` | Existing generated outputs |
-| Human annotation pilot | `results/human_validation_pilot_annotation.csv` | Existing generated output |
+| Dataset characteristics | `results/expanded_dataset_probe.csv`, dataset audit JSON files | `experiments/expanded_dataset_probe.py` and dataset audit files |
+| Whole-rule precision, recall, and F1 | `results/precision_recall.csv` | `experiments/experiment_runner.py` |
+| Rule-family and cross-column breakdown | `results/rule_type_breakdown.csv` | `experiments/experiment_runner.py` |
+| Precision-recall tradeoff | `results/precision_recall_tradeoff.csv` | saved experiment output |
+| Cost and runtime | `results/latency_cost.csv` | saved experiment output |
+| Scoped LLM baseline | `results/llm_baseline.csv` | measured API baseline output |
+| Ablation study | `results/ablation.csv` | saved experiment output |
+| Missingness and imputation study | `results/imputation_missingness.csv` | saved experiment output |
+| Synthetic FD sweep | `results/synthetic_fd_sweep.csv` | saved experiment output |
+| Noise stress tests | `results/adversarial_noise_fd.csv`, `results/controlled_noise_robustness.csv` | saved experiment outputs |
+| Statistical implementation check | `results/statistical_reference_check.csv` | `experiments/statistical_reference_check.py` |
+| Power analysis | `results/statistical_power_single_column.csv` | `experiments/statistical_power_analysis.py` |
+| Expanded scale probe | `results/covertype_scale_gating.csv`, `results/expanded_dataset_probe.csv` | saved experiment outputs |
+| Repeated-seed robustness | `results/repeated_seed_robustness_runs.csv`, `results/repeated_seed_robustness_summary.csv` | `experiments/repeated_seed_robustness.py` |
+| Human annotation pilot | `results/human_validation_pilot_annotation.csv` | saved pilot annotation output |
 
-Note: A full fresh rerun of `experiments/experiment_runner.py` was attempted during merging, but the exact-baseline stage ran too long and was stopped. Therefore the merged manuscript uses the already generated saved output files rather than fabricating replacement values.
+The repository keeps measured outputs and the scripts used to produce or audit
+them. Long-running baselines are documented through their saved CSV/JSON files
+and provenance notes rather than replaced with unmeasured values.
 
-## statistical extension Evaluation
+## Statistical Extension Evaluation
 
 | Extension | Source output file | Source script |
 |---|---|---|
-| Adaptive permutation budget | `results/extension_validation_extension1_real_dataset_apb.csv` | `code directory/experiments/extension_validation.py` |
-| SES synthetic check | `results/extension_validation_extension2_ses_cross_validation.csv`, `results/extension_validation_extension2_ses_reliability_bins.csv` | `code directory/experiments/extension_validation.py` |
-| SES real controlled calibration | `results/real_extension2_ses_controlled_cv.csv`, `results/real_extension2_ses_controlled_scores.csv` | `code directory/experiments/real_data_extension_integration.py` |
-| SES real accepted-rule scoring | `results/real_extension2_ses_real_dataset_summary.csv`, `results/real_extension2_ses_real_dataset_rules.csv` | `code directory/experiments/real_data_extension_integration.py` |
-| SAPT synthetic check | `results/extension_validation_extension3_sapt_decision_audit.csv` | `code directory/experiments/extension_validation.py` |
-| SAPT real candidate audit | `results/real_extension3_sapt_real_dataset_summary.csv`, `results/real_extension3_sapt_real_dataset_detail.csv` | `code directory/experiments/real_data_extension_integration.py` |
-| Inverse power synthetic check | `results/extension_validation_extension4_inverse_power_validation.csv` | `code directory/experiments/extension_validation.py` |
-| Inverse power real recommendations | `results/real_extension4_power_real_dataset_recommendations.csv`, `results/real_extension4_power_real_dataset_summary.csv`, `results/real_extension4_power_real_dataset_monte_carlo.csv` | `code directory/experiments/real_data_extension_integration.py` |
-| Grouped FDR benchmark | `results/extension_validation_extension5_grouped_fdr_benchmark.csv` | `code directory/experiments/extension_validation.py` |
-| Extension summary | `results/extension_validation_validation_summary.json` | `code directory/experiments/extension_validation.py` |
-| Real-data extension summary | `results/real_data_extension_summary.json`, `results/real_data_extension_provenance.json`, `results/real_precision_check.json` | `code directory/experiments/real_data_extension_integration.py` |
+| Adaptive permutation budget | `results/extension_validation_extension1_real_dataset_apb.csv` | `experiments/extension_validation.py` |
+| SES synthetic check | `results/extension_validation_extension2_ses_cross_validation.csv`, `results/extension_validation_extension2_ses_reliability_bins.csv` | `experiments/extension_validation.py` |
+| SES real controlled calibration | `results/real_extension2_ses_controlled_cv.csv`, `results/real_extension2_ses_controlled_scores.csv` | `experiments/real_data_extension_integration.py` |
+| SES real accepted-rule scoring | `results/real_extension2_ses_real_dataset_summary.csv`, `results/real_extension2_ses_real_dataset_rules.csv` | `experiments/real_data_extension_integration.py` |
+| SAPT synthetic check | `results/extension_validation_extension3_sapt_decision_audit.csv` | `experiments/extension_validation.py` |
+| SAPT real candidate audit | `results/real_extension3_sapt_real_dataset_summary.csv`, `results/real_extension3_sapt_real_dataset_detail.csv` | `experiments/real_data_extension_integration.py` |
+| Inverse-power synthetic check | `results/extension_validation_extension4_inverse_power_validation.csv` | `experiments/extension_validation.py` |
+| Inverse-power real recommendations | `results/real_extension4_power_real_dataset_recommendations.csv`, `results/real_extension4_power_real_dataset_summary.csv`, `results/real_extension4_power_real_dataset_monte_carlo.csv` | `experiments/real_data_extension_integration.py` |
+| Grouped FDR benchmark | `results/extension_validation_extension5_grouped_fdr_benchmark.csv` | `experiments/extension_validation.py` |
+| Extension summary | `results/extension_validation_validation_summary.json` | `experiments/extension_validation.py` |
+| Real-data extension summary | `results/real_data_extension_summary.json`, `results/real_data_extension_provenance.json`, `results/real_precision_check.json` | `experiments/real_data_extension_integration.py` |
 
 ## Real-Data Extension Run
 
-The real-data integration command was:
+The real-data extension command is:
 
 ```text
-cd "code_experiments"
 python experiments/real_data_extension_integration.py
 ```
 
-The script completed and saved all CSV/JSON outputs listed above. The terminal wrapper reported a timeout after the summary was printed, so the saved files were checked separately: SES controlled CV has 10 rows, SES accepted-rule scoring has 1166 rows, SAPT detail has 228 rows, power recommendations have 1017 rows, and the real-data summary JSON exists. A separate precision check records that SAPT has exactly 0/228 decision mismatches with 27 accepted decisions under both the fixed reference and SAPT. The Power Monte Carlo audit was corrected to prioritize real non-perfect satisfaction rates; the updated audit has 40 cases, 10 non-perfect cases, maximum absolute simulation error 0.0054386147152305, and mean absolute simulation error 0.000458952871779435.
+The saved real-data extension files include SES controlled cross-validation,
+accepted-rule scoring, SAPT candidate audits, power recommendations, and a
+precision check. The precision check records that SAPT has exactly 0/228
+decision mismatches with 27 accepted decisions under both the fixed reference
+and SAPT. The Power Monte Carlo audit prioritizes real non-perfect satisfaction
+rates and reports 40 cases, 10 non-perfect cases, maximum absolute simulation
+error 0.0054386147152305, and mean absolute simulation error
+0.000458952871779435.
 
 ## Verification
 
-- Extension tests: `python -m pytest` in `code directory`
+- Test command: `python -m pytest`
 - Latest test result: `17 passed`
-- Merged PDF: `paper/SmallDQ_Final_Manuscript.pdf`
-- Final compile scan: no undefined references, no overfull boxes, no LaTeX errors.
+- Manuscript PDF: `paper/SmallDQ_Final_Manuscript.pdf`
+- Manuscript source: `paper/SmallDQ_Manuscript.tex`

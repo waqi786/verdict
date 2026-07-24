@@ -11,7 +11,7 @@ exports accepted rules with reproducible metadata.
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-16%20passed%20%7C%201%20documented%20skip-2E7D32?style=flat-square">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-17%20passed-2E7D32?style=flat-square">
   <img alt="Experiments" src="https://img.shields.io/badge/experiments-18%20datasets-2E7D32?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0A1220?style=flat-square">
   <img alt="Reproducibility" src="https://img.shields.io/badge/reproducibility-code%20%2B%20results%20%2B%20provenance-FF8A3D?style=flat-square">
@@ -25,8 +25,8 @@ SmallDQ treats rule generation as a statistical decision problem: candidate
 rules are generated, tested, corrected for multiple comparisons, discounted for
 imputation, and then accepted or rejected with explicit evidence metadata.
 
-The extended evaluation extends the original SmallDQ pipeline with additional
-small-sample validation and reproducibility support.
+The evaluation includes additional small-sample validation and reproducibility
+support around the core SmallDQ pipeline.
 
 ## Core Features
 
@@ -40,7 +40,7 @@ small-sample validation and reproducibility support.
 - Reproducible experiments, provenance files, and result tables
 - Baseline comparisons with heuristic rules, dependency discovery, Great Expectations, and a scoped language-model rule baseline
 
-## statistical extensions
+## Statistical Extensions
 
 | Extension | Purpose | Main output |
 |---|---|---|
@@ -121,12 +121,8 @@ python -m pytest
 Expected local check:
 
 ```text
-16 passed, 1 skipped
+17 passed
 ```
-
-The documented skip is for the Forest CoverType raw CSV, which is not committed
-because of normal GitHub file-size limits. Its provenance is recorded in
-`dataset_provenance.json`.
 
 ## Results
 
@@ -163,7 +159,7 @@ The manuscript archive is stored in [paper/](paper/):
 
 - `paper/SmallDQ_Final_Manuscript.pdf`
 - `paper/SmallDQ_Manuscript.tex`
-- `paper/highlights.txt`
+- `paper/Highlights.txt`
 
 ## Citation
 

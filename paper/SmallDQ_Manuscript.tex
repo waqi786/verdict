@@ -50,7 +50,7 @@ Data quality is usually noticed only after it fails. A model may report a precis
 
 The harder problem is not whether validation matters, but how the validation rule should be obtained in the first place. Domain experts can write rules by hand, but manual specification is slow, expensive, and difficult to repeat across many small datasets. The issue is particularly visible in research settings, where datasets are often narrow, noisy, and collected under practical constraints, yet still need defensible quality checks.
 
-Several systems now generate or assist with data-quality rules. Deequ \cite{schelter2018deequ} profiles data at scale and suggests constraints. Great Expectations \cite{great_expectations_docs} provides expectation suites and profiling support. Recent LLM-based approaches, including LLM-DQR \cite{xie2025llmdqr}, use language models to draft rules from metadata and clinical context. These systems are useful, but they leave one question largely outside the rule-suggestion step.
+Several systems now generate or assist with data-quality rules. Deequ \cite{schelter2018deequ} profiles data at scale and suggests constraints. Great Expectations \cite{great_expectations_docs} provides expectation suites and profiling support. Recent LLM-based approaches, including LLM-DQR \cite{xie2025llmdqr}, use language models to propose rules from metadata and clinical context. These systems are useful, but they leave one question largely outside the rule-suggestion step.
 
 Most rule-suggestion pipelines apply similar logic whether the input has 50 rows or 50,000 rows. A pattern that looks stable in a large table may be an accident in a small one. That distinction matters for small-N tabular datasets, where a single outlier, duplicated value, or missingness pattern can change the apparent rule landscape.
 
@@ -635,7 +635,7 @@ For researchers and practitioners working with small datasets, SmallDQ fills a p
 
 
 \section*{CRediT authorship contribution statement}
-Waqar Ali: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing - original draft, Writing - review and editing.
+Waqar Ali: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing, review and editing.
 
 \section*{Declaration of competing interest}
 The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
