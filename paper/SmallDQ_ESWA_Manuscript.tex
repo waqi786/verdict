@@ -26,7 +26,7 @@
 \begin{document}
 \begin{frontmatter}
 
-\title{SmallDQ-ESWA: Statistically Grounded Data Quality Rule Generation for Small Tabular Datasets}
+\title{SmallDQ: Statistically Grounded Data Quality Rule Generation for Small Tabular Datasets}
 
 \author[aff1]{Waqar Ali\corref{cor1}}
 \ead{bsdsf23a027@pucit.edu.pk}
@@ -36,15 +36,14 @@
             city={Lahore},
             country={Pakistan}}
 
-\begin{abstract}
-Data-quality rules are often treated as engineering artifacts, yet they determine which records are trusted, rejected, or inspected in downstream analytics. Existing rule-suggestion tools can produce useful constraints, but they rarely ask a more basic statistical question: does a small dataset contain enough evidence to justify the proposed rule? SmallDQ addresses this question by formulating automated rule suggestion as a multiple-hypothesis testing problem over candidate data-quality constraints. The framework profiles tabular data, generates candidate rules, validates them with exact and permutation-based tests, and applies Benjamini-Hochberg false-discovery-rate correction across the tested candidates. It also applies an imputation-aware confidence discount so that missingness is visible in the reported rule metadata. Experiments use eighteen verified public datasets: twelve core datasets for method comparison and six additional datasets for scale and domain-diversity probing, including a 581,012-row Forest CoverType dataset. The evaluation also includes controlled known-ground-truth experiments, repeated-seed confidence intervals, permutation-budget sensitivity, missingness and noisy-dependency stress tests, a scoped LLM baseline, and a two-annotator pilot validation. The results show strong single-column performance and transparent statistical filtering, while cross-column discovery remains exploratory. SmallDQ runs on a standard CPU, uses no external API, and emits JSON rules, executable validation scripts, and human-readable reports.
-\end{abstract}
-
-\begin{keyword}
-Data quality, rule discovery, small data, statistical validation, false discovery rate, functional dependencies, reproducibility
-\end{keyword}
-
 \end{frontmatter}
+
+\clearpage
+\section*{Abstract}
+Data-quality rules are often treated as engineering artifacts, yet they determine which records are trusted, rejected, or inspected in downstream analytics. Existing rule-suggestion tools can produce useful constraints, but they rarely ask a more basic statistical question: does a small dataset contain enough evidence to justify the proposed rule? SmallDQ addresses this question by formulating automated rule suggestion as a multiple-hypothesis testing problem over candidate data-quality constraints. The framework profiles tabular data, generates candidate rules, validates them with exact and permutation-based tests, and applies Benjamini-Hochberg false-discovery-rate correction across the tested candidates. It also applies an imputation-aware confidence discount so that missingness is visible in the reported rule metadata. Experiments use eighteen verified public datasets: twelve core datasets for method comparison and six additional datasets for scale and domain-diversity probing, including a 581,012-row Forest CoverType dataset. The evaluation also includes controlled known-ground-truth experiments, repeated-seed confidence intervals, permutation-budget sensitivity, missingness and noisy-dependency stress tests, a scoped LLM baseline, and a two-annotator pilot validation. The results show strong single-column performance and transparent statistical filtering, while cross-column discovery remains exploratory. SmallDQ runs on a standard CPU, uses no external API, and emits JSON rules, executable validation scripts, and human-readable reports.
+
+\vspace{0.7em}
+\noindent\textbf{Keywords:} Data quality, rule discovery, small data, statistical validation, false discovery rate, functional dependencies, reproducibility
 
 \section{Introduction}
 Data quality is usually noticed only after it fails. A model may report a precise prediction, a dashboard may show a clean trend, and a statistical test may return a small p-value, but all of these outputs depend on whether the underlying records are valid, complete, and internally consistent. This is why validation rules, profiling tools, and monitoring dashboards have become routine parts of modern data work.
@@ -76,17 +75,18 @@ LLM-based approaches form a newer branch of the field. LLM-DQR, for example, fra
 
 Recent work reinforces the relevance of this direction. LLM-DQR generates data-quality rules for electronic health records using schema, natural-language requirements, sample data, prompt engineering, sandbox execution, and iterative debugging \cite{xie2025llmdqr}. Template-guided LLM rule-generation work similarly uses structured rule templates and evaluation stages to improve executable constraint generation \cite{schneider2025template}. Domain-specific generative-AI approaches have also appeared in 2026 power-grid data-quality rule generation, where model-generated SQL-style rules are optimized under domain constraints \cite{yang2026generative}. These systems emphasize semantic rule proposal; SmallDQ emphasizes statistical filtering and evidence calibration after candidates are proposed.
 
-Recent dependency-discovery research also highlights the need to separate exact, approximate, and streaming dependency settings. COD3 studies non-blocking functional-dependency discovery from data streams \cite{caruccio2025nonblocking}, while recent approximate-FD work compares AFD measures and studies Bayesian-network-guided discovery under uncertainty \cite{duan2025probabilistic,parciak2025measuring}. SmallDQ is not a replacement for these dependency miners. It uses lightweight pairwise dependency checks and focuses on whether candidate rules have enough evidence under small $n$, with noisy approximate FDs explicitly treated as a limitation.
+Recent dependency-discovery research also highlights the need to separate exact, approximate, and streaming dependency settings. Caruccio et al. study non-blocking functional-dependency discovery from data streams \cite{caruccio2025nonblocking}, while recent approximate-FD work compares AFD measures and studies Bayesian-network-guided discovery under uncertainty \cite{parciak2025measuring,duan2025probabilistic}. SmallDQ is not a replacement for these dependency miners. It uses lightweight pairwise dependency checks and focuses on whether candidate rules have enough evidence under small $n$, with noisy approximate FDs explicitly treated as a limitation.
 
 Drift monitoring tools such as Evidently AI, whylogs, and River focus on detecting changes over time \cite{evidently_docs,whylogs_docs,river_docs}. They are useful once a pipeline exists, but they do not primarily solve the problem of discovering the initial validation rule set.
 
 The statistical literature gives a useful warning. Bootstrap intervals and naive resampling can be unreliable at very small sample sizes, while randomization and permutation-style tests are often preferred when distributional assumptions are weak \cite{fisher1935design,edgington2007randomization,efron1993bootstrap,good2005permutation,westfall1993resampling}. Multiple-testing correction is equally important: Holm controls family-wise error, while Benjamini-Hochberg and Benjamini-Yekutieli provide false-discovery-rate control under different dependence assumptions \cite{holm1979sequential,benjamini1995fdr,benjamini2001dependency}. Standard regression and correlation references further motivate careful interpretation of statistical associations rather than treating association as domain truth \cite{draper1998applied}. SmallDQ operationalizes this idea inside a data quality workflow rather than leaving it as a separate statistical exercise.
 
-The closest comparisons therefore separate into three groups. Compared with LLM-DQR and template-guided LLM rule generation, SmallDQ does not try to maximize semantic breadth from language; it supplies a transparent CPU-only statistical gate that can be used after LLM or heuristic candidate generation. Compared with COD3 and approximate-FD discovery work, SmallDQ does not claim state-of-the-art dependency mining; it treats dependency candidates as one part of a broader data-quality rule set and reports their failure modes separately. Compared with production profiling tools, SmallDQ adds p-values, FDR correction, permutation budgets, and imputation-aware confidence metadata at rule-suggestion time.
+The closest comparisons therefore separate into three groups. Compared with LLM-DQR and template-guided LLM rule generation, SmallDQ does not try to maximize semantic breadth from language; it supplies a transparent CPU-only statistical gate that can be used after LLM or heuristic candidate generation. Compared with streaming and approximate-FD discovery work, SmallDQ does not claim state-of-the-art dependency mining; it treats dependency candidates as one part of a broader data-quality rule set and reports their failure modes separately. Compared with production profiling tools, SmallDQ adds p-values, FDR correction, permutation budgets, and imputation-aware confidence metadata at rule-suggestion time.
 
 To our knowledge, existing data quality rule-generation tools do not incorporate small-sample statistical validity testing at rule-suggestion time. That is the gap SmallDQ targets.
 
 \section{The SmallDQ Framework}
+\label{sec:method}
 SmallDQ is a lightweight Python framework for confidence-calibrated data-quality rule discovery on small tabular datasets. Its pipeline has five stages: profiling, candidate rule generation, statistical validation, imputation-aware discounting, and output formatting.
 
 Fig. \ref{fig:1} summarizes the layered architecture and the flow from input profiling to accepted and rejected rule artifacts.
@@ -171,7 +171,7 @@ German Credit & Finance & 1000 & 21 & UCI Statlog \\
 Adult Census & Finance/Demographic & 32561 & 15 & scikit-learn/HuggingFace mirror \\
 Air Quality & Environmental & 9357 & 14 & UCI Air Quality mirror \\
 California Housing & Housing/Economics & 20640 & 9 & scikit-learn/StatLib \\
-Forest CoverType & Environmental/Remote sensing & 581012 & 55 & scikit-learn/UCI \\
+Forest CoverType & Environmental/Remote sensing & 581,012 & 55 & scikit-learn/UCI \\
 Bank Marketing & Finance/Marketing & 41188 & 21 & UCI Bank Marketing \\
 Bike Sharing Hour & Transport/Sensor logs & 17379 & 17 & UCI Bike Sharing \\
 Online Shoppers & E-commerce/Web analytics & 12330 & 18 & UCI Online Shoppers \\
@@ -492,7 +492,7 @@ The operating boundary is intentionally explicit. At $n<30$, permutation p-value
 The statistical implementation was checked against hand-computable reference cases for the permutation p-value formula and the Benjamini-Hochberg adjustment. The BH-FDR implementation was also cross-checked against statsmodels.stats.multitest.multipletests with method fdr\_bh, matching exactly on the toy example. The detailed reference-check rows are retained in the result files; the purpose here is to reduce implementation risk in the two routines most likely to affect acceptance decisions.
 
 \subsection{Single-Column Power Analysis}
-The power analysis uses the exact binomial test for single-column quality rules under $\pi_0=0.95$ and $\alpha=0.05$. It explains why SmallDQ is strict at very small sample sizes: at $n=30$ and $n=50$ there is no possible rejection threshold, even for perfect observed satisfaction. At $n=100$, 99 or more successes are required, giving power 0.403, 0.736, and 1.000 for true satisfaction rates of 0.98, 0.99, and 1.00, respectively; by $n=500$, power is 0.974 or higher for the same rates. This supports the conservative interpretation used throughout the paper: early rejection often reflects insufficient evidence, not necessarily a false rule.
+The exact binomial analysis in Section~\ref{sec:method} explains why SmallDQ is strict at very small sample sizes. For $n=30$ and $n=50$, even perfect observed satisfaction cannot cross the evidence threshold under the stated null model; by $n=500$, the same test has high power for the satisfaction rates considered in the analysis. This supports the conservative interpretation used throughout the paper: early rejection often reflects insufficient evidence, not necessarily a false rule.
 
 \subsection{Expanded Dataset and Scale Probe}
 The expanded-dataset probe adds six real public datasets beyond the twelve-dataset core benchmark: California Housing, Forest CoverType, Bank Marketing, Bike Sharing Hour, Online Shoppers, and Mushroom. These datasets broaden the evaluation across housing, remote sensing, marketing, transport logs, e-commerce, and categorical biology. Forest CoverType provides the large-data stress case with 581,012 rows; the scale-gating probe evaluates up to 100,000 rows. On Forest CoverType, the rejection rate decreases from 0.118 at 1,000 and 10,000 evaluated rows to 0.012 at 100,000 rows, showing that the confidence gate relaxes when evidence becomes abundant. The detailed rows are included in the result package, and these expanded results are additive rather than replacements for the twelve-dataset core comparison.
