@@ -1,4 +1,8 @@
-\documentclass[preprint,12pt]{elsarticle}
+﻿\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{cmap}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{amsthm}
 \usepackage{graphicx}
@@ -24,8 +28,9 @@
 
 \title{SmallDQ-ESWA: Statistically Grounded Data Quality Rule Generation for Small Tabular Datasets}
 
-\author[aff1]{Waqar Ali}
+\author[aff1]{Waqar Ali\corref{cor1}}
 \ead{bsdsf23a027@pucit.edu.pk}
+\cortext[cor1]{Corresponding author. Email: bsdsf23a027@pucit.edu.pk. Phone: not provided. Postal address: Department of Data Science, Faculty of Computing and Information Technology, University of the Punjab, Lahore, Punjab, Pakistan.}
 
 \affiliation[aff1]{organization={Department of Data Science, Faculty of Computing and Information Technology, University of the Punjab},
             city={Lahore},
@@ -88,7 +93,7 @@ Fig. \ref{fig:1} summarizes the layered architecture and the flow from input pro
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/figure1_system_architecture.png}
+\includegraphics[width=0.95\textwidth]{figures/figure1_system_architecture.png}
 \caption{Layered system architecture of SmallDQ showing input profiling, candidate generation, statistical validation, and output governance.}
 \label{fig:1}
 \end{figure}
@@ -261,13 +266,13 @@ TANE Exact FD Baseline & 0.000 & 0.000 & 0.000 \\
 \end{adjustbox}
 \end{table}
 \emph{Note: In Tables~\ref{tab:2a} and~\ref{tab:2b}, precision, recall, and F1 are unweighted means of per-dataset metrics. Mean F1 is averaged directly from per-dataset F1 values and is not recomputed from the rounded mean precision and recall shown in the table.}
-Across the twelve real datasets, SmallDQ achieves high recall and exposes where a broader candidate space creates extra false positives. The broad Table 2 includes SmallDQ-FDR and the Heuristic Baseline because both emit single-column rules and are therefore comparable on the dominant part of the real-dataset ground truth. TANE and CORDS are intentionally moved to Table 2B because they are dependency-discovery baselines and should not be penalized for failing to emit single-column or semantic rules. The locally reproduced aggregate computed as the unweighted mean across the twelve per-dataset SmallDQ-FDR rows in Table 2 is precision 0.753, recall 0.911, and F1 0.817; the threshold-sweep and ablation tables report the closely related $\alpha=0.05$ sweep aggregate, precision 0.756, recall 0.911, and F1 0.818, from their corresponding result files. The Heuristic Baseline obtains a higher blended F1 because the real-dataset ground truth is dominated by simple single-column rules. This is reported directly rather than hidden.
+Across the twelve real datasets, SmallDQ achieves high recall and exposes where a broader candidate space creates extra false positives. The broad Table 2 includes SmallDQ-FDR and the Heuristic Baseline because both emit single-column rules and are therefore comparable on the dominant part of the real-dataset ground truth. TANE and CORDS are intentionally moved to Table 4 because they are dependency-discovery baselines and should not be penalized for failing to emit single-column or semantic rules. The locally reproduced aggregate computed as the unweighted mean across the twelve per-dataset SmallDQ-FDR rows in Table 2 is precision 0.753, recall 0.911, and F1 0.817; the threshold-sweep and ablation tables report the closely related $\alpha=0.05$ sweep aggregate, precision 0.756, recall 0.911, and F1 0.818, from their corresponding result files. The Heuristic Baseline obtains a higher blended F1 because the real-dataset ground truth is dominated by simple single-column rules. This is reported directly rather than hidden.
 
 Fig. \ref{fig:5} visualizes the whole-rule-set F1 comparison across datasets.
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/figure5_results_comparison.png}
+\includegraphics[width=0.95\textwidth]{figures/figure5_results_comparison.png}
 \caption{Whole-rule-set F1 comparison for SmallDQ-FDR and the single-column Heuristic Baseline.}
 \label{fig:5}
 \end{figure}
@@ -278,13 +283,13 @@ Fig. \ref{fig:2} reports false-positive rate and rejection-rate calibration as f
 \centering
 \begin{minipage}{0.49\textwidth}
 \centering
-\includegraphics[width=\linewidth]{../figures/figure2_fpr_vs_sample_size.png}\\[-2pt]
+\includegraphics[width=\linewidth]{figures/figure2_fpr_vs_sample_size.png}\\[-2pt]
 \footnotesize (a) False-positive rate.
 \end{minipage}
 \hfill
 \begin{minipage}{0.49\textwidth}
 \centering
-\includegraphics[width=\linewidth]{../figures/figure3_rejection_rate_calibration.png}\\[-2pt]
+\includegraphics[width=\linewidth]{figures/figure3_rejection_rate_calibration.png}\\[-2pt]
 \footnotesize (b) Rejection-rate calibration.
 \end{minipage}
 \caption{Sample-size calibration. SmallDQ and the Heuristic Baseline are shown as averaged curves across datasets; rejection is higher when evidence is thin and declines as sample size increases.}
@@ -319,7 +324,7 @@ Fig. \ref{fig:4} plots the threshold-dependent precision-recall behavior summari
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/figure4_precision_recall_tradeoff.png}
+\includegraphics[width=0.95\textwidth]{figures/figure4_precision_recall_tradeoff.png}
 \caption{Precision and recall at different significance thresholds. Users can tune SmallDQ based on their needs.}
 \label{fig:4}
 \end{figure}
@@ -404,7 +409,7 @@ Fig. \ref{fig:6} shows the confidence discount induced by controlled missingness
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.88\textwidth]{../figures/figure6_imputation_missingness.png}
+\includegraphics[width=0.88\textwidth]{figures/figure6_imputation_missingness.png}
 \caption{Imputation-aware confidence under 0\%, 10\%, 30\%, and 50\% injected missingness on Iris.}
 \label{fig:6}
 \end{figure}
@@ -628,6 +633,18 @@ Experiments using eighteen verified public datasets, controlled known-ground-tru
 
 For researchers and practitioners working with small datasets, SmallDQ fills a practical gap. It brings statistical caution into automated rule discovery without making the workflow heavy or expensive.
 
+
+\section*{CRediT authorship contribution statement}
+Waqar Ali: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing - original draft, Writing - review and editing.
+
+\section*{Declaration of competing interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The code, datasets, ground-truth rule files, tests, figures, and result tables are included in the reproducibility package prepared with this manuscript and in the project repository: \url{https://github.com/waqi786/SmallDQ}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+During manuscript preparation, software and language tools were used to support code implementation, editing, and formatting. The author reviewed and edited the material and takes full responsibility for the content of the submitted manuscript.
 
 \begin{thebibliography}{10}
 \bibitem{schelter2018deequ}
@@ -908,3 +925,5 @@ M.~L. Waskom, ``seaborn: Statistical data visualization,'' \emph{Journal of
 \end{thebibliography}
 
 \end{document}
+
+
