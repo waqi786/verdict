@@ -7,6 +7,7 @@ Date: 2026-07-24
 - `paper/SmallDQ_Final_Manuscript.pdf` - formatted manuscript PDF.
 - `paper/SmallDQ_Manuscript.tex` - LaTeX manuscript source.
 - `paper/Highlights.txt` - four short manuscript highlights.
+- `figures/graphical_abstract_smalldq.png` - graphical abstract image.
 - `figures/` - manuscript figures and graphical abstract.
 - `src/` - core implementation and statistical extension code.
 - `experiments/` - experiment runners and baseline scripts.

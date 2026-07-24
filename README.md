@@ -160,6 +160,7 @@ The manuscript archive is stored in [paper/](paper/):
 - `paper/SmallDQ_Final_Manuscript.pdf`
 - `paper/SmallDQ_Manuscript.tex`
 - `paper/Highlights.txt`
+- `figures/graphical_abstract_smalldq.png`
 
 ## Citation
 
