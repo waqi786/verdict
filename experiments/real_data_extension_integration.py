@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import sys
 import time
@@ -11,7 +11,7 @@ from sklearn.metrics import roc_auc_score
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from experiments.controlled_ground_truth_benchmark import SCENARIOS
-from src.eswa_extensions import (
+from src.statistical_extensions import (
     calibrate_n0_by_auc,
     compute_ses,
     empirical_power_simulation,
@@ -30,7 +30,7 @@ from src.statistical_validator import (
 
 
 PROJECT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-RESULT_DIR = os.path.join(PROJECT_DIR, "04_Results")
+RESULT_DIR = os.path.join(PROJECT_DIR, "results")
 DATASET_DIR = os.path.join(os.path.dirname(__file__), "datasets")
 GROUND_TRUTH_DIR = os.path.join(os.path.dirname(__file__), "ground_truth")
 
@@ -174,8 +174,8 @@ def run_real_controlled_ses():
                 "raw_confidence": float(row["raw_confidence"]),
                 "ses": float(ses_score),
             })
-    write_csv("eswa_real_extension2_ses_controlled_cv.csv", cv_rows)
-    write_csv("eswa_real_extension2_ses_controlled_scores.csv", score_rows)
+    write_csv("real_extension2_ses_controlled_cv.csv", cv_rows)
+    write_csv("real_extension2_ses_controlled_scores.csv", score_rows)
     return cv_rows, score_rows
 
 
@@ -220,8 +220,8 @@ def run_real_dataset_ses(n0):
             "mean_raw_confidence": float(np.mean(raw_values)) if raw_values else 0.0,
             "rules_discounted_by_at_least_0_10": int(discounted),
         })
-    write_csv("eswa_real_extension2_ses_real_dataset_summary.csv", rows)
-    write_csv("eswa_real_extension2_ses_real_dataset_rules.csv", detail_rows)
+    write_csv("real_extension2_ses_real_dataset_summary.csv", rows)
+    write_csv("real_extension2_ses_real_dataset_rules.csv", detail_rows)
     return rows, detail_rows
 
 
@@ -330,8 +330,8 @@ def run_real_sapt(fixed_budget=200, batch_size=20, alpha=0.05):
             "fixed_runtime_seconds": float(fixed_seconds),
             "sapt_runtime_seconds": float(sapt_seconds),
         })
-    write_csv("eswa_real_extension3_sapt_real_dataset_detail.csv", detail_rows)
-    write_csv("eswa_real_extension3_sapt_real_dataset_summary.csv", summary_rows)
+    write_csv("real_extension3_sapt_real_dataset_detail.csv", detail_rows)
+    write_csv("real_extension3_sapt_real_dataset_summary.csv", summary_rows)
     return summary_rows, detail_rows
 
 
@@ -368,7 +368,7 @@ def run_real_power():
                 "has_enough_rows_for_80_power": bool(r80["n"] is not None and full_rows >= r80["n"]),
                 "has_enough_rows_for_90_power": bool(r90["n"] is not None and full_rows >= r90["n"]),
             })
-    write_csv("eswa_real_extension4_power_real_dataset_recommendations.csv", rows)
+    write_csv("real_extension4_power_real_dataset_recommendations.csv", rows)
 
     eligible = [row for row in rows if row["recommended_n_80_power"] is not None]
     nonperfect = [
@@ -410,7 +410,7 @@ def run_real_power():
                 "empirical_power_20000_simulations": empirical,
                 "absolute_simulation_error": abs(empirical - result["power"]),
             })
-    write_csv("eswa_real_extension4_power_real_dataset_monte_carlo.csv", sim_rows)
+    write_csv("real_extension4_power_real_dataset_monte_carlo.csv", sim_rows)
 
     dataset_rows = []
     for dataset, group in pd.DataFrame(rows).groupby("dataset"):
@@ -425,7 +425,7 @@ def run_real_power():
             "median_recommended_n_80_power": float(group["recommended_n_80_power"].dropna().median()) if group["recommended_n_80_power"].notna().any() else np.nan,
             "median_recommended_n_90_power": float(group["recommended_n_90_power"].dropna().median()) if group["recommended_n_90_power"].notna().any() else np.nan,
         })
-    write_csv("eswa_real_extension4_power_real_dataset_summary.csv", dataset_rows)
+    write_csv("real_extension4_power_real_dataset_summary.csv", dataset_rows)
     return rows, dataset_rows, sim_rows
 
 
@@ -467,19 +467,19 @@ def write_summary_and_provenance(ses_cv, ses_real, sapt_summary, power_summary, 
             "mean_absolute_simulation_error": float(np.mean(sim_errors)) if sim_errors else 0.0,
         },
         "source_files": {
-            "ses_controlled_cv": "eswa_real_extension2_ses_controlled_cv.csv",
-            "ses_real_dataset_summary": "eswa_real_extension2_ses_real_dataset_summary.csv",
-            "sapt_real_dataset_summary": "eswa_real_extension3_sapt_real_dataset_summary.csv",
-            "power_real_dataset_summary": "eswa_real_extension4_power_real_dataset_summary.csv",
-            "power_real_dataset_monte_carlo": "eswa_real_extension4_power_real_dataset_monte_carlo.csv",
+            "ses_controlled_cv": "real_extension2_ses_controlled_cv.csv",
+            "ses_real_dataset_summary": "real_extension2_ses_real_dataset_summary.csv",
+            "sapt_real_dataset_summary": "real_extension3_sapt_real_dataset_summary.csv",
+            "power_real_dataset_summary": "real_extension4_power_real_dataset_summary.csv",
+            "power_real_dataset_monte_carlo": "real_extension4_power_real_dataset_monte_carlo.csv",
         },
     }
-    with open(os.path.join(RESULT_DIR, "eswa_real_data_extension_summary.json"), "w", encoding="utf-8") as handle:
+    with open(os.path.join(RESULT_DIR, "real_data_extension_summary.json"), "w", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2)
 
     provenance = {
         "command": "python experiments/real_data_extension_integration.py",
-        "working_directory": "Expert Systems with Applications/03_Code_Experiments",
+        "working_directory": "code_experiments",
         "outputs": summary["source_files"],
         "notes": [
             "SES is recalibrated on the existing controlled benchmark scenarios over the same 10 seeds used for repeated-seed robustness.",
@@ -489,7 +489,7 @@ def write_summary_and_provenance(ses_cv, ses_real, sapt_summary, power_summary, 
             "APB and Grouped FDR existing real-18-dataset outputs are not modified by this script.",
         ],
     }
-    with open(os.path.join(RESULT_DIR, "eswa_real_data_extension_provenance.json"), "w", encoding="utf-8") as handle:
+    with open(os.path.join(RESULT_DIR, "real_data_extension_provenance.json"), "w", encoding="utf-8") as handle:
         json.dump(provenance, handle, indent=2)
     return summary
 

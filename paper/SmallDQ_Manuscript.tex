@@ -30,7 +30,7 @@
 
 \author[aff1]{Waqar Ali\corref{cor1}}
 \ead{bsdsf23a027@pucit.edu.pk}
-\cortext[cor1]{Corresponding author. Email: bsdsf23a027@pucit.edu.pk. Postal address: Department of Data Science, Faculty of Computing and Information Technology, University of the Punjab, Lahore, Punjab, Pakistan.}
+\cortext[cor1]{Corresponding author. Postal address: Department of Data Science, Faculty of Computing and Information Technology, University of the Punjab, Lahore, Punjab, Pakistan.}
 
 \affiliation[aff1]{organization={Department of Data Science, Faculty of Computing and Information Technology, University of the Punjab},
             city={Lahore},
@@ -124,9 +124,9 @@ The rule generator creates range, not-null, uniqueness, type, and regex rules fo
 The validator is the core of SmallDQ. For cross-column candidates, the observed statistic is compared with a null distribution obtained by shuffling one relevant column. The raw p-value is the proportion of null statistics at least as large as the observed statistic, with a standard +1 correction. Functional dependencies are tested with a pairwise consistency permutation test, and the synthetic FD sweep uses 200 permutations so that the minimum attainable p-value is fine enough for FDR correction at very small sample sizes. Single-column quality rules use exact calibration for the observed pass rate. Because permutation tests produce discrete p-values, SmallDQ treats the adjusted q-value as a finite-randomization decision statistic rather than as a continuous asymptotic p-value. Since a rule generator may test many candidates on the same dataset, SmallDQ applies Benjamini-Hochberg false-discovery-rate correction across all candidate p-values. A rule is accepted only when its adjusted q-value is below the selected significance threshold; the remaining candidates are reported as insufficiently supported.
 
 \subsection{Imputation-Aware Confidence Discount}
-Missingness changes how much confidence a user should place in a rule. SmallDQ detects columns with missing values and discounts confidence when a rule depends on a column with substantial missingness. For a validated rule $r$ with original confidence $c(r)$, affected column set $C_r$, missingness rate $m_j$ for column $j$, and method reliability multiplier $\lambda \in \{0.80,0.85,0.90,0.95\}$ for mean, median, kNN, and MICE-style imputation, the adjusted confidence is reported as Eq.~\eqref{eq:imputation_discount}:
+Missingness changes how much confidence a user should place in a rule. SmallDQ detects columns with missing values and discounts confidence when a rule depends on a column with substantial missingness. For a validated rule $r$ with original confidence $c(r)$, affected column set $C_r$, missingness rate $m_j$ for column $j$, and method reliability exponent $\lambda \in \{0.80,0.85,0.90,0.95\}$ for mean, median, kNN, and MICE-style imputation, the adjusted confidence is reported as Eq.~\eqref{eq:imputation_discount}:
 \begin{equation}
-c_{\mathrm{adj}}(r)=c(r)\prod_{\substack{j\in C_r\\m_j>0.10}}\left[(1-m_j)\lambda\right].
+c_{\mathrm{adj}}(r)=c(r)\prod_{\substack{j\in C_r\\m_j>0.10}}(1-m_j)^{\lambda}.
 \label{eq:imputation_discount}
 \end{equation}
 This is a conservative shrinkage factor: higher missingness and simpler imputation methods move confidence downward, while complete columns leave confidence unchanged.
@@ -486,7 +486,7 @@ The synthetic experiment creates a controlled low-cardinality functional depende
 The adversarial-noise experiment injects 5\% and 10\% violations into the controlled A-to-B dependency. At 0\% noise, the exact FD candidates are generated and accepted. At 5\% and 10\% noise, the exact-FD candidate generator no longer proposes the A-to-B rule, so no exact FD is accepted. This is a useful failure boundary: SmallDQ should not be described as a robust approximate-FD discovery algorithm in its current form. Noisy dependencies should be modeled as soft dependencies or correlations, not as exact FDs.
 
 \subsection{Practical Guidelines}
-The operating boundary is intentionally explicit. At $n<30$, permutation p-values are coarse and FDR correction can be conservative; users should increase $B$, report q-values, and treat discoveries as exploratory. High-cardinality FD determinants require pairwise evidence and key-like determinant pruning, noisy exact dependencies should be modeled as soft dependencies or approximate FDs, and cross-column results should be evaluated separately from single-column results. When columns have more than 10\% missingness, imputation-aware discounting should be reported, and unsupported external SOTA or LLM numbers should be discussed as related work rather than inserted as fabricated baselines.
+The operating boundary is intentionally explicit. At $n<30$, permutation p-values are coarse and FDR correction can be conservative; users should increase $B$, report q-values, and treat discoveries as exploratory. High-cardinality FD determinants require pairwise evidence and key-like determinant pruning, noisy exact dependencies should be modeled as soft dependencies or approximate FDs, and cross-column results should be evaluated separately from single-column results. When columns have more than 10\% missingness, imputation-aware discounting should be reported, and unsupported external SOTA or LLM numbers should be discussed as related work rather than treated as measured baselines.
 
 \subsection{Independent Statistical Implementation Check}
 The statistical implementation was checked against hand-computable reference cases for the permutation p-value formula and the Benjamini-Hochberg adjustment. The BH-FDR implementation was also cross-checked against statsmodels.stats.multitest.multipletests with method fdr\_bh, matching exactly on the toy example. The detailed reference-check rows are retained in the result files; the purpose here is to reduce implementation risk in the two routines most likely to affect acceptance decisions.
@@ -513,8 +513,8 @@ To check whether the controlled benchmark depends on a lucky random draw, each c
 As a supplementary check, two independent final-year undergraduate Data Science students annotated the same 50-rule sample using valid, invalid, and unsure labels plus a 1-5 confidence score. The two annotators agreed on 45 of 50 rules, yielding a three-class Cohen's kappa of 0.734 and a binary valid/invalid kappa of 0.784 after excluding unsure labels. This result supports the interpretability of the sampled rules, but it is deliberately reported as a pilot validation rather than as expert adjudication. The main empirical evidence remains the public-dataset benchmark, controlled known-ground-truth tests, repeated-seed robustness, permutation sensitivity, and stress tests.
 
 
-\subsection{Integrated ESWA Extensions}
-The ESWA version does not replace the original eighteen-dataset evaluation; it adds five statistical extensions on top of it. The extension code is implemented in \texttt{src/eswa\_extensions.py}. The initial validation and the real-data integration are generated by the two ESWA experiment scripts retained in the code package. This subsection reports only values generated by saved result files in the results folder.
+\subsection{Integrated Statistical Extensions}
+This extended evaluation keeps the eighteen-dataset benchmark intact and adds five statistical modules around it. The extension code is implemented in \texttt{src/statistical\_extensions.py}. The initial validation and the real-data integration are generated by the extension experiment scripts retained in the code package. This subsection reports only values generated by saved result files in the results folder.
 
 \subsubsection{Adaptive Permutation Budget}
 For a permutation test with $B$ resamples, the add-one p-value has a hard floor:
@@ -542,15 +542,15 @@ where $c\geq1$ is a safety factor. The eighteen-dataset audit found candidate se
 \subsubsection{SmallDQ Evidence Score}
 For an accepted rule $r$, the SmallDQ Evidence Score is
 \begin{equation}
-\mathrm{SES}(r)=(1-q(r))\frac{n}{n+n_0}\prod_{j\in C_r,m_j>0.10}[(1-m_j)\lambda].
+\mathrm{SES}(r)=(1-q(r))\frac{n}{n+n_0}\prod_{j\in C_r,m_j>0.10}(1-m_j)^{\lambda}.
 \end{equation}
-Here $q(r)$ is the adjusted q-value, $n$ is sample size, $n_0$ is calibrated, $m_j$ is affected-column missingness, and $\lambda$ is an imputation reliability multiplier.
+Here $q(r)$ is the adjusted q-value, $n$ is sample size, $n_0$ is calibrated, $m_j$ is affected-column missingness, and $\lambda$ is an imputation reliability exponent.
 
 \begin{lemma}[Boundedness]
 $\mathrm{SES}(r)\in[0,1]$ for all valid inputs.
 \end{lemma}
 \begin{proof}
-Each factor is in $[0,1]$: $1-q(r)$ is bounded, $n/(n+n_0)$ is in $(0,1)$ for $n,n_0>0$, and each missingness discount $(1-m_j)\lambda$ is in $[0,1]$. A product of bounded nonnegative terms is bounded in $[0,1]$.
+Each factor is in $[0,1]$: $1-q(r)$ is bounded, $n/(n+n_0)$ is in $(0,1)$ for $n,n_0>0$, and each missingness discount $(1-m_j)^\lambda$ is in $[0,1]$. A product of bounded nonnegative terms is bounded in $[0,1]$.
 \end{proof}
 
 \begin{lemma}[Sample-size monotonicity]
@@ -564,7 +564,7 @@ $d[n/(n+n_0)]/dn=n_0/(n+n_0)^2>0$ for $n_0>0$.
 Holding $q(r)$ and $n$ fixed, SES decreases as affected-column missingness increases.
 \end{lemma}
 \begin{proof}
-For an affected column, $d[(1-m_j)\lambda]/dm_j=-\lambda<0$.
+For an affected column, $d[(1-m_j)^\lambda]/dm_j=-\lambda(1-m_j)^{\lambda-1}<0$.
 \end{proof}
 
 \begin{lemma}[Asymptotic consistency]
@@ -591,8 +591,8 @@ Candidate rules sharing a column are dependent hypotheses. The grouped FDR optio
 
 \begin{table}[t]
 \centering
-\caption{Traceable end-to-end validation summary for the five ESWA extensions.}
-\label{tab:eswa_extensions_summary}
+\caption{Traceable end-to-end validation summary for the five statistical extensions.}
+\label{tab:statistical_extensions_summary}
 \footnotesize
 \begin{tabular}{@{}p{0.14\linewidth}p{0.72\linewidth}@{}}
 \toprule
@@ -612,7 +612,7 @@ SmallDQ shows that statistical validity testing can be placed directly inside th
 
 The central technical difference from prior work, discussed in Section 2, is that SmallDQ applies the permutation/exact-test and BH-FDR gate at rule-suggestion time rather than relying on fixed heuristic thresholds or post-hoc dependency discovery without per-rule significance testing.
 
-The real-data integration of the ESWA extensions clarifies their role. SES remains a conservative reporting score: on the controlled benchmark it tracks true labels closely, but raw confidence still has slightly higher AUC because the controlled rules have little missingness and clean separation. SAPT is more useful as a safe acceleration knob than as a new decision rule; the real eighteen-dataset audit found zero mismatches against the fixed-budget reference, but the mean saving of 0.2395 is smaller than the earlier synthetic sweep because real candidates often remain near the stopping boundary. The inverse-power recommender is most useful diagnostically: most generated single-column rules already had enough rows under their observed satisfaction rates, while the few underpowered cases identify where a rule should be treated as tentative.
+The real-data integration of the statistical extensions clarifies their role. SES remains a conservative reporting score: on the controlled benchmark it tracks true labels closely, but raw confidence still has slightly higher AUC because the controlled rules have little missingness and clean separation. SAPT is more useful as a safe acceleration knob than as a new decision rule; the real eighteen-dataset audit found zero mismatches against the fixed-budget reference, but the mean saving of 0.2395 is smaller than the earlier synthetic sweep because real candidates often remain near the stopping boundary. The inverse-power recommender is most useful diagnostically: most generated single-column rules already had enough rows under their observed satisfaction rates, while the few underpowered cases identify where a rule should be treated as tentative.
 
 The main trade-off is precision versus recall. At $\alpha=0.01$, SmallDQ is conservative. At $\alpha=0.05$, it behaves more like a discovery tool. This threshold dependence is intentional: a data engineer preparing production checks may prefer fewer but stronger rules, while a researcher exploring a new dataset may prefer broader coverage.
 

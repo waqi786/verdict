@@ -1,6 +1,6 @@
-import math
+﻿import math
 
-from src.eswa_extensions import (
+from src.statistical_extensions import (
     benjamini_hochberg,
     clopper_pearson_interval,
     compute_adaptive_budget,

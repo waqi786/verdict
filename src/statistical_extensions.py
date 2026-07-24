@@ -49,7 +49,7 @@ def compute_ses(q_value, sample_size, n0, missingness_by_column=None, columns=No
         if m > 1:
             m = m / 100.0
         if m > 0.10:
-            missingness_discount *= max(0.0, 1.0 - m) * float(lambda_value)
+            missingness_discount *= max(0.0, 1.0 - m) ** float(lambda_value)
     return float((1.0 - q) * (n / (n + n0)) * missingness_discount)
 
 

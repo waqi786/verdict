@@ -1,4 +1,4 @@
-# ESWA Submission Checklist
+﻿# Submission Checklist
 
 Date: 2026-07-22
 
@@ -8,7 +8,7 @@ Date: 2026-07-22
 - `manuscript.docx` - editable Word manuscript copy.
 - `highlights.docx` - five highlights, each under 85 characters.
 - `cover_letter.docx` - plain professional cover letter.
-- `latex/manuscript_eswa.tex` - final Elsevier LaTeX source.
+- `latex/manuscript.tex` - final Elsevier LaTeX source.
 - `figures/` - individual high-resolution figure files.
 - `code/` - cleaned release code.
 - `data/` - dataset provenance and data-access notes.
@@ -59,11 +59,11 @@ Date: 2026-07-22
 - Dataset audit/provenance files are included.
 - Public data access note is included.
 - Results CSV/JSON files are included.
-- Precision audit file is included: `results/eswa_real_precision_check.json`.
+- Precision audit file is included: `results/real_precision_check.json`.
 - Results provenance file is included at package root.
 
 ## Notes
 
 - Graphical abstract was not added because current Elsevier-style guidance checked during this pass treats graphical abstracts as encouraged rather than universally mandatory. Existing figures are supplied separately.
 - The PDF is the authoritative formatted submission copy. The DOCX is included for editability.
-- Acceptance by ESWA cannot be guaranteed; this checklist only confirms package readiness and consistency.
+- Acceptance by the journal cannot be guaranteed; this checklist only confirms package readiness and consistency.

@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import sys
 
@@ -8,7 +8,7 @@ from sklearn.metrics import roc_auc_score
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.eswa_extensions import (
+from src.statistical_extensions import (
     calibrate_n0_by_auc,
     compute_adaptive_budget,
     compute_min_budget,
@@ -24,7 +24,7 @@ from src.statistical_validator import adjust_p_values, validate_all_rules
 
 
 PROJECT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-RESULT_DIR = os.path.join(PROJECT_DIR, "04_Results")
+RESULT_DIR = os.path.join(PROJECT_DIR, "results")
 DATASET_DIR = os.path.join(os.path.dirname(__file__), "datasets")
 GROUND_TRUTH_DIR = os.path.join(os.path.dirname(__file__), "ground_truth")
 
@@ -135,7 +135,7 @@ def extension1_real_dataset_apb(alpha=0.05):
             "fixed_100_feasible": 100 >= b_min,
             "fixed_200_feasible": 200 >= b_min,
         })
-    return write_csv("eswa_end_to_end_extension1_real_dataset_apb.csv", rows), rows
+    return write_csv("extension_validation_extension1_real_dataset_apb.csv", rows), rows
 
 
 def synthetic_ses_records_for_seed(seed):
@@ -211,9 +211,9 @@ def extension2_ses_cross_validation():
                 "absolute_calibration_error": abs(group[score_name].mean() - group["true_label"].mean()),
             })
 
-    write_csv("eswa_end_to_end_extension2_ses_cross_validation.csv", cv_rows)
-    write_csv("eswa_end_to_end_extension2_ses_reliability_bins.csv", reliability_rows)
-    write_csv("eswa_end_to_end_extension2_ses_all_scores.csv", detail_rows)
+    write_csv("extension_validation_extension2_ses_cross_validation.csv", cv_rows)
+    write_csv("extension_validation_extension2_ses_reliability_bins.csv", reliability_rows)
+    write_csv("extension_validation_extension2_ses_all_scores.csv", detail_rows)
     return cv_rows, reliability_rows
 
 
@@ -256,7 +256,7 @@ def extension3_sapt_decision_audit(seed=2026):
                 "mean_permutations_used": total_used / trials,
                 "mean_saving_fraction": 1 - (total_used / trials) / b_max,
             })
-    return write_csv("eswa_end_to_end_extension3_sapt_decision_audit.csv", rows), rows
+    return write_csv("extension_validation_extension3_sapt_decision_audit.csv", rows), rows
 
 
 def extension4_power_validation():
@@ -278,7 +278,7 @@ def extension4_power_validation():
                 "empirical_power_10000_simulations": empirical,
                 "absolute_simulation_error": None if empirical is None else abs(empirical - result["power"]),
             })
-    return write_csv("eswa_end_to_end_extension4_inverse_power_validation.csv", rows), rows
+    return write_csv("extension_validation_extension4_inverse_power_validation.csv", rows), rows
 
 
 def extension5_grouped_fdr_benchmark(alpha=0.05):
@@ -314,7 +314,7 @@ def extension5_grouped_fdr_benchmark(alpha=0.05):
             "flat_significant_tests": int(sum(q < alpha for q in flat_q)),
             "grouped_significant_tests": int(sum(rule["grouped_fdr_accepted"] for rule in grouped_rules)),
         })
-    return write_csv("eswa_end_to_end_extension5_grouped_fdr_benchmark.csv", rows), rows
+    return write_csv("extension_validation_extension5_grouped_fdr_benchmark.csv", rows), rows
 
 
 def write_summary(apb_rows, ses_cv_rows, sapt_rows, power_rows, grouped_rows):
@@ -349,7 +349,7 @@ def write_summary(apb_rows, ses_cv_rows, sapt_rows, power_rows, grouped_rows):
             "mean_grouped_precision": float(np.mean([row["grouped_precision"] for row in grouped_rows])),
         },
     }
-    path = os.path.join(RESULT_DIR, "eswa_end_to_end_validation_summary.json")
+    path = os.path.join(RESULT_DIR, "extension_validation_validation_summary.json")
     with open(path, "w", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2)
     return path, summary

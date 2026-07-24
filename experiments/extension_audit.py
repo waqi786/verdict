@@ -1,12 +1,12 @@
-from pathlib import Path
+﻿from pathlib import Path
 import csv
 
 def summary_path() -> Path:
     for base in Path(__file__).resolve().parents:
-        candidate = base / "results" / "eswa_extension_summary.csv"
+        candidate = base / "results" / "extension_summary.csv"
         if candidate.exists():
             return candidate
-    raise FileNotFoundError("results/eswa_extension_summary.csv was not found")
+    raise FileNotFoundError("results/extension_summary.csv was not found")
 
 
 def main() -> None:

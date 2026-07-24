@@ -1,4 +1,4 @@
-# Result Files
+﻿# Result Files
 
 The `results/` directory contains CSV outputs used to support the SmallDQ manuscript.
 
@@ -12,12 +12,12 @@ Important files include:
 - `llm_baseline.csv`: scoped LLM baseline results
 - `latency_cost.csv`: runtime and API-cost comparison
 - `repeated_seed_robustness_summary.csv`: repeated-seed robustness summary
-- `eswa_end_to_end_validation_summary.json`: five-extension ESWA summary
-- `eswa_real_data_extension_summary.json`: real-data SES/SAPT/Power integration summary
-- `eswa_real_precision_check.json`: high-precision SAPT and Power audit
-- `eswa_real_extension*_*.csv`: real-data extension outputs for SES, SAPT, and power analysis
+- `extension_validation_validation_summary.json`: five-extension extension summary
+- `real_data_extension_summary.json`: real-data SES/SAPT/Power integration summary
+- `real_precision_check.json`: high-precision SAPT and Power audit
+- `real_extension*_*.csv`: real-data extension outputs for SES, SAPT, and power analysis
 
 These CSVs are intended to make the reported results easy to inspect and regenerate.
 
-For a concise description of the ESWA additions, see [ESWA_EXTENSIONS.md](ESWA_EXTENSIONS.md).
+For a concise description of the statistical additions, see [STATISTICAL_EXTENSIONS.md](STATISTICAL_EXTENSIONS.md).
 

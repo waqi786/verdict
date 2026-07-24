@@ -1,7 +1,7 @@
-import pandas as pd
+﻿import pandas as pd
 import numpy as np
 
-from src.eswa_extensions import compute_ses
+from src.statistical_extensions import compute_ses
 
 
 def detect_imputed_columns(df):
@@ -56,7 +56,7 @@ def apply_imputation_discount(validated_rules, df, imputation_method="mean"):
     return adjusted
 
 
-def apply_eswa_evidence_score(validated_rules, df, n0=100, imputation_method="mean"):
+def apply_evidence_score(validated_rules, df, n0=100, imputation_method="mean"):
     imputed = {column: value / 100.0 for column, value in detect_imputed_columns(df).items()}
     method_multiplier = {
         "mean": 0.80,

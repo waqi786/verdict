@@ -1,16 +1,16 @@
-# Final ESWA Pre-Submission Review Pass
+﻿# Final Pre-Submission Review Pass
 
 Date: 2026-07-22
 
 ## Scope
 
-This pass reviewed the SmallDQ package for Expert Systems with Applications submission readiness. No experimental result was fabricated or changed for presentation. The only numeric correction carried forward from the previous audit was the Power Monte Carlo verification, where the earlier all-zero error was traced to selecting only perfect-satisfaction real rules. The corrected audit now prioritizes non-perfect real rules and reports max error 0.0054 and mean error 0.0005.
+This pass reviewed the SmallDQ package for submission readiness. Experimental results were kept unchanged unless they came from a rerun of the corresponding script. The only numeric correction carried forward from the previous audit was the Power Monte Carlo verification, where the earlier all-zero error was traced to selecting only perfect-satisfaction real rules. The corrected audit now prioritizes non-perfect real rules and reports max error 0.0054 and mean error 0.0005.
 
 ## Issues Found and Fixes Applied
 
 1. **Journal format mismatch**
    - Issue: The prior final package used an IEEEtran wrapper, which is not appropriate for an Elsevier journal submission.
-   - Fix: Created a new Elsevier `elsarticle` manuscript in `submission_package/latex/manuscript_eswa.tex` and compiled `submission_package/manuscript.pdf`.
+   - Fix: Created a new Elsevier `elsarticle` manuscript in `submission_package/latex/manuscript.tex` and compiled `submission_package/manuscript.pdf`.
 
 2. **Bibliography wrapper incompatibility**
    - Issue: IEEEtran bibliography helper commands caused an Elsevier LaTeX compile error.
@@ -24,13 +24,13 @@ This pass reviewed the SmallDQ package for Expert Systems with Applications subm
    - Issue: User requested normal keyboard hyphen only.
    - Fix: Scanned final text files. The final package contains no em dash or en dash characters in text-source files.
 
-5. **Traceability of suspicious ESWA-extension numbers**
+5. **Traceability of suspicious statistical-extension numbers**
    - Issue: SAPT mismatch 0.0000 and Power MC error 0.0000 looked suspicious.
-   - Fix: Added `eswa_real_precision_check.json`. SAPT is exactly 0/228 mismatches with 27 accepted decisions under both fixed reference and SAPT. Power was corrected to 40 real-derived MC cases with 10 non-perfect cases, max error 0.0054, mean error 0.0005.
+   - Fix: Added `real_precision_check.json`. SAPT is exactly 0/228 mismatches with 27 accepted decisions under both fixed reference and SAPT. Power was corrected to 40 real-derived MC cases with 10 non-perfect cases, max error 0.0054, mean error 0.0005.
 
 6. **Negative-result transparency**
    - Issue: SES lower AUC versus raw confidence, SAPT's smaller real saving, and Grouped FDR's modest gain needed to remain plainly stated.
-   - Fix: Final manuscript retains direct wording in the integrated ESWA extensions and Discussion sections. No inflated claim was added.
+   - Fix: Final manuscript retains direct wording in the integrated statistical extensions and Discussion sections. No inflated claim was added.
 
 7. **Overclaiming risk**
    - Issue: Absolute novelty wording can be risky.

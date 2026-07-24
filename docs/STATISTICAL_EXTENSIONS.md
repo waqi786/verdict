@@ -1,6 +1,6 @@
-# ESWA Extension Notes
+﻿# statistical extension Notes
 
-This repository includes the ESWA revision of SmallDQ. The revision keeps the original SmallDQ pipeline intact and adds five traceable extensions focused on small-sample evidence, permutation cost, and reproducibility.
+This repository includes the extended evaluation of SmallDQ. The revision keeps the original SmallDQ pipeline intact and adds five traceable extensions focused on small-sample evidence, permutation cost, and reproducibility.
 
 ## Extensions
 
@@ -31,23 +31,23 @@ This repository includes the ESWA revision of SmallDQ. The revision keeps the or
 Run from the repository root:
 
 ```bash
-python experiments/eswa_extension_experiments.py
-python experiments/eswa_end_to_end_validation.py
+python experiments/extension_experiments.py
+python experiments/extension_validation.py
 python experiments/real_data_extension_integration.py
 ```
 
-The main output files are stored under `results/` and begin with `eswa_`.
+The main output files are stored under `results/` and begin with `extension_`.
 
 ## Precision Check
 
-The file `results/eswa_real_precision_check.json` records the raw high-precision audit for the two values most likely to look suspicious in review:
+The file `results/real_precision_check.json` records the raw high-precision audit for the two values most likely to look suspicious in review:
 
 - SAPT mismatch is exactly `0/228`, not a four-decimal rounding artifact.
 - Power Monte Carlo error is nonzero after prioritizing non-perfect real cases: max `0.0054386147152305`, mean `0.000458952871779435`.
 
 ## Manuscript Files
 
-- `paper/SmallDQ_ESWA_Submission_Manuscript.pdf`
-- `paper/SmallDQ_ESWA_Manuscript.tex`
+- `paper/SmallDQ_Submission_Manuscript.pdf`
+- `paper/SmallDQ_Manuscript.tex`
 
-The ESWA manuscript uses Elsevier `elsarticle` formatting.
+The manuscript uses Elsevier `elsarticle` formatting.

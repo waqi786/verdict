@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/smalldq_banner.svg" alt="SmallDQ banner" width="100%">
 </p>
 
@@ -25,7 +25,7 @@ SmallDQ treats rule generation as a statistical decision problem: candidate
 rules are generated, tested, corrected for multiple comparisons, discounted for
 imputation, and then accepted or rejected with explicit evidence metadata.
 
-The ESWA version extends the original SmallDQ pipeline with additional
+The extended evaluation extends the original SmallDQ pipeline with additional
 small-sample validation and reproducibility support.
 
 ## Core Features
@@ -40,28 +40,28 @@ small-sample validation and reproducibility support.
 - Reproducible experiments, provenance files, and result tables
 - Baseline comparisons with heuristic rules, dependency discovery, Great Expectations, and a scoped language-model rule baseline
 
-## ESWA Extensions
+## statistical extensions
 
 | Extension | Purpose | Main output |
 |---|---|---|
-| Adaptive permutation budget | Estimates when a candidate needs more permutation evidence | `results/eswa_end_to_end_extension1_real_dataset_apb.csv` |
-| SmallDQ Evidence Score | Calibrates evidence strength across accepted rules | `results/eswa_end_to_end_extension2_ses_cross_validation.csv` |
-| Sequential adaptive permutation testing | Stops early when the decision is already stable | `results/eswa_end_to_end_extension3_sapt_decision_audit.csv` |
-| Inverse-power recommendation | Estimates the sample size needed for stronger power | `results/eswa_end_to_end_extension4_inverse_power_validation.csv` |
-| Grouped FDR | Applies correction within column-sharing rule families | `results/eswa_end_to_end_extension5_grouped_fdr_benchmark.csv` |
+| Adaptive permutation budget | Estimates when a candidate needs more permutation evidence | `results/extension_validation_extension1_real_dataset_apb.csv` |
+| SmallDQ Evidence Score | Calibrates evidence strength across accepted rules | `results/extension_validation_extension2_ses_cross_validation.csv` |
+| Sequential adaptive permutation testing | Stops early when the decision is already stable | `results/extension_validation_extension3_sapt_decision_audit.csv` |
+| Inverse-power recommendation | Estimates the sample size needed for stronger power | `results/extension_validation_extension4_inverse_power_validation.csv` |
+| Grouped FDR | Applies correction within column-sharing rule families | `results/extension_validation_extension5_grouped_fdr_benchmark.csv` |
 
 Additional notes are available in:
 
-- [docs/ESWA_EXTENSIONS.md](docs/ESWA_EXTENSIONS.md)
-- [docs/ESWA_RESULTS_PROVENANCE.md](docs/ESWA_RESULTS_PROVENANCE.md)
-- [docs/ESWA_EXTENSION_NOTES.md](docs/ESWA_EXTENSION_NOTES.md)
+- [docs/STATISTICAL_EXTENSIONS.md](docs/STATISTICAL_EXTENSIONS.md)
+- [docs/RESULTS_PROVENANCE.md](docs/RESULTS_PROVENANCE.md)
+- [docs/EXTENSION_NOTES.md](docs/EXTENSION_NOTES.md)
 
 ## Repository Structure
 
 ```text
 SmallDQ/
 |-- assets/                      # Repository banner and visual assets
-|-- src/                         # Core and ESWA extension implementation
+|-- src/                         # Core and statistical extension implementation
 |-- experiments/                 # Experiment runners and baseline scripts
 |   |-- baselines/               # Heuristic, TANE-style, and CORDS-style baselines
 |   |-- datasets/                # Small public datasets included in the repo
@@ -98,18 +98,18 @@ Run the main experiment pipeline:
 python experiments/experiment_runner.py
 ```
 
-Run the ESWA extension experiments:
+Run the statistical extension experiments:
 
 ```bash
-python experiments/eswa_extension_experiments.py
-python experiments/eswa_end_to_end_validation.py
+python experiments/extension_experiments.py
+python experiments/extension_validation.py
 python experiments/real_data_extension_integration.py
 ```
 
-Run the ESWA extension summary check:
+Run the statistical extension summary check:
 
 ```bash
-python experiments/eswa_extension_audit.py
+python experiments/extension_audit.py
 ```
 
 Run tests:
@@ -130,13 +130,13 @@ because of normal GitHub file-size limits. Its provenance is recorded in
 
 ## Results
 
-Result files are stored in [results/](results/). The main ESWA extension
+Result files are stored in [results/](results/). The main statistical extension
 summaries are:
 
-- `results/eswa_end_to_end_validation_summary.json`
-- `results/eswa_real_data_extension_summary.json`
-- `results/eswa_real_precision_check.json`
-- `results/eswa_extension_summary.csv`
+- `results/extension_validation_validation_summary.json`
+- `results/real_data_extension_summary.json`
+- `results/real_precision_check.json`
+- `results/extension_summary.csv`
 
 The main architecture figure is shown below.
 
@@ -154,16 +154,16 @@ Useful references:
 
 - [docs/DATASETS.md](docs/DATASETS.md)
 - [docs/RESULTS.md](docs/RESULTS.md)
-- [docs/ESWA_RESULTS_PROVENANCE.md](docs/ESWA_RESULTS_PROVENANCE.md)
-- [docs/ESWA_SUBMISSION_CHECKLIST.md](docs/ESWA_SUBMISSION_CHECKLIST.md)
+- [docs/RESULTS_PROVENANCE.md](docs/RESULTS_PROVENANCE.md)
+- [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md)
 
 ## Manuscript
 
-The ESWA manuscript archive is stored in [paper/](paper/):
+The manuscript archive is stored in [paper/](paper/):
 
-- `paper/SmallDQ_ESWA_Final_Manuscript.pdf`
-- `paper/SmallDQ_ESWA_Manuscript.tex`
-- `paper/highlights_eswa.txt`
+- `paper/SmallDQ_Final_Manuscript.pdf`
+- `paper/SmallDQ_Manuscript.tex`
+- `paper/highlights.txt`
 
 ## Citation
 

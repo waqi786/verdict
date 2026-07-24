@@ -1,12 +1,12 @@
-{
+﻿{
   "command": "python experiments/real_data_extension_integration.py",
-  "working_directory": "Expert Systems with Applications/03_Code_Experiments",
+  "working_directory": "code_experiments",
   "outputs": {
-    "ses_controlled_cv": "eswa_real_extension2_ses_controlled_cv.csv",
-    "ses_real_dataset_summary": "eswa_real_extension2_ses_real_dataset_summary.csv",
-    "sapt_real_dataset_summary": "eswa_real_extension3_sapt_real_dataset_summary.csv",
-    "power_real_dataset_summary": "eswa_real_extension4_power_real_dataset_summary.csv",
-    "power_real_dataset_monte_carlo": "eswa_real_extension4_power_real_dataset_monte_carlo.csv"
+    "ses_controlled_cv": "real_extension2_ses_controlled_cv.csv",
+    "ses_real_dataset_summary": "real_extension2_ses_real_dataset_summary.csv",
+    "sapt_real_dataset_summary": "real_extension3_sapt_real_dataset_summary.csv",
+    "power_real_dataset_summary": "real_extension4_power_real_dataset_summary.csv",
+    "power_real_dataset_monte_carlo": "real_extension4_power_real_dataset_monte_carlo.csv"
   },
   "notes": [
     "SES is recalibrated on the existing controlled benchmark scenarios over the same 10 seeds used for repeated-seed robustness.",

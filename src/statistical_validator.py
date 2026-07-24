@@ -1,9 +1,9 @@
-import re
+﻿import re
 import pandas as pd
 import numpy as np
 from scipy.stats import binomtest
 
-from src.eswa_extensions import compute_adaptive_budget, compute_min_budget, grouped_fdr_correction
+from src.statistical_extensions import compute_adaptive_budget, compute_min_budget, grouped_fdr_correction
 
 
 def evaluate_rule(rule, df):

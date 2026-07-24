@@ -1,4 +1,4 @@
-{
+﻿{
   "extension_2_real_controlled_ses": {
     "folds": 10,
     "selected_n0_values": [
@@ -31,10 +31,10 @@
     "mean_absolute_simulation_error": 0.000458952871779435
   },
   "source_files": {
-    "ses_controlled_cv": "eswa_real_extension2_ses_controlled_cv.csv",
-    "ses_real_dataset_summary": "eswa_real_extension2_ses_real_dataset_summary.csv",
-    "sapt_real_dataset_summary": "eswa_real_extension3_sapt_real_dataset_summary.csv",
-    "power_real_dataset_summary": "eswa_real_extension4_power_real_dataset_summary.csv",
-    "power_real_dataset_monte_carlo": "eswa_real_extension4_power_real_dataset_monte_carlo.csv"
+    "ses_controlled_cv": "real_extension2_ses_controlled_cv.csv",
+    "ses_real_dataset_summary": "real_extension2_ses_real_dataset_summary.csv",
+    "sapt_real_dataset_summary": "real_extension3_sapt_real_dataset_summary.csv",
+    "power_real_dataset_summary": "real_extension4_power_real_dataset_summary.csv",
+    "power_real_dataset_monte_carlo": "real_extension4_power_real_dataset_monte_carlo.csv"
   }
 }

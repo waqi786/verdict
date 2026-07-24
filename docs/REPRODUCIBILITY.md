@@ -1,4 +1,4 @@
-# Reproducibility Guide
+﻿# Reproducibility Guide
 
 This repository contains the code, public dataset metadata, result tables, and figures used to support the SmallDQ manuscript.
 
@@ -36,17 +36,17 @@ python experiments/experiment_runner.py
 
 Additional scripts in `experiments/` reproduce robustness checks, baseline comparisons, statistical reference checks, and controlled benchmark results.
 
-## ESWA Extension Experiments
+## statistical extension Experiments
 
-The ESWA revision adds three extension runners:
+The extended evaluation adds three extension runners:
 
 ```bash
-python experiments/eswa_extension_experiments.py
-python experiments/eswa_end_to_end_validation.py
+python experiments/extension_experiments.py
+python experiments/extension_validation.py
 python experiments/real_data_extension_integration.py
 ```
 
-These scripts generate the `eswa_*` CSV and JSON files in `results/`, including the real-data extension audit and the high-precision SAPT/Power verification.
+These scripts generate the `extension_*` CSV and JSON files in `results/`, including the real-data extension audit and the high-precision SAPT/Power verification.
 
 ## Optional LLM Baseline
 
@@ -65,5 +65,5 @@ The baseline records cost, latency, and scoring outputs in CSV format.
 
 The `results/` directory contains manuscript-supporting CSV tables. These files are included so reviewers and future readers can inspect the numeric outputs without rerunning every experiment.
 
-For the ESWA extension mapping, see [ESWA_EXTENSIONS.md](ESWA_EXTENSIONS.md) and [ESWA_RESULTS_PROVENANCE.md](ESWA_RESULTS_PROVENANCE.md).
+For the statistical extension mapping, see [STATISTICAL_EXTENSIONS.md](STATISTICAL_EXTENSIONS.md) and [RESULTS_PROVENANCE.md](RESULTS_PROVENANCE.md).
 

@@ -1,4 +1,4 @@
-import os
+﻿import os
 import sys
 
 import numpy as np
@@ -7,7 +7,7 @@ from sklearn.metrics import roc_auc_score
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.eswa_extensions import (
+from src.statistical_extensions import (
     calibrate_n0_by_auc,
     compute_adaptive_budget,
     compute_min_budget,
@@ -21,7 +21,7 @@ from src.eswa_extensions import (
 
 
 PROJECT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-RESULT_DIR = os.path.join(PROJECT_DIR, "04_Results")
+RESULT_DIR = os.path.join(PROJECT_DIR, "results")
 FIGURE_DIR = os.path.join(PROJECT_DIR, "05_Figures")
 
 
@@ -51,7 +51,7 @@ def run_apb_experiment(alpha=0.05):
                 "fixed_100_feasible": 100 >= b_min,
                 "fixed_200_feasible": 200 >= b_min,
             })
-    return write_csv("eswa_extension1_adaptive_permutation_budget.csv", rows)
+    return write_csv("extension1_adaptive_permutation_budget.csv", rows)
 
 
 def synthetic_ses_records(seed=42):
@@ -79,7 +79,7 @@ def synthetic_ses_records(seed=42):
 def run_ses_experiment():
     records = synthetic_ses_records()
     best, rows = calibrate_n0_by_auc(records, range(10, 210, 10))
-    write_csv("eswa_extension2_ses_n0_calibration.csv", rows)
+    write_csv("extension2_ses_n0_calibration.csv", rows)
 
     detail_rows = []
     for record in records:
@@ -94,11 +94,11 @@ def run_ses_experiment():
             "ses": ses,
             "selected_n0": best["n0"],
         })
-    write_csv("eswa_extension2_ses_scores.csv", detail_rows)
+    write_csv("extension2_ses_scores.csv", detail_rows)
 
     old_auc = roc_auc_score([r["true_label"] for r in detail_rows], [r["old_confidence"] for r in detail_rows])
     ses_auc = roc_auc_score([r["true_label"] for r in detail_rows], [r["ses"] for r in detail_rows])
-    return write_csv("eswa_extension2_ses_summary.csv", [{
+    return write_csv("extension2_ses_summary.csv", [{
         "selected_n0": best["n0"],
         "ses_auc": ses_auc,
         "old_confidence_auc": old_auc,
@@ -136,7 +136,7 @@ def run_sapt_experiment(seed=42):
             "fixed_p_value": fixed_p,
             "same_binary_decision_as_fixed": (result["p_hat"] < threshold) == (fixed_p < threshold),
         })
-    return write_csv("eswa_extension3_sequential_permutation.csv", rows)
+    return write_csv("extension3_sequential_permutation.csv", rows)
 
 
 def run_power_recommendation_experiment():
@@ -155,7 +155,7 @@ def run_power_recommendation_experiment():
                 "analytic_power": result["power"],
                 "empirical_power_5000_simulations": empirical,
             })
-    return write_csv("eswa_extension4_sample_size_recommendation.csv", rows)
+    return write_csv("extension4_sample_size_recommendation.csv", rows)
 
 
 def run_grouped_fdr_experiment():
@@ -180,7 +180,7 @@ def run_grouped_fdr_experiment():
             "group_q_value": rule["group_q_value"],
             "grouped_fdr_accepted": rule["grouped_fdr_accepted"],
         })
-    return write_csv("eswa_extension5_grouped_fdr_demo.csv", rows)
+    return write_csv("extension5_grouped_fdr_demo.csv", rows)
 
 
 def main():
