@@ -1,4 +1,4 @@
-# SmallDQ-ESWA Merged Results Provenance
+# SmallDQ Merged Results Provenance
 
 This file records where the merged ESWA manuscript numbers come from.
 

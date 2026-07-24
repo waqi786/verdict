@@ -170,7 +170,7 @@ The ESWA manuscript archive is stored in [paper/](paper/):
 If you use this repository before formal publication, cite it as:
 
 ```text
-Waqar Ali. SmallDQ-ESWA: Statistically Grounded Data Quality Rule Generation for Small Tabular Datasets. Submitted manuscript, 2026.
+Waqar Ali. SmallDQ: Statistically Grounded Data Quality Rule Generation for Small Tabular Datasets. Submitted manuscript, 2026.
 ```
 
 After publication, this section should be updated with the final journal

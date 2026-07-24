@@ -4,7 +4,7 @@ Date: 2026-07-22
 
 ## Scope
 
-This pass reviewed the SmallDQ-ESWA package for Expert Systems with Applications submission readiness. No experimental result was fabricated or changed for presentation. The only numeric correction carried forward from the previous audit was the Power Monte Carlo verification, where the earlier all-zero error was traced to selecting only perfect-satisfaction real rules. The corrected audit now prioritizes non-perfect real rules and reports max error 0.0054 and mean error 0.0005.
+This pass reviewed the SmallDQ package for Expert Systems with Applications submission readiness. No experimental result was fabricated or changed for presentation. The only numeric correction carried forward from the previous audit was the Power Monte Carlo verification, where the earlier all-zero error was traced to selecting only perfect-satisfaction real rules. The corrected audit now prioritizes non-perfect real rules and reports max error 0.0054 and mean error 0.0005.
 
 ## Issues Found and Fixes Applied
 
