@@ -1,12 +1,12 @@
 import math
 from collections import defaultdict
+from typing import Sequence
 
 import numpy as np
 from scipy.stats import beta, binom
 
 
 def compute_min_budget(number_of_hypotheses, alpha=0.05):
-    """Minimum permutation budget needed for the p-value floor to pass BH at rank 1."""
     if number_of_hypotheses <= 0:
         return 0
     if alpha <= 0:
@@ -17,6 +17,12 @@ def compute_min_budget(number_of_hypotheses, alpha=0.05):
 def compute_adaptive_budget(number_of_hypotheses, alpha=0.05, requested_budget=200, safety_factor=2.0):
     theoretical_minimum = compute_min_budget(number_of_hypotheses, alpha)
     return int(max(requested_budget, math.ceil(safety_factor * theoretical_minimum)))
+
+
+def adaptive_permutation_budget(alpha: float, epsilon: float, delta: float) -> int:
+    if not (0 < alpha < 1 and 0 < epsilon < 1 and 0 < delta < 1):
+        raise ValueError("alpha, epsilon, and delta must be in (0, 1)")
+    return int(math.ceil(math.log(2.0 / delta) / (2.0 * epsilon * epsilon)))
 
 
 def rule_columns(rule):
@@ -31,11 +37,6 @@ def primary_rule_column(rule):
 
 
 def compute_ses(q_value, sample_size, n0, missingness_by_column=None, columns=None, lambda_value=0.80):
-    """SmallDQ Evidence Score.
-
-    SES = (1-q) * n/(n+n0) * product_j((1-m_j)*lambda) for affected columns
-    whose missingness exceeds 10 percent.
-    """
     if n0 <= 0:
         raise ValueError("n0 must be positive")
     q = min(max(float(q_value), 0.0), 1.0)
@@ -52,8 +53,18 @@ def compute_ses(q_value, sample_size, n0, missingness_by_column=None, columns=No
     return float((1.0 - q) * (n / (n + n0)) * missingness_discount)
 
 
+def small_dq_evidence_score(
+    q_value: float, sample_size: int, missingness: float, scale: float = 100.0
+) -> float:
+    if sample_size < 0:
+        raise ValueError("sample_size must be non-negative")
+    q = min(max(float(q_value), 0.0), 1.0)
+    m = min(max(float(missingness), 0.0), 1.0)
+    n_term = 1.0 - np.exp(-float(sample_size) / float(scale))
+    return float((1.0 - q) * n_term * (1.0 - m))
+
+
 def calibrate_n0_by_auc(records, candidate_n0_values):
-    """Choose n0 by AUC over records with true_label, q_value, sample_size, missingness, columns."""
     from sklearn.metrics import roc_auc_score
 
     rows = []
@@ -91,11 +102,6 @@ def clopper_pearson_interval(successes, trials, confidence=0.95):
 
 
 def sequential_p_value_from_exceedances(exceedance_batches, threshold, batch_size=20, b_max=1000, confidence=0.95):
-    """Sequential early stopping for precomputed exceedance batches.
-
-    Each item in exceedance_batches is the number of permutation statistics that exceeded
-    the observed statistic in that batch.
-    """
     used = 0
     exceed_count = 0
     for batch_exceedances in exceedance_batches:
@@ -131,6 +137,10 @@ def sequential_p_value_from_exceedances(exceedance_batches, threshold, batch_siz
     }
 
 
+def sequential_adaptive_decision(reference_accept: bool, adaptive_accept: bool) -> bool:
+    return bool(reference_accept) == bool(adaptive_accept)
+
+
 def exact_binomial_cutoff(n, pi0=0.95, alpha=0.05):
     for c in range(n + 1):
         if binom.sf(c - 1, n, pi0) <= alpha:
@@ -154,7 +164,14 @@ def minimum_n_for_power(pi0=0.95, pi1=0.98, alpha=0.05, target_power=0.80, n_sta
     for n in range(int(n_start), int(n_max) + 1):
         result = exact_binomial_power(n, pi0=pi0, pi1=pi1, alpha=alpha)
         if result["power"] >= target_power:
-            result.update({"pi0": float(pi0), "pi1": float(pi1), "alpha": float(alpha), "target_power": float(target_power)})
+            result.update(
+                {
+                    "pi0": float(pi0),
+                    "pi1": float(pi1),
+                    "alpha": float(alpha),
+                    "target_power": float(target_power),
+                }
+            )
             return result
     return {
         "n": None,
@@ -174,13 +191,21 @@ def empirical_power_simulation(n, cutoff, pi1, simulations=5000, seed=42):
     return float(np.mean(draws >= int(cutoff)))
 
 
-def benjamini_hochberg(p_values):
+def benjamini_hochberg(p_values, alpha=None):
     p_values = np.asarray(p_values, dtype=float)
     m = len(p_values)
     if m == 0:
-        return []
+        return [] if alpha is None else np.array([], dtype=bool)
     order = np.argsort(p_values)
     ranked = p_values[order]
+    if alpha is not None:
+        thresholds = float(alpha) * (np.arange(1, m + 1) / m)
+        passed = ranked <= thresholds
+        accepted = np.zeros(m, dtype=bool)
+        if np.any(passed):
+            k = np.max(np.where(passed)[0])
+            accepted[order[: k + 1]] = True
+        return accepted
     adjusted_ranked = np.empty(m, dtype=float)
     running_min = 1.0
     for i in range(m - 1, -1, -1):
@@ -191,6 +216,18 @@ def benjamini_hochberg(p_values):
     adjusted = np.empty(m, dtype=float)
     adjusted[order] = adjusted_ranked
     return adjusted.tolist()
+
+
+def grouped_bh_fdr(groups: Sequence[str], p_values: Sequence[float], alpha: float = 0.05) -> np.ndarray:
+    groups = np.asarray(groups)
+    p = np.asarray(p_values, dtype=float)
+    if groups.shape[0] != p.shape[0]:
+        raise ValueError("groups and p_values must have the same length")
+    accepted = np.zeros(p.shape[0], dtype=bool)
+    for group in np.unique(groups):
+        idx = np.where(groups == group)[0]
+        accepted[idx] = benjamini_hochberg(p[idx], alpha=alpha)
+    return accepted
 
 
 def grouped_fdr_correction(tested_rules, alpha=0.05):
@@ -217,3 +254,9 @@ def grouped_fdr_correction(tested_rules, alpha=0.05):
             corrected[idx] = rule
     return corrected
 
+
+def monte_carlo_standard_error(p_hat: float, simulations: int) -> float:
+    if simulations <= 0:
+        raise ValueError("simulations must be positive")
+    p = min(max(float(p_hat), 0.0), 1.0)
+    return math.sqrt(p * (1.0 - p) / simulations)

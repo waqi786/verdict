@@ -4,20 +4,29 @@
 
 # SmallDQ
 
-SmallDQ is a Python framework for statistically grounded data-quality rule generation on small tabular datasets. It profiles a dataset, proposes candidate validation rules, tests whether each rule is supported by enough evidence, and exports accepted rules with reproducible metadata.
+SmallDQ is a Python framework for statistically grounded data-quality rule
+generation on small tabular datasets. It profiles a dataset, proposes candidate
+validation rules, tests whether each rule is supported by enough evidence, and
+exports accepted rules with reproducible metadata.
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
   <img alt="Tests" src="https://img.shields.io/badge/tests-16%20passed%20%7C%201%20documented%20skip-2E7D32?style=flat-square">
+  <img alt="Experiments" src="https://img.shields.io/badge/experiments-18%20datasets-2E7D32?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0A1220?style=flat-square">
   <img alt="Reproducibility" src="https://img.shields.io/badge/reproducibility-code%20%2B%20results%20%2B%20provenance-FF8A3D?style=flat-square">
 </p>
 
 ## Why SmallDQ
 
-Rule suggestions are often useful, but small datasets make them risky. A rule can look correct simply because there are too few rows to expose violations. SmallDQ treats rule generation as a statistical decision problem: candidate rules are generated, tested, corrected for multiple comparisons, discounted for imputation, and then accepted or rejected with explicit evidence metadata.
+Rule suggestions are often useful, but small datasets make them risky. A rule
+can look correct simply because there are too few rows to expose violations.
+SmallDQ treats rule generation as a statistical decision problem: candidate
+rules are generated, tested, corrected for multiple comparisons, discounted for
+imputation, and then accepted or rejected with explicit evidence metadata.
 
-The current ESWA version extends the original SmallDQ pipeline with stronger validation and reproducibility support for small-sample rule discovery.
+The ESWA version extends the original SmallDQ pipeline with additional
+small-sample validation and reproducibility support.
 
 ## Core Features
 
@@ -26,6 +35,7 @@ The current ESWA version extends the original SmallDQ pipeline with stronger val
 - Exact and permutation-based rule validation
 - Benjamini-Hochberg false-discovery-rate correction
 - Imputation-aware confidence discount
+- Adaptive permutation and evidence-score support files
 - JSON rule specifications and executable validation scripts
 - Reproducible experiments, provenance files, and result tables
 - Baseline comparisons with heuristic rules, dependency discovery, Great Expectations, and a scoped language-model rule baseline
@@ -40,20 +50,24 @@ The current ESWA version extends the original SmallDQ pipeline with stronger val
 | Inverse-power recommendation | Estimates the sample size needed for stronger power | `results/eswa_end_to_end_extension4_inverse_power_validation.csv` |
 | Grouped FDR | Applies correction within column-sharing rule families | `results/eswa_end_to_end_extension5_grouped_fdr_benchmark.csv` |
 
-More detail is available in [docs/ESWA_EXTENSIONS.md](docs/ESWA_EXTENSIONS.md) and [docs/ESWA_RESULTS_PROVENANCE.md](docs/ESWA_RESULTS_PROVENANCE.md).
+Additional notes are available in:
+
+- [docs/ESWA_EXTENSIONS.md](docs/ESWA_EXTENSIONS.md)
+- [docs/ESWA_RESULTS_PROVENANCE.md](docs/ESWA_RESULTS_PROVENANCE.md)
+- [docs/ESWA_EXTENSION_NOTES.md](docs/ESWA_EXTENSION_NOTES.md)
 
 ## Repository Structure
 
 ```text
 SmallDQ/
 |-- assets/                      # Repository banner and visual assets
-|-- src/                         # Core SmallDQ implementation
+|-- src/                         # Core and ESWA extension implementation
 |-- experiments/                 # Experiment runners and baseline scripts
 |   |-- baselines/               # Heuristic, TANE-style, and CORDS-style baselines
 |   |-- datasets/                # Small public datasets included in the repo
 |   `-- ground_truth/            # Rule files used for scoring
 |-- results/                     # CSV and JSON result files
-|-- figures/                     # Manuscript figures
+|-- figures/                     # Manuscript figures and graphical abstract
 |-- tests/                       # Regression tests
 |-- docs/                        # Dataset, result, and reproducibility notes
 |-- paper/                       # Manuscript archive
@@ -92,6 +106,12 @@ python experiments/eswa_end_to_end_validation.py
 python experiments/real_data_extension_integration.py
 ```
 
+Run the ESWA extension summary check:
+
+```bash
+python experiments/eswa_extension_audit.py
+```
+
 Run tests:
 
 ```bash
@@ -104,15 +124,19 @@ Expected local check:
 16 passed, 1 skipped
 ```
 
-The documented skip is for the Forest CoverType raw CSV, which is not committed because of normal GitHub file-size limits. Its provenance is recorded in `dataset_provenance.json`.
+The documented skip is for the Forest CoverType raw CSV, which is not committed
+because of normal GitHub file-size limits. Its provenance is recorded in
+`dataset_provenance.json`.
 
 ## Results
 
-Result files are stored in [results/](results/). The ESWA extension summary is stored in:
+Result files are stored in [results/](results/). The main ESWA extension
+summaries are:
 
 - `results/eswa_end_to_end_validation_summary.json`
 - `results/eswa_real_data_extension_summary.json`
 - `results/eswa_real_precision_check.json`
+- `results/eswa_extension_summary.csv`
 
 The main architecture figure is shown below.
 
@@ -122,7 +146,9 @@ The main architecture figure is shown below.
 
 ## Reproducibility
 
-The repository includes code, tests, result tables, figures, dataset audit metadata, and provenance notes. A detailed reproduction guide is available in [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+The repository includes code, tests, result tables, figures, dataset audit
+metadata, and provenance notes. A detailed reproduction guide is available in
+[docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
 Useful references:
 
@@ -135,8 +161,9 @@ Useful references:
 
 The ESWA manuscript archive is stored in [paper/](paper/):
 
-- `paper/SmallDQ_ESWA_Submission_Manuscript.pdf`
+- `paper/SmallDQ_ESWA_Final_Manuscript.pdf`
 - `paper/SmallDQ_ESWA_Manuscript.tex`
+- `paper/highlights_eswa.txt`
 
 ## Citation
 
@@ -146,8 +173,10 @@ If you use this repository before formal publication, cite it as:
 Waqar Ali. SmallDQ-ESWA: Statistically Grounded Data Quality Rule Generation for Small Tabular Datasets. Submitted manuscript, 2026.
 ```
 
-After publication, this section should be updated with the final journal citation and DOI.
+After publication, this section should be updated with the final journal
+citation and DOI.
 
 ## License
 
-Code is released under the MIT License. Dataset files remain subject to their original public source licenses and terms.
+Code is released under the MIT License. Dataset files remain subject to their
+original public source licenses and terms.

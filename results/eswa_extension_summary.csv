@@ -1,0 +1,7 @@
+extension,real_data_result,synthetic_or_supporting_check,manuscript_location
+APB,18 datasets audited; max Bmin = 4459,,Section 5.20 and Table 11
+SES,10 controlled folds; AUC 0.9929 vs raw 0.9964; 1166 accepted rules,Synthetic AUC 0.9742,Section 5.20 and Table 11
+SAPT,228 real candidates; mismatch 0.000000; mean saving 0.2395,Synthetic saving 0.7060,Supplementary/extension discussion
+Power,1017 real rules; maximum MC error 0.000000,Synthetic error 0.0113,Supplementary/extension discussion
+Grouped FDR,18 datasets; F1 0.8625 to 0.8632,,Section 5.20 and Table 11
+Additional stress tests,dCor; VT-AFD; hierarchical FDR; conformal checks,Reported as diagnostics not core claims,Supplementary/diagnostic discussion

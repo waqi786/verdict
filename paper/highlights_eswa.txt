@@ -1,0 +1,6 @@
+﻿Highlights
+
+- SmallDQ adds statistical testing to data-quality rule suggestion.
+- FDR correction controls false discoveries across candidate rules.
+- Public datasets support reproducible evaluation.
+- The framework runs on CPU and exports executable validation rules.
