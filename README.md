@@ -25,8 +25,19 @@ SmallDQ treats rule generation as a statistical decision problem: candidate
 rules are generated, tested, corrected for multiple comparisons, discounted for
 imputation, and then accepted or rejected with explicit evidence metadata.
 
-The evaluation includes additional small-sample validation and reproducibility
-support around the core SmallDQ pipeline.
+The central contribution is not only a rule-generation tool. The manuscript
+proves a necessary permutation-budget condition for feasible FDR-corrected
+testing, introduces the bounded SmallDQ Evidence Score (SES), and integrates a
+Sequential Adaptive Permutation Test (SAPT) that matched fixed-budget decisions
+on 228 real cross-column candidates. These guarantees are embedded directly in
+a CPU-only engineering pipeline, so the statistical framework is evaluated as a
+working data-quality system rather than as an isolated mathematical result.
+
+The evaluation uses eighteen verified public datasets, controlled
+known-ground-truth experiments, repeated-seed robustness checks, missingness and
+noisy-dependency stress tests, a scoped language-model baseline, and pilot human
+annotation. Cross-column discovery is reported as exploratory, and the
+limitations are kept explicit.
 
 ## Core Features
 
@@ -44,10 +55,10 @@ support around the core SmallDQ pipeline.
 
 | Extension | Purpose | Main output |
 |---|---|---|
-| Adaptive permutation budget | Estimates when a candidate needs more permutation evidence | `results/extension_validation_extension1_real_dataset_apb.csv` |
-| SmallDQ Evidence Score | Calibrates evidence strength across accepted rules | `results/extension_validation_extension2_ses_cross_validation.csv` |
+| Adaptive permutation budget | Proves and audits the minimum feasible permutation budget | `results/extension_validation_extension1_real_dataset_apb.csv` |
+| SmallDQ Evidence Score | Provides bounded evidence scores for accepted rules | `results/extension_validation_extension2_ses_cross_validation.csv` |
 | Sequential adaptive permutation testing | Stops early when the decision is already stable | `results/extension_validation_extension3_sapt_decision_audit.csv` |
-| Inverse-power recommendation | Estimates the sample size needed for stronger power | `results/extension_validation_extension4_inverse_power_validation.csv` |
+| Inverse-power recommendation | Estimates sample size needed for stronger power | `results/extension_validation_extension4_inverse_power_validation.csv` |
 | Grouped FDR | Applies correction within column-sharing rule families | `results/extension_validation_extension5_grouped_fdr_benchmark.csv` |
 
 Additional notes are available in:
@@ -155,7 +166,7 @@ Useful references:
 
 ## Manuscript
 
-The manuscript archive is stored in [paper/](paper/):
+The EAAI-targeted manuscript archive is stored in [paper/](paper/):
 
 - `paper/SmallDQ_Final_Manuscript.pdf`
 - `paper/SmallDQ_Manuscript.tex`
