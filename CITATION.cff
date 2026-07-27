@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use SmallDQ, please cite the submitted manuscript or the final published paper when available."
-title: "SmallDQ: Statistically Grounded Data Quality Rule Generation for Small Tabular Datasets"
+title: "Evidence-Bounded Data-Quality Rule Generation for Small Tabular Datasets"
 authors:
   - family-names: "Ali"
     given-names: "Waqar"

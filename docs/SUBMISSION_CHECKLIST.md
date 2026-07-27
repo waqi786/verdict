@@ -26,7 +26,7 @@ Date: 2026-07-27
   - `bsdsf23a027@pucit.edu.pk`
 - Phone number is not included.
 - The title page and abstract are separated in the formatted PDF.
-- The manuscript title is `SmallDQ: Statistically Grounded Data Quality Rule Generation for Small Tabular Datasets`.
+- The manuscript title is `Evidence-Bounded Data-Quality Rule Generation for Small Tabular Datasets`.
 
 ## Content Checks
 
