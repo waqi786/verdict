@@ -1,0 +1,160 @@
+"""VERDICT: certified validation of data-derived quality rules.
+
+VERDICT = Validated Evidence-bounded Rule Discovery In Compact Tables.
+
+The original SmallDQ validator tests every data-derived rule on the same rows
+that produced it. For range rules built from the sample minimum and maximum the
+in-sample satisfaction is always 1.0, so the exact binomial test certifies the
+rule as soon as pi0**n < alpha (n >= 59 for pi0 = 0.95), although the coverage
+of the min-max interval on future rows is random. This module replaces that
+step with claim-matched, selection-aware evidence:
+
+* range rules  -> distribution-free order-statistic (Wilks) tolerance p-value
+* correlation  -> one-sided Fisher-z test of the claimed strength |rho| >= rho0
+* uniqueness   -> not certifiable from a sample unless the column is an identifier
+* other rules  -> the original exact / permutation tests
+
+All p-values are then corrected with Benjamini-Hochberg, exactly as before.
+"""
+
+import math
+
+import numpy as np
+from scipy.optimize import brentq
+from scipy.stats import norm
+
+from src.statistical_validator import (
+    benjamini_hochberg_adjust,
+    binomial_test_single_column,
+    permutation_test_cross_column,
+    permutation_test_functional_dependency,
+    evaluate_rule,
+)
+
+ROW_LEVEL_EXACT = ["not_null", "regex", "type", "positive"]
+
+
+def wilks_tolerance_pvalue(n, coverage=0.95):
+    """P(coverage of [X_(1), X_(n)] < coverage) for n continuous exchangeable draws.
+
+    The coverage of the sample min-max interval follows Beta(n - 1, 2), so
+    P(C < g) = n g^(n-1) - (n-1) g^n. For discrete data the coverage is
+    stochastically larger, so the value is conservative.
+    """
+    n = int(n)
+    if n < 2:
+        return 1.0
+    g = float(coverage)
+    value = n * g ** (n - 1) - (n - 1) * g ** n
+    return float(min(max(value, 0.0), 1.0))
+
+
+def certified_coverage(n, confidence=0.95):
+    """Largest coverage g such that the min-max range covers >= g with the given confidence."""
+    n = int(n)
+    if n < 2:
+        return 0.0
+    delta = 1.0 - float(confidence)
+    f = lambda g: wilks_tolerance_pvalue(n, g) - delta
+    if f(1e-9) > 0:
+        return 0.0
+    return float(brentq(f, 1e-9, 1 - 1e-12))
+
+
+def wilks_min_sample_size(coverage=0.95, alpha=0.05):
+    """Smallest n for which a min-max range rule can be certified."""
+    n = 2
+    while wilks_tolerance_pvalue(n, coverage) > alpha:
+        n += 1
+    return n
+
+
+def fisher_z_strength_pvalue(r, n, rho0=0.7):
+    """One-sided test of H0: |rho| <= rho0 against H1: |rho| > rho0."""
+    n = int(n)
+    if n <= 3 or not np.isfinite(r):
+        return 1.0
+    r = min(abs(float(r)), 0.999999)
+    z = (math.atanh(r) - math.atanh(rho0)) * math.sqrt(n - 3)
+    return float(1.0 - norm.cdf(z))
+
+
+def _test_rule(rule, df, n_permutations, null_rate, profile):
+    rtype = rule.get("rule_type")
+    extra = {}
+    if rtype == "range":
+        n = int(df[rule["column"]].notna().sum())
+        observed = evaluate_rule(rule, df)
+        if observed < 1.0:
+            # a range rule that is already violated in-sample is tested exactly
+            p_value, observed = binomial_test_single_column(rule, df, null_rate=null_rate)
+            method = "exact_binomial_quality_test"
+        else:
+            p_value = wilks_tolerance_pvalue(n, null_rate)
+            method = "wilks_order_statistic_tolerance"
+        extra["certified_coverage"] = certified_coverage(n)
+    elif rtype in ROW_LEVEL_EXACT:
+        p_value, observed = binomial_test_single_column(rule, df, null_rate=null_rate)
+        method = "exact_binomial_quality_test"
+    elif rtype == "unique":
+        observed = evaluate_rule(rule, df)
+        semantic = (profile or {}).get(rule.get("column"), {}).get("semantic_type")
+        if semantic == "id":
+            p_value, observed = binomial_test_single_column(rule, df, null_rate=null_rate)
+            method = "exact_binomial_identifier_test"
+        else:
+            p_value = 1.0
+            method = "uniqueness_not_certifiable_from_sample"
+    elif rtype == "correlation":
+        col_a, col_b = rule["columns"]
+        values = df[[col_a, col_b]].dropna()
+        observed = float(abs(values[col_a].corr(values[col_b]))) if len(values) >= 3 else 0.0
+        rho0 = float(rule.get("params", {}).get("min_correlation", 0.7))
+        p_value = fisher_z_strength_pvalue(observed, len(values), rho0)
+        method = "fisher_z_claim_matched_strength_test"
+    elif rtype == "functional_dependency":
+        p_value, observed, pairs = permutation_test_functional_dependency(rule, df, n_permutations=n_permutations)
+        method = "functional_dependency_pair_permutation_test"
+        extra["fd_comparable_pairs"] = int(pairs)
+    else:
+        p_value, observed = permutation_test_cross_column(rule, df, n_permutations=n_permutations)
+        method = "cross_column_permutation_test"
+    return float(p_value), float(observed), method, extra
+
+
+def certify_rules(candidate_rules, df, profile=None, n_permutations=200, alpha=0.05, null_rate=0.95):
+    """Validate candidate rules with VERDICT's claim-matched tests and BH-FDR."""
+    tested = []
+    for rule in candidate_rules:
+        p_value, observed, method, extra = _test_rule(rule, df, n_permutations, null_rate, profile)
+        result = dict(rule)
+        result.update({
+            "raw_p_value": p_value,
+            "observed_statistic": observed,
+            "calibration_method": method,
+            "sample_size": int(len(df)),
+            "n_permutations": int(n_permutations),
+        })
+        result.update(extra)
+        tested.append(result)
+    q_values = benjamini_hochberg_adjust([r["raw_p_value"] for r in tested]) if tested else []
+    accepted, rejected = [], []
+    for result, q in zip(tested, q_values):
+        result["q_value"] = float(q)
+        result["confidence_score"] = float(max(0.0, min(1.0, 1.0 - q)))
+        result["accepted"] = bool(q < alpha)
+        (accepted if result["accepted"] else rejected).append(result)
+    return {"accepted_rules": accepted, "rejected_rules": rejected, "tested_rules": tested}
+
+
+def min_budget_sparse(m, alpha=0.05, s=1):
+    """Necessary permutation budget under BH when at most s p-values can be <= alpha.
+
+    Any BH discovery set R satisfies p_(R) <= R alpha / m <= alpha, so R <= s and
+    1/(B+1) <= s alpha / m. Hence B >= m / (s alpha) - 1. With s = 1 this is the
+    single-signal bound; with s = m it is the universal bound B >= 1/alpha - 1.
+    """
+    if m <= 0:
+        return 0
+    s = max(1, min(int(s), int(m)))
+    return int(math.ceil(m / (s * alpha)) - 1)

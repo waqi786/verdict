@@ -1,7 +1,5 @@
-Highlights
-
-- Permutation feasibility bound defines when rule tests can succeed.
-- SES gives bounded evidence scores for accepted data-quality rules.
-- SAPT matches fixed-budget decisions on 228 real candidates.
-- Eighteen datasets validate a CPU-only engineering pipeline.
-- Limitations keep cross-column discovery explicitly exploratory.
+- In-sample testing of data-derived rules is anti-conservative on small tables.
+- Distribution-free tolerance tests certify range rules with exact error control.
+- Claim-matched tests certify what each rule asserts, not mere association.
+- Corrected permutation-budget bound for Benjamini-Hochberg with sparse signals.
+- Hold-out benchmark on eight real datasets gives objective rule ground truth.

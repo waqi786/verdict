@@ -1,0 +1,294 @@
+"""All data figures for the VERDICT manuscript (vector PDF + 900 dpi PNG).
+
+Style: solid black frames and bar outlines, red/orange/blue/green primary
+colours, markers and line styles as secondary encoding, padded axes so no
+data point sits on a frame edge, no overlapping labels.
+"""
+
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+RES = os.path.join(ROOT, "results")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "figures")
+os.makedirs(OUT, exist_ok=True)
+
+plt.rcParams.update({
+    "font.family": ["Liberation Sans", "DejaVu Sans"],
+    "font.size": 10.5, "axes.labelsize": 11, "axes.titlesize": 11.5, "axes.titleweight": "bold",
+    "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 9.5,
+    "axes.linewidth": 1.4, "axes.edgecolor": "black", "xtick.major.width": 1.2, "ytick.major.width": 1.2,
+    "xtick.color": "black", "ytick.color": "black", "axes.grid": True, "grid.color": "#D9D9D9",
+    "grid.linewidth": 0.6, "axes.axisbelow": True, "legend.frameon": True, "legend.edgecolor": "black",
+    "legend.framealpha": 1.0, "savefig.bbox": "tight", "savefig.pad_inches": 0.06,
+})
+C = {"heur": "#B71C1C", "ins": "#D98000", "ver": "#1F5FBF", "green": "#1B8A3A", "purple": "#6A3D9A", "brown": "#8C564B"}
+METHODS = [("Heuristic profiling", "heur", "s", "-"), ("SmallDQ in-sample", "ins", "^", "--"), ("VERDICT", "ver", "o", "-")]
+LABEL = {"Heuristic profiling": "Heuristic profiling", "SmallDQ in-sample": "VERDICT-IS (in-sample)", "VERDICT": "VERDICT (certified)"}
+
+
+def save(fig, name):
+    for ext in ("pdf", "png"):
+        fig.savefig(os.path.join(OUT, f"{name}.{ext}"), dpi=900 if ext == "png" else None)
+    plt.close(fig)
+
+
+def frame(ax):
+    for s in ax.spines.values():
+        s.set_visible(True)
+        s.set_linewidth(1.4)
+        s.set_color("black")
+
+
+def wilks(n, g=0.95):
+    n = np.asarray(n, float)
+    return n * g ** (n - 1) - (n - 1) * g ** n
+
+
+def ci95(x):
+    x = np.asarray(x, float)
+    return 1.96 * x.std(ddof=1) / np.sqrt(len(x)) if len(x) > 1 else 0.0
+
+
+# ------------------------------------------------------------------ Fig 2
+def fig_theory(hold):
+    fig, axes = plt.subplots(1, 2, figsize=(10.2, 3.9))
+    ax = axes[0]
+    n = np.arange(20, 301)
+    ax.semilogy(n, 0.95 ** n, color=C["ins"], lw=2.2, ls="--", label=r"In-sample binomial $p=\pi_0^{\,n}$ (claimed)")
+    ax.semilogy(n, wilks(n), color=C["heur"], lw=2.4, label=r"True $P(C_n<\pi_0)$ (Prop. 1)")
+    ax.axhline(0.05, color="black", lw=1.2, ls=":")
+    ax.axvspan(59, 92, color=C["heur"], alpha=0.12, lw=0)
+    ax.text(75.5, 2.2e-5, "false-\ncertification\nzone\n59 ≤ n ≤ 92", ha="center", va="bottom", fontsize=9)
+    ax.text(292, 0.062, r"$\alpha=0.05$", ha="right", va="bottom", fontsize=9.5)
+    ax.annotate("n = 59: claims 0.049,\ntrue risk 0.199", xy=(59, wilks(59)), xytext=(130, 0.45),
+                fontsize=9, arrowprops=dict(arrowstyle="-|>", color="black", lw=1.0))
+    ax.set_xlim(10, 310)
+    ax.set_ylim(1e-5, 3)
+    ax.set_xlabel("Rows used to build the range rule, n")
+    ax.set_ylabel("Probability (log scale)")
+    ax.set_title("(a) Claimed vs true risk of a min-max range rule")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, fontsize=8.8)
+    frame(ax)
+
+    ax = axes[1]
+    d = hold[hold.family == "type:range"]
+    for m, key, mk, ls in METHODS:
+        sub = d[d.method == m]
+        if sub.empty:
+            continue
+        # pooled false certification rate: invalid accepted range rules / accepted range rules
+        g = sub.groupby("n")[["invalid", "accepted"]].sum()
+        rate = g.invalid / g.accepted.replace(0, np.nan)
+        ax.plot(g.index, rate, color=C[key], marker=mk, ms=6.5, lw=2.0, ls=ls, mec="black", mew=0.8, label=LABEL[m])
+    ax.plot(n[n <= 500], wilks(n[n <= 500]) * 0 + np.nan)
+    ax.axhline(0.05, color="black", lw=1.2, ls=":")
+    ax.set_xscale("log")
+    ticks = [20, 30, 50, 75, 100, 150, 200, 300, 500]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([str(t) for t in ticks], rotation=0, fontsize=9)
+    ax.minorticks_off()
+    ax.set_xlim(min(ticks) * 0.85, max(ticks) * 1.18)
+    top = (d.groupby(["method", "n"]).invalid.sum() / d.groupby(["method", "n"]).accepted.sum().replace(0, np.nan)).max()
+    ax.set_ylim(-0.02, max(0.25, top * 1.15))
+    ax.set_xlabel("Sample size n (log scale)")
+    ax.set_ylabel("Share of accepted range rules\ninvalid on held-out rows")
+    ax.set_title("(b) Measured on 8 real datasets")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, fontsize=8.8)
+    frame(ax)
+    fig.tight_layout(w_pad=2.2)
+    save(fig, "fig2_in_sample_illusion")
+
+
+# ------------------------------------------------------------------ Fig 3
+def per_run(hold, family="all"):
+    return hold[hold.family == family]
+
+
+def fig_holdout(hold):
+    d = per_run(hold, "all")
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.8))
+    specs = [("fdp", "False discovery proportion\nof accepted rules", "(a) Rules that fail on unseen rows"),
+             ("alarm_rate", "Share of clean held-out rows\nflagged as errors", "(b) False alarms on future data"),
+             ("valid", "Valid rules accepted\n(per dataset and run)", "(c) Useful rules retained")]
+    ticks = [20, 30, 50, 75, 100, 150, 200, 300, 500]
+    for ax, (col, ylab, title) in zip(axes, specs):
+        ymax = 0
+        for m, key, mk, ls in METHODS:
+            sub = d[d.method == m]
+            g = sub.groupby("n")[col]
+            mean, err = g.mean(), g.apply(ci95)
+            ymax = max(ymax, float((mean + err).max()))
+            ax.errorbar(mean.index, mean.values, yerr=err.values, color=C[key], marker=mk, ms=6, lw=2.0, ls=ls,
+                        mec="black", mew=0.8, capsize=2.5, elinewidth=1.0, label=LABEL[m])
+        ax.set_xscale("log")
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([str(t) for t in ticks], fontsize=9)
+        ax.minorticks_off()
+        ax.set_xlim(min(ticks) * 0.85, max(ticks) * 1.18)
+        ax.set_ylim(-0.04 * ymax, ymax * 1.12)
+        ax.set_xlabel("Sample size n (log scale)")
+        ax.set_ylabel(ylab)
+        ax.set_title(title)
+        frame(ax)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
+    fig.tight_layout(w_pad=1.8)
+    save(fig, "fig3_holdout_main")
+
+
+# ------------------------------------------------------------------ Fig 4
+def fig_dataset_bars(hold, n_sel):
+    d = per_run(hold, "all")
+    d = d[d.n.isin(n_sel)]
+    g = d.groupby(["dataset", "method"]).agg(inv=("invalid", "sum"), acc=("accepted", "sum"), alarm=("alarm_rate", "mean")).reset_index()
+    g["fdp"] = g.inv / g.acc.clip(lower=1)
+    names = sorted(g.dataset.unique())
+    pretty = {k: k.replace("_", " ").title().replace("Hour", "(hour)") for k in names}
+    x = np.arange(len(names))
+    w = 0.26
+    fig, axes = plt.subplots(2, 1, figsize=(10.2, 6.2), sharex=True)
+    for ax, col, ylab, title in [(axes[0], "fdp", "False discovery proportion", "(a) Invalid share of all accepted rules (pooled)"),
+                                 (axes[1], "alarm", "Clean held-out rows flagged", "(b) False-alarm rate on unseen rows")]:
+        top = 0
+        for i, (m, key, mk, ls) in enumerate(METHODS):
+            vals = [float(g[(g.dataset == nm) & (g.method == m)][col].iloc[0]) if len(g[(g.dataset == nm) & (g.method == m)]) else 0 for nm in names]
+            top = max(top, max(vals))
+            hatch = ["//", "..", ""][i]
+            ax.bar(x + (i - 1) * w, vals, w * 0.92, color=C[key], edgecolor="black", lw=1.0, hatch=hatch, label=LABEL[m])
+            for xi, v in zip(x, vals):
+                if v == 0:
+                    ax.text(xi + (i - 1) * w, 0.002 if col == "fdp" else 0.003, "0", ha="center", va="bottom", fontsize=8.5)
+        ax.set_ylim(0, top * 1.18 + 1e-3)
+        ax.set_ylabel(ylab)
+        ax.set_title(title, loc="left")
+        ax.grid(axis="x", visible=False)
+        frame(ax)
+    axes[0].legend(loc="upper right", ncol=3, fontsize=8.8)
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels([pretty[k] for k in names], rotation=20, ha="right")
+    axes[1].set_xlim(-0.6, len(names) - 0.4)
+    fig.tight_layout(h_pad=1.2)
+    save(fig, "fig4_holdout_by_dataset")
+
+
+# ------------------------------------------------------------------ Fig 5
+def fig_labelled():
+    pr = pd.read_csv(os.path.join(RES, "precision_recall.csv"))
+    cert = pd.read_csv(os.path.join(RES, "labelled_benchmark_certified.csv"))
+    gx = pd.read_csv(os.path.join(RES, "great_expectations_baseline.csv"))
+    names = list(cert[cert.family == "all"].dataset.unique())
+    rows = {
+        "Heuristic profiling": [float(pr[(pr.dataset == d) & (pr.method == "Heuristic Baseline")].f1.iloc[0]) for d in names],
+        "Great Expectations 1.19": [float(gx[gx.dataset == d].f1.iloc[0]) for d in names],
+        "VERDICT-IS (in-sample)": [float(cert[(cert.dataset == d) & (cert.method == "VERDICT-IS (in-sample)") & (cert.family == "all")].f1.iloc[0]) for d in names],
+        "VERDICT (certified)": [float(cert[(cert.dataset == d) & (cert.method == "VERDICT (certified)") & (cert.family == "all")].f1.iloc[0]) for d in names],
+    }
+    cols = [C["heur"], C["green"], C["ins"], C["ver"]]
+    hatches = ["//", "xx", "..", ""]
+    x = np.arange(len(names))
+    w = 0.2
+    fig, ax = plt.subplots(figsize=(10.2, 3.9))
+    for i, (lab, vals) in enumerate(rows.items()):
+        ax.bar(x + (i - 1.5) * w, vals, w * 0.92, color=cols[i], edgecolor="black", lw=1.0, hatch=hatches[i], label=lab)
+    ax.set_xticks(x)
+    ax.set_xticklabels([n.replace("_", " ").title() for n in names], rotation=22, ha="right")
+    ax.set_xlim(-0.6, len(names) - 0.4)
+    ax.set_ylim(0, 1.24)
+    ax.set_ylabel("F1 against labelled rules")
+    li = names.index("linnerud") if "linnerud" in names else None
+    if li is not None:
+        for i, (lab, vals) in enumerate(rows.items()):
+            if vals[li] == 0:
+                ax.text(li + (i - 1.5) * w, 0.015, "0", ha="center", va="bottom", fontsize=8.5)
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper center", ncol=4, fontsize=8.8, bbox_to_anchor=(0.5, 1.0))
+    frame(ax)
+    fig.tight_layout()
+    save(fig, "fig5_labelled_benchmark")
+
+
+# ------------------------------------------------------------------ Fig 6
+def fig_supporting():
+    tr = pd.read_csv(os.path.join(RES, "precision_recall_tradeoff.csv"))
+    im = pd.read_csv(os.path.join(RES, "imputation_missingness.csv"))
+    ps = pd.read_csv(os.path.join(RES, "permutation_sensitivity.csv"))
+    cv = pd.read_csv(os.path.join(RES, "covertype_scale_gating.csv"))
+    fig, axes = plt.subplots(1, 4, figsize=(13.2, 3.5))
+    ax = axes[0]
+    a = tr.groupby("alpha")[["precision", "recall", "f1"]].mean()
+    xs = np.arange(len(a))
+    for col, key, mk, ls in [("precision", "heur", "s", "--"), ("recall", "green", "^", "-."), ("f1", "ver", "o", "-")]:
+        ax.plot(xs, a[col], color=C[key], marker=mk, ms=6.5, lw=2, ls=ls, mec="black", mew=0.8, label=col.upper() if col == "f1" else col.title())
+    ax.set_xticks(xs)
+    ax.set_xticklabels([f"{v:g}" for v in a.index])
+    ax.set_xlim(-0.35, len(a) - 0.65)
+    ax.set_ylim(0.56, 0.96)
+    ax.set_xlabel(r"Significance level $\alpha$")
+    ax.set_ylabel("Mean score (12 datasets)")
+    ax.set_title(r"(a) $\alpha$ sweep")
+    ax.legend(loc="lower right", fontsize=8.5)
+    frame(ax)
+
+    ax = axes[1]
+    xs = np.arange(len(im))
+    ax.bar(xs - 0.19, im.mean_original_confidence, 0.36, color=C["ins"], edgecolor="black", lw=1, hatch="..", label="Statistical")
+    ax.bar(xs + 0.19, im.mean_discounted_confidence, 0.36, color=C["ver"], edgecolor="black", lw=1, label="Imputation-aware")
+    ax.set_xticks(xs)
+    ax.set_xticklabels([f"{int(v * 100)}%" for v in im.missingness_rate])
+    ax.set_xlim(-0.6, len(im) - 0.4)
+    ax.set_ylim(0, 1.38)
+    ax.set_xlabel("Injected missingness (Iris)")
+    ax.set_ylabel("Mean rule confidence")
+    ax.set_title("(b) Missingness discount")
+    ax.legend(loc="upper center", ncol=2, fontsize=8.2)
+    ax.grid(axis="x", visible=False)
+    frame(ax)
+
+    ax = axes[2]
+    for scen, key, mk, ls, ms, fc in [("functional_dependency", "ver", "o", "-", 13, "none"), ("correlation", "green", "s", "--", 6, None)]:
+        sub = ps[ps.scenario == scen].groupby("permutations").f1.mean()
+        ax.plot(sub.index, sub.values, color=C[key], marker=mk, ms=ms, lw=2.6 if fc else 2, ls=ls, mec=C[key] if fc else "black", mew=1.8 if fc else 0.8, mfc=fc if fc else C[key],
+                label=scen.replace("_", " ").replace("functional dependency", "Functional dep.").capitalize())
+    ax.set_xlim(10, 220)
+    ax.set_ylim(-0.08, 1.12)
+    ax.set_xlabel("Permutation budget B")
+    ax.set_ylabel("Mean F1 (controlled rules)")
+    ax.set_title("(c) Budget sensitivity")
+    ax.legend(loc="lower right", fontsize=8.5)
+    frame(ax)
+
+    ax = axes[3]
+    xs = np.arange(len(cv))
+    ax.bar(xs, cv.rejection_rate, 0.55, color=C["heur"], edgecolor="black", lw=1.0, hatch="//")
+    for xi, v in zip(xs, cv.rejection_rate):
+        ax.text(xi, v + 0.004, f"{v:.3f}", ha="center", va="bottom", fontsize=9)
+    ax.set_xticks(xs)
+    ax.set_xticklabels([f"{int(v):,}" for v in cv.evaluated_rows])
+    ax.set_xlim(-0.6, len(cv) - 0.4)
+    ax.set_ylim(0, cv.rejection_rate.max() * 1.25)
+    ax.set_xlabel("Rows evaluated (Forest CoverType)")
+    ax.set_ylabel("Candidate rejection rate")
+    ax.set_title("(d) Evidence gate at scale")
+    ax.grid(axis="x", visible=False)
+    frame(ax)
+    fig.tight_layout(w_pad=1.4)
+    save(fig, "fig6_supporting_analyses")
+
+
+if __name__ == "__main__":
+    hp = os.path.join(RES, "holdout_runs.csv")
+    if os.path.exists(hp):
+        hold = pd.read_csv(hp)
+        fig_theory(hold)
+        fig_holdout(hold)
+        fig_dataset_bars(hold, sorted(hold.n.unique()))
+    fig_labelled()
+    fig_supporting()
+    print("figures written to", OUT)

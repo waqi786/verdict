@@ -1,0 +1,58 @@
+import math
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from src.verdict import (  # noqa: E402
+    certified_coverage,
+    certify_rules,
+    fisher_z_strength_pvalue,
+    min_budget_sparse,
+    wilks_min_sample_size,
+    wilks_tolerance_pvalue,
+)
+
+
+def test_wilks_closed_form_matches_known_values():
+    assert abs(wilks_tolerance_pvalue(59) - 0.1991) < 1e-3
+    assert wilks_tolerance_pvalue(93) <= 0.05 < wilks_tolerance_pvalue(92)
+    assert wilks_min_sample_size(0.95, 0.05) == 93
+
+
+def test_wilks_matches_simulation():
+    rng = np.random.default_rng(0)
+    n, reps = 60, 20000
+    u = rng.random((reps, n))
+    cov = u.max(axis=1) - u.min(axis=1)
+    assert abs((cov < 0.95).mean() - wilks_tolerance_pvalue(n)) < 0.01
+
+
+def test_certified_coverage_is_inverse():
+    for n in (30, 50, 200):
+        g = certified_coverage(n)
+        assert abs(wilks_tolerance_pvalue(n, g) - 0.05) < 1e-6
+
+
+def test_fisher_z_strength():
+    assert fisher_z_strength_pvalue(0.95, 50, 0.7) < 0.01
+    assert fisher_z_strength_pvalue(0.72, 30, 0.7) > 0.3
+
+
+def test_budget_bound_reduces_to_single_signal():
+    assert min_budget_sparse(100, 0.05, s=1) == math.ceil(100 / 0.05) - 1
+    assert min_budget_sparse(100, 0.05, s=100) == 19
+
+
+def test_certify_rejects_small_range_and_accepts_large():
+    rng = np.random.default_rng(1)
+    small = pd.DataFrame({"x": rng.normal(size=60)})
+    large = pd.DataFrame({"x": rng.normal(size=200)})
+    rule = lambda df: {"rule_id": "r", "rule_type": "range", "column": "x",
+                       "params": {"min": float(df.x.min()), "max": float(df.x.max())}}
+    assert not certify_rules([rule(small)], small)["accepted_rules"]
+    out = certify_rules([rule(large)], large)["accepted_rules"]
+    assert out and out[0]["certified_coverage"] > 0.95

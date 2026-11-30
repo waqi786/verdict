@@ -1,0 +1,7 @@
+Highlights
+
+- Permutation feasibility bound defines when rule tests can succeed.
+- SES gives bounded evidence scores for accepted data-quality rules.
+- SAPT matches fixed-budget decisions on 228 real candidates.
+- Eighteen datasets validate a CPU-only engineering pipeline.
+- Limitations keep cross-column discovery explicitly exploratory.
