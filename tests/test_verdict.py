@@ -100,3 +100,23 @@ def test_split_domain_certificate_valid_and_powerful():
     # too few rows: two thirds of 80 rows cannot certify 95% coverage (0.95**54 > 0.05)
     assert split_domain_pvalue(pd.Series(rng.integers(0, 3, 80)))[0] > 0.05
     assert split_domain_pvalue(pd.Series(rng.integers(0, 3, 100)))[0] < 0.05
+
+
+def test_graded_certificates():
+    import numpy as np
+    import pandas as pd
+    from src.verdict import clopper_pearson_lower, graded_certify, graded_coverage
+    assert abs(clopper_pearson_lower(30, 30) - 0.05 ** (1 / 30)) < 1e-9
+    rng = np.random.default_rng(0)
+    df = pd.DataFrame({"x": rng.normal(size=30)})
+    rule = {"rule_id": "r", "rule_type": "range", "column": "x",
+            "params": {"min": float(df.x.min()), "max": float(df.x.max())}}
+    assert abs(graded_coverage(rule, df) - 0.851) < 1e-3
+    out = graded_certify([rule], df)["accepted_rules"]
+    assert len(out) == 1 and out[0]["certificate"] == "graded" and out[0]["claimed_coverage"] < 0.95
+    # Monte Carlo: the graded claim for a min-max range fails in at most about alpha of samples
+    fails = 0
+    for _ in range(2000):
+        x = rng.uniform(size=30)
+        fails += (x.max() - x.min()) < 0.851  # true coverage under U(0,1)
+    assert fails / 2000 <= 0.065

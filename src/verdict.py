@@ -23,7 +23,7 @@ import math
 import numpy as np
 import pandas as pd
 from scipy.optimize import brentq
-from scipy.stats import binom, norm
+from scipy.stats import beta, binom, norm
 
 from src.statistical_validator import (
     benjamini_hochberg_adjust,
@@ -242,3 +242,76 @@ def min_budget_sparse(m, alpha=0.05, s=1):
         return 0
     s = max(1, min(int(s), int(m)))
     return int(math.ceil(m / (s * alpha)) - 1)
+
+
+GRADED_TYPES = {"range", "not_null", "type", "regex", "positive", "domain"}
+
+
+def clopper_pearson_lower(k, n, alpha=0.05):
+    """One-sided (1 - alpha) Clopper-Pearson lower confidence bound for a binomial rate."""
+    if n <= 0 or k <= 0:
+        return 0.0
+    return float(beta.ppf(alpha, k, n - k + 1))
+
+
+def graded_coverage(rule, df, alpha=0.05):
+    """Largest coverage the sample certifies for a single-column rule at confidence 1 - alpha.
+
+    Ranges that hold in-sample use the order-statistic bound gamma*(n) (Corollary 1); domains
+    derived from the sample use the split certificate (Proposition 2) on the held-back two
+    thirds; fixed row predicates use the Clopper-Pearson lower bound, the inversion of the
+    exact binomial test.
+    """
+    rtype = rule.get("rule_type")
+    col = rule.get("column")
+    if rtype not in GRADED_TYPES or col not in df.columns:
+        return 0.0
+    if rtype == "range" and evaluate_rule(rule, df) >= 1.0:
+        return certified_coverage(int(df[col].notna().sum()), 1.0 - alpha)
+    if rtype == "domain" and rule.get("params", {}).get("derived_from_sample"):
+        vals = _canon_values(df[col].dropna()).reset_index(drop=True)
+        n = len(vals)
+        if n < 3:
+            return 0.0
+        order = np.random.default_rng(0).permutation(n)
+        cut = n // 3
+        part_a, part_b = vals.iloc[order[:cut]], vals.iloc[order[cut:]]
+        return clopper_pearson_lower(int(part_b.isin(set(part_a)).sum()), len(part_b), alpha)
+    if rtype == "domain":
+        values = set(str(v) for v in rule.get("params", {}).get("values", []))
+        vals = _canon_values(df[col].dropna())
+        return clopper_pearson_lower(int(vals.isin(values).sum()), len(vals), alpha)
+    n = int(len(df)) if rtype == "not_null" else int(df[col].notna().sum())
+    k = int(round(evaluate_rule(rule, df) * n))
+    return clopper_pearson_lower(k, n, alpha)
+
+
+def graded_certify(candidate_rules, df, profile=None, n_permutations=200, alpha=0.05, null_rate=0.95,
+                   min_coverage=0.75):
+    """VERDICT-G: certify at pi0 where possible, otherwise state the coverage the data support.
+
+    Rules certified by certify_rules keep the claim null_rate. A single-column candidate that
+    cannot be certified at null_rate is still returned when its certified coverage (a per-rule
+    1 - alpha lower confidence bound, see graded_coverage) is at least min_coverage; its claim is
+    that coverage, never null_rate.
+    """
+    res = certify_rules(candidate_rules, df, profile=profile, n_permutations=n_permutations,
+                        alpha=alpha, null_rate=null_rate)
+    accepted = []
+    for rule in res["accepted_rules"]:
+        r = dict(rule)
+        r["claimed_coverage"] = float(null_rate)
+        r["certificate"] = "full"
+        accepted.append(r)
+    for rule in res["rejected_rules"]:
+        if rule.get("rule_type") not in GRADED_TYPES:
+            continue
+        g = graded_coverage(rule, df, alpha=alpha)
+        if g >= min_coverage:
+            r = dict(rule)
+            r["claimed_coverage"] = min(float(g), float(null_rate))
+            r["certificate"] = "graded"
+            r["accepted"] = True
+            accepted.append(r)
+    return {"accepted_rules": accepted, "rejected_rules": [r for r in res["rejected_rules"]
+                                                          if r["rule_id"] not in {a["rule_id"] for a in accepted}]}

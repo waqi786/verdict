@@ -366,6 +366,75 @@ def fig_llm(llm, hold):
     save(fig, "fig8_llm_certification")
 
 
+# ------------------------------------------------------------------ Fig 9
+def fig_graded(hold6, calib):
+    """Graded certificates (VERDICT-G): calibration of claims and small-sample detection."""
+    meths = METHODS + [("VERDICT-G", "brown", "X", "-")]
+    lab = dict(LABEL, **{"VERDICT-G": "VERDICT-G (graded)"})
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.0))
+    # (a) single-column rules: share that fails its claim, by n
+    d = hold6[hold6.family == "single"]
+    ticks = [20, 30, 50, 75, 100, 150, 200, 300, 500]
+    ax = axes[0]
+    top = 0
+    for m, key, mk, ls in meths:
+        g = d[d.method == m].groupby("n").agg(inv=("invalid", "sum"), acc=("accepted", "sum"))
+        v = 100 * g.inv / g.acc.clip(lower=1)
+        top = max(top, v.max())
+        ax.plot(v.index, v.values, color=C[key], marker=mk, ms=6, lw=2.0, ls=ls, mec="black", mew=0.8, label=lab[m])
+    ax.axhline(5, color="black", lw=1.0, ls=(0, (4, 3)))
+    ax.text(480, 5.6, "5%", ha="right", fontsize=9)
+    ax.set_xscale("log"); ax.set_xticks(ticks); ax.set_xticklabels([str(t) for t in ticks], fontsize=9); ax.minorticks_off()
+    ax.set_xlim(17, 590); ax.set_ylim(-0.04 * top, top * 1.12)
+    ax.set_xlabel("Sample size n (log scale)"); ax.set_ylabel("Single-column rules failing\ntheir claim (%)")
+    ax.set_title("(a) Claims that fail on unseen rows")
+    frame(ax)
+    # (b) calibration of graded claims
+    ax = axes[1]
+    c = calib[calib.certificate == "graded"].copy()
+    bins = np.array([0.75, 0.80, 0.85, 0.90, 0.925, 0.95])
+    c["bin"] = pd.cut(c.claim, bins, include_lowest=True)
+    g = c.groupby("bin", observed=True).agg(claim=("claim", "mean"), sat=("holdout_satisfaction", "mean"),
+                                            ok=("holdout_satisfaction", lambda v: 0), n=("claim", "size"))
+    g["ok"] = c.groupby("bin", observed=True).apply(lambda x: (x.holdout_satisfaction >= x.claim).mean(), include_groups=False)
+    xs = np.arange(len(g))
+    ax.bar(xs - 0.2, 100 * g["claim"], 0.38, color=C["ins"], edgecolor="black", linewidth=1.0, hatch="//", label="Mean claimed coverage")
+    ax.bar(xs + 0.2, 100 * g["sat"], 0.38, color=C["ver"], edgecolor="black", linewidth=1.0, label="Mean held-out coverage")
+    for x, ok, nn in zip(xs, g["ok"], g["n"]):
+        ax.text(x, 101.2, f"{100 * ok:.1f}%\nheld", ha="center", va="bottom", fontsize=8)
+    ax.set_xticks(xs)
+    names = {0.75: "0.75-0.80", 0.8: "0.80-0.85", 0.85: "0.85-0.90", 0.9: "0.90-0.925", 0.925: "0.925-0.95"}
+    ax.set_xticklabels([names.get(round(max(b.left, 0.75), 3), str(b)) for b in g.index], fontsize=8.5)
+    ax.set_ylim(60, 112)
+    ax.set_xlim(-0.6, len(g) - 0.4)
+    ax.set_xlabel("Claimed coverage of graded rules")
+    ax.set_ylabel("Coverage (%)")
+    ax.set_title("(b) Graded claims are calibrated")
+    ax.legend(loc="lower right", fontsize=8.5)
+    ax.grid(axis="x", visible=False)
+    frame(ax)
+    # (c) detection F1 at small n
+    ax = axes[2]
+    a = hold6[(hold6.family == "all") & (hold6.n <= 100)]
+    t2 = [20, 30, 50, 60, 75, 90, 100]
+    top = 0
+    for m, key, mk, ls in meths:
+        sub = a[a.method == m].groupby("n")["det_f1"]
+        mean, err = sub.mean(), sub.apply(ci95)
+        top = max(top, float((mean + err).max()))
+        ax.errorbar(mean.index, mean.values, yerr=err.values, color=C[key], marker=mk, ms=6, lw=2.0, ls=ls,
+                    mec="black", mew=0.8, capsize=2.5, elinewidth=1.0, label=lab[m])
+    ax.set_xscale("log"); ax.set_xticks(t2); ax.set_xticklabels([str(t) for t in t2], fontsize=9); ax.minorticks_off()
+    ax.set_xlim(17, 115); ax.set_ylim(-0.04 * top, top * 1.12)
+    ax.set_xlabel("Sample size n (log scale)"); ax.set_ylabel("F1 of error detection")
+    ax.set_title("(c) Detection at small n")
+    frame(ax)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=len(meths), bbox_to_anchor=(0.5, 1.07), fontsize=9)
+    fig.tight_layout(w_pad=1.6)
+    save(fig, "fig9_graded_certificates")
+
+
 if __name__ == "__main__":
     hp = os.path.join(RES, "holdout_v2_runs.csv")
     if len(sys.argv) > 2:
@@ -379,6 +448,9 @@ if __name__ == "__main__":
         fig_holdout(hold5, m5)
         fig_dataset_bars(hold, sorted(hold.n.unique()))
         fig_error_detection(hold5, m5)
+        gp, cp = os.path.join(RES, "holdout_v2_graded.csv"), os.path.join(RES, "graded_calibration.csv")
+        if os.path.exists(gp) and os.path.exists(cp):
+            fig_graded(pd.concat([hold5, pd.read_csv(gp)], ignore_index=True), pd.read_csv(cp))
         lp = os.path.join(RES, "llm_local_runs.csv")
         if os.path.exists(lp):
             fig_llm(pd.read_csv(lp), hold)

@@ -36,7 +36,7 @@ warnings.filterwarnings("ignore")
 from src.profiler import profile_dataframe  # noqa: E402
 from src.rule_generator import generate_rules  # noqa: E402
 from src.statistical_validator import validate_all_rules  # noqa: E402
-from src.verdict import certify_rules, domain_candidates  # noqa: E402
+from src.verdict import certify_rules, domain_candidates, graded_certify  # noqa: E402
 from experiments.baselines.heuristic_baseline import run_heuristic_baseline  # noqa: E402
 from experiments.baselines.deequ_style_baseline import run_deequ_style_baseline  # noqa: E402
 from experiments.population_holdout_benchmark import HOLDOUT_CAP  # noqa: E402
@@ -45,7 +45,7 @@ from experiments.population_holdout_benchmark_v2 import ROW_LEVEL, row_flags  # 
 DATA = os.path.join(ROOT, "experiments", "datasets", "raha")
 DATASETS = ["hospital", "flights", "beers", "rayyan", "movies_1", "tax"]
 SIZES = [50, 100, 200, 300]
-METHODS = ["Heuristic profiling", "Deequ-style suggestion", "SmallDQ in-sample", "VERDICT", "VERDICT + domains"]
+METHODS = ["Heuristic profiling", "Deequ-style suggestion", "SmallDQ in-sample", "VERDICT", "VERDICT + domains", "VERDICT-G"]
 _CACHE = {}
 
 
@@ -96,6 +96,8 @@ def run_one(args):
         "VERDICT": lambda: certify_rules(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"],
         "VERDICT + domains": lambda: certify_rules(candidates + domain_candidates(sample), sample, profile=profile,
                                                    n_permutations=n_perm, alpha=0.05)["accepted_rules"],
+        "VERDICT-G": lambda: graded_certify(candidates + domain_candidates(sample), sample, profile=profile,
+                                            n_permutations=n_perm, alpha=0.05)["accepted_rules"],
     }
     runs = []
     for method in methods:

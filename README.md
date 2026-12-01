@@ -82,9 +82,19 @@ mined from n = 100-500 rows and detect erroneous rows in the rest (120 runs per 
 | In-sample validation | 0.572 | 7.1% | 0.158 |
 | VERDICT | 0.499 | 4.3% | 0.063 |
 | VERDICT+D | 0.521 | 4.3% | 0.076 |
+| **VERDICT-G (graded certificates)** | **0.721** | 12.3% | **0.341** |
 
-No method dominates on natural errors; VERDICT is competitive with fewer false alarms
-than in-sample validation, and every method fails when rules are mined from dirty rows.
+Strict methods are close on natural errors. The graded mode, which returns each rule with
+the coverage the sample certifies (99.3% of 35,434 graded claims held on unseen rows), is
+the best detector (all paired p < 1e-8), at the price of more false alarms.
+
+### Graded certificates for small samples (VERDICT-G)
+
+Below n = 93 a 95% claim is often impossible. `graded_certify` returns each single-column
+rule with its certified coverage (order-statistic bound for ranges, split certificate for
+domains, Clopper-Pearson bound for predicates; Proposition 4 in the paper). For n = 20-90:
+0.56% of its claims failed (heuristic profiling 7.4%), with the same detection F1 as
+heuristic profiling (0.509 vs 0.510) and the most valid rules per run (47.2).
 
 ### Free local LLM as proposer, VERDICT as certifier
 
@@ -157,6 +167,7 @@ for rule in result["accepted_rules"]:
 | LLM proposes, VERDICT certifies with a paid API (optional) | `python experiments/llm_propose_then_certify.py --provider openai` | `results/llm_certify_runs.csv` |
 | VERDICT+D on the hold-out benchmark | `python experiments/holdout_v2_verdict_domain.py` | `results/holdout_v2_verdict_domain.csv` |
 | Real-error benchmark (Raha) | `bash experiments/datasets/raha/download.sh`, `python experiments/real_error_benchmark.py`, `python experiments/analyze_real_errors.py` | `results/real_error_runs.csv` |
+| VERDICT-G (graded) on the hold-out benchmark | `python experiments/holdout_v2_graded.py` | `results/holdout_v2_graded.csv`, `results/graded_calibration.csv` |
 | Monte Carlo check of split domain certification | `python experiments/domain_split_validity.py` | `results/domain_split_validity.csv` |
 | Labelled benchmark, in-sample vs certified | `python experiments/labelled_benchmark_certified.py` | `results/labelled_benchmark_certified.csv` |
 | Original SmallDQ experiments | `python experiments/experiment_runner.py` | `results/*.csv` |

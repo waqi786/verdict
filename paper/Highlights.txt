@@ -1,5 +1,5 @@
 - In-sample testing of data-derived rules is anti-conservative on small tables.
-- Claim-matched tests certify ranges and domains with distribution-free guarantees.
+- Graded certificates: 99.3% of claims held; best F1 on real errors (0.72).
 - 4,097 split-certified domain rules on 14 datasets; none failed on unseen rows.
 - Behind a free local LLM, VERDICT removed 249 of 253 invalid LLM-proposed rules.
 - On 14 datasets: 77% fewer invalid rules than in-sample tests, 59% fewer than Deequ.
