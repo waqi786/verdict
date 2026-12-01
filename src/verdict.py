@@ -120,6 +120,14 @@ def _test_rule(rule, df, n_permutations, null_rate, profile):
             p_value = wilks_tolerance_pvalue(n, null_rate)
             method = "wilks_order_statistic_tolerance"
         extra["certified_coverage"] = certified_coverage(n)
+    elif rtype == "domain":
+        values = set(str(v) for v in rule.get("params", {}).get("values", []))
+        col = df[rule["column"]].dropna()
+        canon = col.map(lambda v: str(int(v)) if isinstance(v, float) and v.is_integer() else str(v))
+        k, n = int(canon.isin(values).sum()), int(len(canon))
+        observed = k / n if n else 0.0
+        p_value = float(binom.sf(k - 1, n, null_rate)) if n else 1.0
+        method = "exact_binomial_domain_test"
     elif rtype in ROW_LEVEL_EXACT:
         p_value, observed = binomial_test_single_column(rule, df, null_rate=null_rate)
         method = "exact_binomial_quality_test"

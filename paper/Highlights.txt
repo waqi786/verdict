@@ -1,5 +1,5 @@
 - In-sample testing of data-derived rules is anti-conservative on small tables.
 - Distribution-free tolerance tests certify range rules with exact error control.
 - Claim-matched tests certify what each rule asserts, not mere association.
-- Corrected permutation-budget bound for Benjamini-Hochberg with sparse signals.
+- Behind a free local LLM, VERDICT removed 133 of 135 invalid LLM-proposed rules.
 - On 14 datasets: 77% fewer invalid rules than in-sample tests, 59% fewer than Deequ.

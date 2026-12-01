@@ -316,6 +316,55 @@ def fig_supporting():
     save(fig, "fig6_supporting_analyses")
 
 
+# ------------------------------------------------------------------ Fig 8
+def fig_llm(llm, hold):
+    """Free local LLM (Qwen2.5-1.5B) as proposer, VERDICT as certifier."""
+    llm = llm[llm.seed == 0]
+    h = hold[(hold.family == "all") & (hold.seed == 0) & (hold.method == "VERDICT") & (hold.n.isin(llm.n.unique()))].copy()
+    h["method"] = "VERDICT (templates only)"
+    d = pd.concat([llm, h[llm.columns.intersection(h.columns)]], ignore_index=True)
+    meths = [("LLM (accept all)", C["heur"], "///"), ("LLM + VERDICT", C["purple"], "\\\\\\"),
+             ("VERDICT (templates only)", C["green"], "..."), ("Templates + LLM + VERDICT", C["ver"], "")]
+    sizes = sorted(d.n.unique())
+    fig, axes = plt.subplots(1, 3, figsize=(12.6, 3.9))
+    width = 0.19
+    x = np.arange(len(sizes))
+    for ax, metric, ylab, title in [(axes[0], "fdp", "Invalid share of accepted rules (%)", "(a) Invalid rules accepted"),
+                                    (axes[1], "det_false_alarm", "Share of intact rows flagged (%)", "(b) Intact rows flagged"),
+                                    (axes[2], "det_f1", "F1 of error detection", "(c) Detection F1")]:
+        top = 0
+        for i, (m, col, hatch) in enumerate(meths):
+            vals = []
+            for n in sizes:
+                g = d[(d.method == m) & (d.n == n)]
+                if metric == "fdp":
+                    v = 100 * g.invalid.sum() / g.accepted.sum() if g.accepted.sum() else 0.0
+                elif metric == "det_false_alarm":
+                    v = 100 * g[metric].mean()
+                else:
+                    v = g[metric].mean()
+                vals.append(v)
+            top = max(top, max(vals))
+            bars = ax.bar(x + (i - 1.5) * width, vals, width, color=col, edgecolor="black", linewidth=1.0,
+                          hatch=hatch, label=m)
+            if metric == "fdp":
+                for b, v in zip(bars, vals):
+                    ax.text(b.get_x() + b.get_width() / 2, v + top * 0.02 + 0.3, f"{v:.1f}", ha="center",
+                            va="bottom", fontsize=7.5, rotation=90)
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"n = {n}" for n in sizes])
+        ax.set_xlim(-0.6, len(sizes) - 0.4)
+        ax.set_ylim(0, top * (1.32 if metric == "fdp" else 1.15))
+        ax.set_ylabel(ylab)
+        ax.set_title(title)
+        ax.grid(axis="x", visible=False)
+        frame(ax)
+    h_, l_ = axes[0].get_legend_handles_labels()
+    fig.legend(h_, l_, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.08), fontsize=9.5)
+    fig.tight_layout(w_pad=1.6)
+    save(fig, "fig8_llm_certification")
+
+
 if __name__ == "__main__":
     hp = os.path.join(RES, "holdout_v2_runs.csv")
     if len(sys.argv) > 2:
@@ -326,6 +375,9 @@ if __name__ == "__main__":
         fig_holdout(hold)
         fig_dataset_bars(hold, sorted(hold.n.unique()))
         fig_error_detection(hold)
+        lp = os.path.join(RES, "llm_local_runs.csv")
+        if os.path.exists(lp):
+            fig_llm(pd.read_csv(lp), hold)
     fig_labelled()
     fig_supporting()
     print("figures written to", OUT)

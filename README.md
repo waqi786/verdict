@@ -66,6 +66,23 @@ plus an injected-error test on 2,000 held-out rows per run.
 * Honest limitation: below n = 75 VERDICT certifies too few rules to catch errors;
   Deequ's one-sided rules do better there.
 
+### Free local LLM as proposer, VERDICT as certifier
+
+Qwen2.5-1.5B-Instruct (4-bit GGUF, Apache-2.0) runs on two CPU cores through
+`llama-cpp-python`, with no API key and greedy decoding. It proposes rules from a
+profile of n = 50, 100 or 300 sampled rows of each of the 14 datasets (42 runs).
+
+| Method | Accepted rules | Invalid on unseen rows | FDP | Intact rows flagged (n >= 100) | Detection F1 (n >= 100) |
+|---|---:|---:|---:|---:|---:|
+| LLM, accept every proposal | 796 | 135 | 17.0% | 15.8% | 0.480 |
+| **LLM + VERDICT** | 439 | **2** | **0.46%** | **1.8%** | 0.531 |
+| VERDICT, templates only | 1,305 | 13 | 1.0% | 4.6% | 0.688 |
+| Templates + LLM + VERDICT | 1,747 | 15 | 0.86% | 4.7% | 0.688 |
+
+VERDICT removed 133 of the 135 invalid LLM rules (paired Wilcoxon p = 4.3e-4),
+including all 25 uniqueness and all 16 correlation guesses at n = 100. At this
+model size the LLM adds no detection power over the templates.
+
 On the twelve-dataset labelled benchmark the in-sample configuration
 reproduces the original SmallDQ numbers (F1 0.817); certification gives F1 0.818
 (on full-size tables both modes take nearly the same decisions).
@@ -115,7 +132,9 @@ for rule in result["accepted_rules"]:
 |---|---|---|
 | Hold-out benchmark, 14 datasets, 4 methods, injected errors (main result) | `python experiments/population_holdout_benchmark_v2.py` then `python experiments/analyze_holdout_v2.py` | `results/holdout_v2_runs.csv` |
 | Original 8-dataset hold-out benchmark | `python experiments/population_holdout_benchmark.py --seeds 12 --sizes 20 30 50 60 75 90 100 150 200 300 500` | `results/holdout_runs.csv` |
-| LLM proposes, VERDICT certifies (needs an API key) | `python experiments/llm_propose_then_certify.py --provider openai` | `results/llm_certify_runs.csv` |
+| LLM proposes, VERDICT certifies, free local Qwen2.5-1.5B (no API key) | `pip install llama-cpp-python`, download `qwen2.5-1.5b-instruct-q4_k_m.gguf` (SHA-256 `6a1a2eb6...e9407e`), then `python experiments/llm_local_holdout.py --model <path> --sizes 50 100 300 --seeds 1` and `python experiments/analyze_llm_local.py` | `results/llm_local_runs.csv` |
+| Rule types proposed by the local LLM | `python experiments/llm_local_rule_types.py --model <path>` | `results/llm_local_rule_types.csv` |
+| LLM proposes, VERDICT certifies with a paid API (optional) | `python experiments/llm_propose_then_certify.py --provider openai` | `results/llm_certify_runs.csv` |
 | Labelled benchmark, in-sample vs certified | `python experiments/labelled_benchmark_certified.py` | `results/labelled_benchmark_certified.csv` |
 | Original SmallDQ experiments | `python experiments/experiment_runner.py` | `results/*.csv` |
 | Statistical extensions (SAPT, SES, planner, grouped FDR) | `python experiments/real_data_extension_integration.py` | `results/real_extension*` |
