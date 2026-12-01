@@ -7,7 +7,7 @@ Date: 2026-12-01
 - `paper/VERDICT_Manuscript.tex`, `paper/references.bib`, `paper/VERDICT_Manuscript.pdf`
 - `paper/Highlights.txt` (five highlights, each under 85 characters)
 - Elsevier `elsarticle` class, single-column preprint, prepared for Information Systems.
-- Abstract: 237 words. No long dashes anywhere in the text or bibliography.
+- Abstract: 249 words. No long dashes anywhere in the text or bibliography.
 - Declarations included: CRediT, competing interests, funding, data and code
   availability, generative-AI use.
 
@@ -15,7 +15,7 @@ Date: 2026-12-01
 
 - `fig1_architecture` (PDF, 900 dpi PNG, editable PPTX with caption in speaker notes)
 - `fig2_in_sample_illusion`, `fig3_holdout_main`, `fig4_holdout_by_dataset`,
-  `fig5_labelled_benchmark`, `fig6_supporting_analyses` (PDF + 900 dpi PNG)
+  `fig5_labelled_benchmark`, `fig6_supporting_analyses`, `fig7_error_detection` (PDF + 900 dpi PNG)
 - Regenerate: `python paper_figures/make_figures.py figures/` and
   `python paper_figures/architecture.py figures/`
 
@@ -23,7 +23,8 @@ Date: 2026-12-01
 
 | Claim | File | Script |
 |---|---|---|
-| Hold-out benchmark (Tables 2-3, Figs 2-4) | `results/holdout_runs.csv` | `experiments/population_holdout_benchmark.py` |
+| Hold-out benchmark, 14 datasets, 4 methods (Tables 2-4, Figs 2-4, 7) | `results/holdout_v2_runs.csv` | `experiments/population_holdout_benchmark_v2.py`, `experiments/analyze_holdout_v2.py` |
+| Deequ baseline (port of Rules.DEFAULT) | - | `experiments/baselines/deequ_style_baseline.py` |
 | Labelled benchmark, both modes (Table 4, Fig 5) | `results/labelled_benchmark_certified.csv` | `experiments/labelled_benchmark_certified.py` |
 | GE, TANE-style, CORDS-style baselines | `results/great_expectations_baseline.csv`, `results/rule_type_breakdown.csv` | `experiments/experiment_runner.py` |
 | Statistical components (Table 5) | `results/real_data_extension_summary.json`, `results/extension_validation_*` | `experiments/real_data_extension_integration.py` |

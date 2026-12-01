@@ -74,3 +74,14 @@ def test_fd_agreement_ignores_singletons_and_certifies_repeated_groups():
     flip = rng.random(len(noisy)) < 0.3
     noisy.loc[flip, "b"] = -1
     assert fd_agreement_pvalue(noisy, "a", "b")[0] > 0.05
+
+
+def test_deequ_port_rules_and_canonical_domain():
+    from experiments.baselines.deequ_style_baseline import run_deequ_style_baseline, canon
+    df = pd.DataFrame({"code": [1, 2, 2, 3, 3, 3] * 10, "amount": [0.5, 1.0, 2.0, 3.0, 4.0, 5.0] * 10,
+                       "city": ["a", "b", "b", "c", "c", "c"] * 10})
+    rules = {(r["rule_type"], r["column"]) for r in run_deequ_style_baseline(df)}
+    assert ("not_null", "city") in rules and ("positive", "amount") in rules
+    assert ("domain", "code") in rules and ("domain", "city") in rules
+    assert not any(t == "range" for t, _ in rules)          # Deequ default rules propose no ranges
+    assert list(canon(pd.Series([39.0, 39, "39"]))) == ["39", "39", "39"]

@@ -23,3 +23,18 @@ This keeps the repository pushable while preserving the ability to reproduce the
 
 The dataset audit files record the expected row and column counts used during verification. If a public source changes, use the cached metadata to identify the mismatch before rerunning experiments.
 
+
+## Datasets added for the 14-dataset hold-out benchmark (December 2026)
+
+| File | Rows x columns | Source |
+|---|---|---|
+| `diamonds.csv` | 53,940 x 10 | seaborn-data repository (`mwaskom/seaborn-data`, `diamonds.csv`) |
+| `nyc_taxis.csv` | 6,433 x 14 | seaborn-data repository (`taxis.csv`), NYC TLC trip records subset |
+| `magic.csv` | 19,020 x 11 | PMLB (`EpistasisLab/pmlb`, `magic`), UCI MAGIC Gamma Telescope |
+| `letter.csv` | 20,000 x 17 | PMLB (`letter`), UCI Letter Recognition |
+| `nursery.csv` | 12,958 x 9 | PMLB (`nursery`), UCI Nursery; categorical attributes stored as integer codes |
+| `shuttle.csv` | 58,000 x 10 | PMLB (`shuttle`), UCI Statlog Shuttle |
+
+Files were downloaded unchanged (PMLB `.tsv.gz` converted to CSV, including the
+`target` column). Citations: Olson et al., BioData Mining 10:36 (2017); Waskom,
+JOSS 6(60):3021 (2021).

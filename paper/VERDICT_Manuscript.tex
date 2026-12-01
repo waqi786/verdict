@@ -51,7 +51,7 @@
             country={Pakistan}}
 
 \begin{abstract}
-Profiling tools and large language models now propose data-quality rules automatically, but on small tables a rule can look perfect simply because too few rows were seen. We show that testing a data-derived rule on the rows that produced it is statistically invalid: for a min-max range rule the in-sample exact test certifies the rule from $n=59$ rows, yet the probability that it covers less than 95\% of future rows is still $0.199$ at that size and stays above 5\% until $n=93$. We present \verdict{} (Validated Evidence-bounded Rule Discovery In Compact Tables), a CPU-only system that certifies each candidate rule with a test matched to what the rule claims: a distribution-free order-statistic tolerance test for ranges, exact binomial tests for row predicates, a Fisher-$z$ test of the claimed strength for correlations, and a row-agreement test for functional dependencies, under Benjamini-Hochberg control. We also correct an earlier permutation-budget bound, proving the necessary condition $B\geq m/(s\alpha)-1$ for $s$ strong signals. On a new hold-out benchmark with objective ground truth, where rules mined from small samples of eight public datasets are checked on up to 20{,}000 unseen rows, \verdict{} cuts invalid accepted rules by 70\% relative to in-sample validation (false discovery proportion 4.5\% to 1.5\%) and the share of unseen rows falsely flagged from 4.6\% to 1.9\% (paired Wilcoxon $p<10^{-40}$); from $n=100$ rows it also finds more valid rules. Every accepted rule ships with its sample size, test, $q$-value and certified coverage.
+Profiling tools and large language models now propose data-quality rules automatically, but on small tables a rule can look perfect simply because too few rows were seen. We show that testing a data-derived rule on the rows that produced it is statistically invalid: for a min-max range rule the in-sample exact test certifies the rule from $n=59$ rows, yet the probability that it covers less than 95\% of future rows is still $0.199$ at that size and stays above 5\% until $n=93$. We present \verdict{} (Validated Evidence-bounded Rule Discovery In Compact Tables), a CPU-only system that certifies each candidate rule with a test matched to what the rule claims: a distribution-free order-statistic tolerance test for ranges, exact binomial tests for row predicates, a Fisher-$z$ test of the claimed strength for correlations, and a row-agreement test for functional dependencies, under Benjamini-Hochberg control. We also correct an earlier permutation-budget bound, proving the necessary condition $B\geq m/(s\alpha)-1$ for $s$ strong signals. On a new hold-out benchmark with objective ground truth, where rules mined from small samples of fourteen public datasets are checked on up to 20{,}000 unseen rows, \verdict{} accepted 77\% fewer invalid rules than in-sample validation and 59\% fewer than a port of Deequ's default suggestion rules (false discovery proportion 1.1\% against 4.1\% and 2.5\%; paired Wilcoxon $p<10^{-50}$), flagged 1.9\% of unseen rows against 4.6\% in-sample, and from $n=100$ rows detected injected errors with the highest F1 of all methods (0.70). Every accepted rule ships with its evidence and certified coverage.
 \end{abstract}
 
 \begin{highlights}
@@ -59,7 +59,7 @@ Profiling tools and large language models now propose data-quality rules automat
 \item Distribution-free tolerance tests certify range rules with exact error control.
 \item Claim-matched tests certify what each rule asserts, not mere association.
 \item Corrected permutation-budget bound for Benjamini-Hochberg with sparse signals.
-\item On unseen rows of eight datasets, invalid accepted rules drop by 70\%.
+\item On 14 datasets: 77\% fewer invalid rules than in-sample tests, 59\% fewer than Deequ.
 \end{highlights}
 
 \begin{keyword}
@@ -85,8 +85,8 @@ A natural remedy is to attach a hypothesis test to each candidate. Our earlier s
 \item \textbf{A failure analysis of in-sample rule validation.} We prove that in-sample exact testing of min-max range rules is anti-conservative on small samples, with closed-form error $n\pi_0^{n-1}-(n-1)\pi_0^{n}$ (\cref{prop:illusion}), and confirm the effect on real data.
 \item \textbf{Claim-matched certification.} We give a distribution-free tolerance test for range rules that is valid for data-derived ranges, including discrete data (\cref{thm:wilks}), a certified coverage for each range rule (\cref{cor:coverage}), and a row-agreement test for dependencies that ignores uninformative singleton groups (\cref{prop:fd}).
 \item \textbf{A corrected permutation-budget theorem.} We show that the bound $B\geq m/\alpha-1$ stated for BH in earlier work only holds when a single signal is present, and prove the general necessary condition $B\geq m/(s\alpha)-1$ (\cref{thm:budget}).
-\item \textbf{An objective hold-out benchmark.} Rules are mined from $n\in[20,500]$ sampled rows of eight public datasets and judged on up to 20\,000 unseen rows, removing the need for hand-written ground truth. We release it with the code.
-\item \textbf{A complete, CPU-only system} with sequential permutation testing, sample-size planning, imputation-aware confidence, executable outputs, and an evaluation on eighteen public datasets against heuristic profiling, Great Expectations, TANE- and CORDS-style miners and two LLMs.
+\item \textbf{An objective hold-out benchmark.} Rules are mined from $n\in[20,500]$ sampled rows of fourteen public datasets and judged on up to 20\,000 unseen rows, removing the need for hand-written ground truth; an injected-error test measures whether certified rules still catch real errors. We release it with the code.
+\item \textbf{A complete, CPU-only system} with sequential permutation testing, sample-size planning, imputation-aware confidence, executable outputs, and an evaluation on twenty-four public datasets against heuristic profiling, a port of Deequ's default suggestion rules, Great Expectations, TANE- and CORDS-style miners and two LLMs.
 \end{enumerate}
 
 \Cref{sec:related} reviews related work, \cref{sec:problem} defines the problem, \cref{sec:illusion} analyses in-sample validation, \cref{sec:verdict} presents \verdict{}, \cref{sec:setup,sec:results} report the evaluation, and \cref{sec:discussion,sec:conclusion} discuss limitations and conclude.
@@ -180,6 +180,11 @@ For confidence $1-\alpha$, the observed range covers at least $\gamma^{*}(n)$ of
 
 The certified coverage is reported with every range rule, certified or advisory, and replaces the uninformative in-sample confidence of $1-q$.
 
+\begin{remark}[One-sided bounds]
+\label{rem:onesided}
+For a one-sided data-derived bound such as $X\geq X_{(1)}$ the coverage is $\mathrm{Beta}(n,1)$ and $P(C<\pi_0)=\pi_0^{\,n}$, which equals the in-sample binomial $p$-value. A non-negativity rule proposed because $X_{(1)}\geq 0$ covers at least as much, so the binomial test certifies it validly from $n=59$. The in-sample illusion is therefore specific to rules that are fitted on two or more sides, such as ranges.
+\end{remark}
+
 \paragraph{Row predicates} Not-null, type, pattern and non-negativity rules are tested with the exact one-sided binomial test of $H_0:\theta\leq\pi_0$ on the observed successes. These predicates are fixed before the values are inspected, so the test is valid up to the mild selection of the not-null rule, which is proposed only when fewer than 5\% of values are missing.
 
 \paragraph{Uniqueness} A sample with all-distinct values says little about duplicates in a larger population: the rows that would collide have not been drawn. \verdict{} therefore certifies uniqueness only for columns that the profiler tags as identifiers and returns other uniqueness candidates as advisory.
@@ -237,11 +242,11 @@ Certified and advisory rules are written as a JSON specification, an executable 
 \label{sec:setup}
 
 \subsection{Datasets}
-We use eighteen public tabular datasets from the UCI repository~\cite{uci_repo} and scikit-learn~\cite{pedregosa2011sklearn} (\cref{tab:datasets}), verified against their documented shapes before use. Twelve form the labelled benchmark of SmallDQ; the remaining six probe scale and domain diversity, including Forest CoverType with 581\,012 rows. The hold-out benchmark uses the eight datasets with at least 4\,000 rows that are bundled with the code.
+We use twenty-four public tabular datasets (\cref{tab:datasets}). Eighteen come from the UCI repository~\cite{uci_repo} and scikit-learn~\cite{pedregosa2011sklearn} and were verified against their documented shapes; twelve of them form the labelled benchmark of SmallDQ, and the others probe scale and domain diversity, including Forest CoverType with 581\,012 rows. Six more large datasets were added for the hold-out benchmark: MAGIC Gamma Telescope, Letter Recognition, Nursery and Shuttle from PMLB~\cite{olson2017pmlb}, which stores categorical attributes as integer codes, and Diamonds and NYC Taxis from the seaborn data repository~\cite{waskom2021seaborn}. The hold-out benchmark uses the fourteen datasets with at least 4\,000 rows.
 
 \begin{table}[t]
 \centering
-\caption{Datasets. LB: twelve-dataset labelled benchmark; HO: eight-dataset hold-out benchmark.}
+\caption{Datasets. LB: twelve-dataset labelled benchmark; HO: fourteen-dataset hold-out benchmark.}
 \label{tab:datasets}
 \small
 \begin{tabular}{llrrcc}
@@ -266,21 +271,28 @@ Bank Marketing & Finance & 41\,188 & 21 & & \checkmark \\
 Bike Sharing (hourly) & Transport & 17\,379 & 17 & & \checkmark \\
 Online Shoppers & E-commerce & 12\,330 & 18 & & \checkmark \\
 Mushroom & Biology & 8\,124 & 23 & & \checkmark \\
+Diamonds & Retail & 53\,940 & 10 & & \checkmark \\
+NYC Taxis & Transport & 6\,433 & 14 & & \checkmark \\
+MAGIC Gamma Telescope & Astrophysics & 19\,020 & 11 & & \checkmark \\
+Letter Recognition & Image features & 20\,000 & 17 & & \checkmark \\
+Nursery & Social services & 12\,958 & 9 & & \checkmark \\
+Shuttle (Statlog) & Aerospace & 58\,000 & 10 & & \checkmark \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Hold-out benchmark}
 \label{sec:holdout}
-Hand-written ground truth is the weakest part of most rule-discovery evaluations. We avoid it by using the population itself as the judge. For each of the eight hold-out datasets, sample size $n\in\{20,30,50,60,75,90,100,150,200,300,500\}$ and twelve random seeds, we draw $n$ rows, run every method on those rows only, and evaluate each accepted rule on up to 20\,000 of the remaining rows. A row predicate is valid if its held-out satisfaction is at least $\pi_0=0.95$; a uniqueness rule if at least 95\% of held-out values are distinct; a correlation rule if the held-out $|r|$ is at least its threshold; a functional dependency if at least 90\% of held-out groups are pure (the proposer's own threshold). We report the false discovery proportion of accepted rules, the number of valid rules accepted, and the \emph{false-alarm rate}: the share of held-out rows that violate at least one accepted row predicate. This gives 1\,056 runs per method.
+Hand-written ground truth is the weakest part of most rule-discovery evaluations. We avoid it by using the population itself as the judge. For each of the fourteen hold-out datasets, sample size $n\in\{20,30,50,60,75,90,100,150,200,300,500\}$ and twelve random seeds, we draw $n$ rows, run every method on those rows only, and evaluate each accepted rule on up to 20\,000 of the remaining rows. A row predicate is valid if its held-out satisfaction is at least $\pi_0=0.95$; a uniqueness rule if at least 95\% of held-out values are distinct; a correlation rule if the held-out $|r|$ is at least its threshold; a functional dependency if at least 90\% of held-out groups are pure (the proposer's own threshold). We report the false discovery proportion of accepted rules, the number of valid rules accepted, and the \emph{false-alarm rate}: the share of held-out rows that violate at least one accepted row predicate. This gives 1\,848 runs per method.
+
+\paragraph{Injected errors} Low false alarms are worthless if real errors slip through, so each run also measures error detection. We take 2\,000 held-out rows and inject one error into a random 10\% of them, in a random column: a missing value, a gross numeric outlier (the value multiplied by ten, or the column maximum plus ten times its range), an unseen category for text columns, or a swap to another valid value of a low-cardinality column (at most 30 distinct values). A row is flagged when it violates any accepted row rule or, for dependency rules, carries a right-hand value different from the one the sample associates with its left-hand value. We report the share of corrupted rows flagged (recall), the share of intact rows flagged, and the F1 score of the flags.
 
 \subsection{Methods}
-\textbf{Heuristic profiling} accepts the observed range, not-null (fewer than 5\% missing), uniqueness and type rules of every column, the behaviour of profile-based suggesters. \textbf{\verdict{}-IS} is the in-sample configuration (identical to SmallDQ): the same candidates as \verdict{}, tested on the sample with exact binomial and permutation tests and BH. \textbf{\verdict{}} is the certified configuration of \cref{sec:verdict}. On the labelled benchmark we also report \textbf{Great Expectations} 1.19.0 with profile-derived expectations~\cite{gx_docs}, local \textbf{TANE}-style~\cite{huhtala1999tane} and \textbf{CORDS}-style~\cite{ilyas2004cords} implementations, and two LLMs (GPT-4o-mini and Claude Sonnet 4.5) prompted with the schema and a few rows~\cite{openai_gpt4omini,anthropic_pricing}. The TANE and CORDS baselines are re-implementations, not the original prototypes; Deequ and Metanome were not run because Java and Spark were unavailable. All runs use $B=200$ (30 on the labelled benchmark, as in SmallDQ), $\alpha=0.05$ and $\pi_0=0.95$, on a CPU. The implementation uses pandas, NumPy, SciPy, scikit-learn and Matplotlib~\cite{mckinney2010pandas,harris2020numpy,virtanen2020scipy,pedregosa2011sklearn,hunter2007matplotlib}.
+\textbf{Heuristic profiling} accepts the observed range, not-null (fewer than 5\% missing), uniqueness and type rules of every column, the behaviour of profile-based suggesters. \textbf{\verdict{}-IS} is the in-sample configuration (identical to SmallDQ): the same candidates as \verdict{}, tested on the sample with exact binomial and permutation tests and BH. \textbf{\verdict{}} is the certified configuration of \cref{sec:verdict}. \textbf{Deequ rules} is a Python port of the six constraint-suggestion rules in Deequ's default rule set~\cite{schelter2018deequ,deequ_source}: completeness and retained completeness (with a Wald 95\% lower bound), retained numeric type, categorical range, fractional categorical range and non-negativity, with Deequ's thresholds (at most 120 distinct values for a histogram, unique-value ratios 0.1 and 0.4, 90\% target coverage). Deequ suggests no numeric ranges and, in its default set, no uniqueness constraints. We ported the rules because the Spark-based library could not be installed offline; the port follows the published source but is not the original implementation. On the labelled benchmark we also report \textbf{Great Expectations} 1.19.0 with profile-derived expectations~\cite{gx_docs}, local \textbf{TANE}-style~\cite{huhtala1999tane} and \textbf{CORDS}-style~\cite{ilyas2004cords} implementations, and two LLMs (GPT-4o-mini and Claude Sonnet 4.5) prompted with the schema and a few rows~\cite{openai_gpt4omini,anthropic_pricing}. The TANE and CORDS baselines are re-implementations, not the original prototypes. The original JVM implementations of Deequ and Metanome could not be installed offline; Deequ is represented by the port described above. All runs use $B=200$ (30 on the labelled benchmark, as in SmallDQ), $\alpha=0.05$ and $\pi_0=0.95$, on a CPU. The implementation uses pandas, NumPy, SciPy, scikit-learn and Matplotlib~\cite{mckinney2010pandas,harris2020numpy,virtanen2020scipy,pedregosa2011sklearn,hunter2007matplotlib}.
 
 %% ===================================================================
 \section{Results}
 \label{sec:results}
-
 
 \subsection{Hold-out benchmark}
 \label{sec:hold-results}
@@ -288,86 +300,127 @@ Hand-written ground truth is the weakest part of most rule-discovery evaluations
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_in_sample_illusion.pdf}
-\caption{The in-sample illusion. (a) For a min-max range rule the in-sample exact test reports $p=0.95^{n}$ (dashed), but the true probability that the rule covers less than 95\% of future rows is $\delta_n(0.95)$ (solid, \cref{prop:illusion}); between $n=59$ and $n=92$ the rule is certified although its risk exceeds $\alpha$. (b) Share of accepted range rules whose satisfaction on unseen rows is below 95\%, pooled over eight datasets and twelve samples per size. \verdict{} certifies ranges only from $n=93$.}
+\caption{The in-sample illusion. (a) For a min-max range rule the in-sample exact test reports $p=0.95^{n}$ (dashed), but the true probability that the rule covers less than 95\% of future rows is $\delta_n(0.95)$ (solid, \cref{prop:illusion}); between $n=59$ and $n=92$ the rule is certified although its risk exceeds $\alpha$. (b) Share of accepted range rules whose satisfaction on unseen rows is below 95\%, pooled over fourteen datasets and twelve samples per size. Deequ's default rules propose no ranges. \verdict{} certifies ranges only from $n=93$.}
 \label{fig:illusion}
 \end{figure}
 
-\Cref{fig:illusion}b confirms \cref{prop:illusion} on real data. Heuristic profiling, which accepts every observed range, produces ranges that fail on unseen rows in 49.8\% of cases at $n=20$, 32.7\% at $n=30$ and 15.8\% at $n=50$. The in-sample configuration declines to certify below $n=59$ but then certifies the same ranges: at $n=60$, 16.0\% of the ranges it certified were invalid. \verdict{} certifies no range below $n=93$ and, over all sizes, 20 of its 4\,375 certified ranges (0.46\%) were invalid, against 164 of 6\,971 (2.4\%) for the in-sample configuration and 1\,109 of 10\,296 (10.8\%) for heuristic profiling.
+\Cref{fig:illusion}b confirms \cref{prop:illusion} on real data. Heuristic profiling, which accepts every observed range, produces ranges that fail on unseen rows in 50.5\% of cases at $n=20$, 31.2\% at $n=30$ and 13.8\% at $n=50$. The in-sample configuration declines to certify below $n=59$ but then certifies the same ranges: at $n=60$, 11.3\% of the ranges it certified were invalid. \verdict{} certifies no range below $n=93$ and, over all sizes, 30 of its 7\,975 certified ranges (0.38\%) were invalid, against 271 of 12\,689 (2.1\%) for the in-sample configuration and 1\,879 of 18\,216 (10.3\%) for heuristic profiling.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_holdout_main.pdf}
-\caption{Hold-out benchmark: means over eight datasets and twelve random samples per size, with 95\% confidence intervals. (a) False discovery proportion of accepted rules. (b) Share of held-out rows that violate at least one accepted row rule. (c) Number of accepted rules that are valid on held-out rows.}
+\caption{Hold-out benchmark: means over fourteen datasets and twelve random samples per size, with 95\% confidence intervals. (a) False discovery proportion of accepted rules. (b) Share of held-out rows that violate at least one accepted row rule. (c) Number of accepted rules that are valid on held-out rows.}
 \label{fig:holdout}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Hold-out benchmark totals over 1\,056 runs per method (8 datasets $\times$ 11 sample sizes $\times$ 12 seeds). FDP: invalid share of all accepted rules, pooled. Alarm: mean share of held-out rows flagged. Valid: mean number of valid accepted rules per run.}
+\caption{Hold-out benchmark totals over 1\,848 runs per method (14 datasets $\times$ 11 sample sizes $\times$ 12 seeds). FDP: invalid share of all accepted rules, pooled. Alarm: mean share of held-out rows flagged. Valid: mean number of valid accepted rules per run. Best value in each block in bold.}
 \label{tab:holdout}
 \small
 \begin{tabular}{lrrrrr}
 \toprule
-Method & Accepted & Invalid & FDP & Alarm & Valid \\
+Method & Accepted & Invalid & FDP (\%) & Alarm (\%) & Valid \\
 \midrule
 \multicolumn{6}{l}{\emph{All sample sizes} ($20\leq n\leq 500$)} \\
-Heuristic profiling & 44\,523 & 2\,081 & 0.047 & 0.120 & 40.2 \\
-\verdict{}-IS (in-sample) & 38\,391 & 1\,721 & 0.045 & 0.046 & 34.7 \\
-\verdict{} (certified) & 33\,747 & \textbf{509} & \textbf{0.015} & \textbf{0.019} & 31.5 \\
+Heuristic profiling & 72\,530 & 3\,223 & 4.44 & 11.52 & \textbf{37.5} \\
+Deequ rules (port) & 56\,558 & 1\,434 & 2.54 & \textbf{1.86} & 29.8 \\
+\verdict{}-IS (in-sample) & 62\,494 & 2\,578 & 4.13 & 4.55 & 32.4 \\
+\verdict{} (certified) & 52\,291 & \textbf{590} & \textbf{1.13} & 1.91 & 28.0 \\
 \midrule
 \multicolumn{6}{l}{\emph{False-certification zone} ($59\leq n\leq 92$)} \\
-Heuristic profiling & 12\,123 & 413 & 0.034 & 0.112 & 40.7 \\
-\verdict{}-IS (in-sample) & 12\,765 & 842 & 0.066 & 0.093 & 41.4 \\
-\verdict{} (certified) & 8\,298 & \textbf{219} & \textbf{0.026} & \textbf{0.000} & 28.1 \\
+Heuristic profiling & 19\,790 & 626 & 3.16 & 10.73 & 38.0 \\
+Deequ rules (port) & 15\,329 & 404 & 2.64 & 1.79 & 29.6 \\
+\verdict{}-IS (in-sample) & 21\,375 & 1\,246 & 5.83 & 9.51 & \textbf{39.9} \\
+\verdict{} (certified) & 12\,502 & \textbf{240} & \textbf{1.92} & \textbf{0.08} & 24.3 \\
 \midrule
 \multicolumn{6}{l}{\emph{Certifiable sizes} ($n\geq 100$)} \\
-Heuristic profiling & 19\,960 & \textbf{182} & \textbf{0.009} & 0.047 & 41.2 \\
-\verdict{}-IS (in-sample) & 24\,009 & 633 & 0.026 & 0.044 & 48.7 \\
-\verdict{} (certified) & 24\,131 & 255 & 0.011 & \textbf{0.041} & \textbf{49.7} \\
+Heuristic profiling & 32\,556 & \textbf{258} & 0.79 & 4.45 & 38.5 \\
+Deequ rules (port) & 26\,529 & 499 & 1.88 & \textbf{0.62} & 31.0 \\
+\verdict{}-IS (in-sample) & 38\,527 & 861 & 2.23 & 4.31 & \textbf{44.8} \\
+\verdict{} (certified) & 37\,878 & 293 & \textbf{0.77} & 4.15 & 44.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Cref{fig:holdout} and \cref{tab:holdout} give the overall picture. Over all 1\,056 runs, \verdict{} accepted 509 invalid rules against 1\,721 for the in-sample configuration and 2\,081 for heuristic profiling, a reduction of 70\% and 76\%, and lowered the pooled false discovery proportion from 4.5\% and 4.7\% to 1.5\%. The share of held-out rows that triggered a false alarm fell from 4.6\% to 1.9\%; heuristic profiling flagged 12.0\% on average, and 35.2\% of all unseen rows at $n=20$. The gain on row rules is concentrated where \cref{prop:illusion} predicts it: for $59\leq n\leq 92$ the in-sample configuration flagged 9.3\% of unseen rows and \verdict{} 0.04\%. Certification does not trade usefulness for safety once evidence suffices: for $n\geq 100$ \verdict{} accepted 49.7 valid rules per run against 48.7 for the in-sample configuration and 41.2 for heuristic profiling, while accepting 60\% fewer invalid rules than the in-sample configuration. Heuristic profiling has a slightly lower false discovery proportion at these sizes (0.9\% against 1.1\%) only because it proposes no cross-column rules, and it finds 17\% fewer valid rules.
+\Cref{fig:holdout} and \cref{tab:holdout} give the overall picture. Over all 1\,848 runs, \verdict{} accepted 590 invalid rules, against 1\,434 for the Deequ rules, 2\,578 for the in-sample configuration and 3\,223 for heuristic profiling: reductions of 59\%, 77\% and 82\%. Its pooled false discovery proportion was 1.1\%, against 2.5\%, 4.1\% and 4.4\%. \verdict{} and the Deequ rules flagged the same share of unseen rows on average (1.9\%), against 4.6\% for the in-sample configuration and 11.5\% for heuristic profiling, which flagged 34.1\% of all unseen rows at $n=20$. The two low-alarm methods get there differently: Deequ proposes no numeric ranges at all, whereas \verdict{} proposes them and certifies only those with enough evidence. For $59\leq n\leq 92$ the in-sample configuration flagged 9.5\% of unseen rows and \verdict{} 0.08\%. For $n\geq 100$ \verdict{} had the lowest false discovery proportion of all methods (0.77\%) while keeping as many valid rules as the in-sample configuration (44.7 against 44.8 per run), 16\% more than heuristic profiling and 44\% more than the Deequ rules.
 
-Paired over identical samples, \verdict{} had a lower false discovery proportion than the in-sample configuration in 514 runs and a higher one in 48 (494 ties; one-sided Wilcoxon signed-rank $p=3.9\times 10^{-60}$), fewer invalid rules in 458 runs and more in 30 ($p=6.9\times 10^{-65}$), and a lower false-alarm rate in 237 runs and a higher one in none ($p=6.2\times 10^{-41}$). Against heuristic profiling its false discovery proportion was lower in 449 runs and higher in 165 ($p=2.7\times 10^{-31}$).
+Paired over identical samples, \verdict{} accepted fewer invalid rules than the in-sample configuration in 805 runs and more in 37 (one-sided Wilcoxon signed-rank $p=6.3\times 10^{-119}$), than the Deequ rules in 730 runs against 155 ($p=1.8\times 10^{-54}$), and than heuristic profiling in 750 runs against 178 ($p=1.0\times 10^{-74}$). Its false-alarm rate was lower than that of the in-sample configuration in 412 runs and higher in none ($p=1.5\times 10^{-69}$), and lower than that of heuristic profiling in 931 runs and higher in none ($p=3.0\times 10^{-154}$); against the Deequ rules the difference in false alarms was not significant (lower in 648 runs, higher in 684).
 
-The cost of certification is visible in \cref{fig:holdout}c: at $n=75$ and $n=90$ \verdict{} returns about nine fewer certified rules per run, because the corresponding ranges are returned as advisory with a certified coverage of 0.94 to 0.95 instead of being certified at 0.95. This is the intended behaviour; the in-sample configuration certifies them at a false-alarm cost of about 9\% of future rows.
+The cost of certification is visible in \cref{fig:holdout}c: at $n=75$ and $n=90$ \verdict{} returns about ten fewer certified rules per run than the in-sample configuration, because the corresponding ranges are returned as advisory with a certified coverage of 0.94 to 0.95 instead of being certified at 0.95. The in-sample configuration certifies them at a false-alarm cost of about 9\% of future rows.
 
 \begin{table}[t]
 \centering
-\caption{Accepted and invalid rules by rule type, summed over all hold-out runs.}
+\caption{Accepted and invalid rules by rule type, summed over all hold-out runs. A dash means the method does not propose that rule type.}
 \label{tab:types}
-\small
-\begin{tabular}{lrrrrrr}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrrrrr}
 \toprule
-& \multicolumn{2}{c}{Heuristic} & \multicolumn{2}{c}{\verdict{}-IS} & \multicolumn{2}{c}{\verdict{}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Rule type & Acc. & Inv. & Acc. & Inv. & Acc. & Inv. \\
+& \multicolumn{2}{c}{Heuristic} & \multicolumn{2}{c}{Deequ (port)} & \multicolumn{2}{c}{\verdict{}-IS} & \multicolumn{2}{c}{\verdict{}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Rule type & Acc. & Inv. & Acc. & Inv. & Acc. & Inv. & Acc. & Inv. \\
 \midrule
-Range & 10\,296 & 1\,109 & 6\,971 & 164 & 4\,375 & 20 \\
-Not-null & 16\,471 & 112 & 11\,111 & 0 & 10\,386 & 0 \\
-Type & 16\,632 & 0 & 11\,309 & 0 & 10\,584 & 0 \\
-Pattern (regex) & - & - & 93 & 0 & 84 & 0 \\
-Uniqueness & 1\,124 & 860 & 505 & 317 & 0 & 0 \\
-Correlation & - & - & 6\,200 & 581 & 5\,455 & 94 \\
-Functional dependency & - & - & 1\,940 & 659 & 2\,602 & 395 \\
-Ordered / sum rules & - & - & 262 & 0 & 261 & 0 \\
+Range & 18\,216 & 1\,879 & - & - & 12\,689 & 271 & 7\,975 & 30 \\
+Not-null & 25\,835 & 112 & 25\,358 & 14 & 17\,785 & 0 & 16\,306 & 0 \\
+Completeness bound & - & - & 646 & 13 & - & - & - & - \\
+Type & 26\,004 & 0 & - & - & 18\,027 & 0 & 16\,548 & 0 \\
+Non-negative & - & - & 16\,004 & 5 & 185 & 0 & 168 & 0 \\
+Pattern (regex) & - & - & - & - & 93 & 0 & 84 & 0 \\
+Categorical domain & - & - & 7\,657 & 158 & - & - & - & - \\
+Fractional domain & - & - & 6\,893 & 1\,244 & - & - & - & - \\
+Uniqueness & 2\,475 & 1\,232 & - & - & 1\,362 & 496 & 57 & 0 \\
+Correlation & - & - & - & - & 10\,062 & 1\,069 & 8\,290 & 165 \\
+Functional dependency & - & - & - & - & 2\,029 & 742 & 2\,602 & 395 \\
+Ordered / sum rules & - & - & - & - & 262 & 0 & 261 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Cref{tab:types} breaks the result down by rule type. Four mechanisms account for the improvement. First, the tolerance test removes 88\% of the invalid ranges certified in-sample. Second, uniqueness inferred from a sample is wrong most of the time: 77\% of the uniqueness rules accepted by heuristic profiling and 63\% of those certified in-sample did not hold on the remaining rows, and \verdict{} certified none of them. Third, the claim-matched Fisher-$z$ test reduced invalid correlation rules from 581 (9.4\% of certified correlations) to 94 (1.7\%) while keeping 88\% of the correlations. Fourth, the row-agreement test changed functional dependencies in both directions at once: \verdict{} certified more valid dependencies (2\,207 against 1\,281) and fewer invalid ones (395 against 659), lowering the invalid share from 34.0\% to 15.2\%. Dependencies remain the least reliable rule type, because the candidate pair is selected from the same rows and the 90\% purity criterion on 20\,000 unseen rows is strict.
+\Cref{tab:types} breaks the result down by rule type. Four mechanisms account for the improvement over in-sample validation. First, the tolerance test removes 89\% of the invalid ranges certified in-sample. Second, uniqueness inferred from a sample is often wrong: 50\% of the uniqueness rules accepted by heuristic profiling and 36\% of those certified in-sample did not hold on the remaining rows, while the 57 identifier columns certified by \verdict{} all held. Third, the claim-matched Fisher-$z$ test reduced invalid correlation rules from 1\,069 (10.6\% of certified correlations) to 165 (2.0\%) while keeping 82\% of the correlations. Fourth, the row-agreement test changed functional dependencies in both directions at once: \verdict{} certified more valid dependencies (2\,207 against 1\,287) and fewer invalid ones (395 against 742), lowering the invalid share from 36.6\% to 15.2\%. Dependencies remain the least reliable rule type, because the candidate pair is selected from the same rows and the 90\% purity criterion on 20\,000 unseen rows is strict. The main error source of the Deequ rules is the fractional categorical-range rule (18\% invalid): its coverage target is estimated from the same sample, the same selection effect that \cref{prop:illusion} describes for ranges.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_holdout_by_dataset.pdf}
-\caption{Hold-out benchmark per dataset, over all sample sizes. (a) Pooled false discovery proportion. (b) Mean share of held-out rows flagged. Mushroom contains only categorical columns, so no method proposes range rules there.}
+\caption{Hold-out benchmark per dataset, over all sample sizes. (a) Pooled false discovery proportion. (b) Mean share of held-out rows flagged. Datasets are sorted by the false-alarm rate of heuristic profiling.}
 \label{fig:bydataset}
 \end{figure}
 
-Per dataset (\cref{fig:bydataset}), \verdict{} has a lower false discovery proportion than the in-sample configuration on all eight datasets and the lowest of the three methods on seven. The exception is Mushroom, whose columns are all categorical: heuristic profiling proposes only not-null and type rules there, while the remaining errors of \verdict{} are functional dependencies. \verdict{} has the lowest false-alarm rate on all seven datasets with numeric columns, by a factor of 5.3 to 12 relative to heuristic profiling.
+Per dataset (\cref{fig:bydataset}), \verdict{} has a lower false discovery proportion than the in-sample configuration on all fourteen datasets and the lowest (or tied lowest) of the four methods on ten. The exceptions are Air Quality, California Housing and MAGIC, where the Deequ rules, which propose only completeness and non-negativity for these numeric tables, make almost no errors, and Mushroom, where the remaining errors of \verdict{} are dependencies. \verdict{} has a lower false-alarm rate than heuristic profiling and the in-sample configuration on every dataset with numeric columns; against the Deequ rules it is lower on six datasets and higher on eight.
 
+\subsection{Detecting injected errors}
+\label{sec:detection}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_error_detection.pdf}
+\caption{Detection of injected errors on 2\,000 held-out rows per run (10\% corrupted). (a) Share of corrupted rows flagged. (b) Share of intact rows flagged. (c) F1 of the flags. Means over fourteen datasets and twelve samples per size, with 95\% confidence intervals.}
+\label{fig:detection}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Error detection for $n\geq 100$ (840 runs per method): recall by error type, overall recall, share of intact rows flagged (Intact), precision and F1 of the flags. Unseen: unseen category.}
+\label{tab:detection}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{4}{c}{Recall by error type} & & & & \\
+\cmidrule(lr){2-5}
+Method & Missing & Outlier & Unseen & Swap & Recall & Intact & Precision & F1 \\
+\midrule
+Heuristic profiling & 0.737 & 0.766 & 0.678 & 0.697 & 0.736 & 0.044 & 0.706 & 0.691 \\
+Deequ rules (port) & 0.525 & 0.519 & 0.537 & 0.520 & 0.525 & \textbf{0.006} & \textbf{0.931} & 0.663 \\
+\verdict{}-IS (in-sample) & \textbf{0.765} & \textbf{0.792} & \textbf{0.723} & \textbf{0.731} & \textbf{0.765} & 0.078 & 0.665 & 0.675 \\
+\verdict{} (certified) & 0.748 & 0.772 & 0.698 & 0.712 & 0.748 & 0.043 & 0.711 & \textbf{0.704} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fewer false alarms would be of little use if real errors went unnoticed. \Cref{fig:detection} and \cref{tab:detection} show that this does not happen once rules can be certified. For $n\geq 100$, \verdict{} caught 74.8\% of the corrupted rows, close to the in-sample configuration (76.5\%), while flagging 4.3\% of intact rows instead of 7.8\%; its F1 of 0.704 was the highest of the four methods, and the paired F1 difference was significant against every baseline (\verdict{} higher in 152 runs and lower in 4 against the in-sample configuration, 239 against 17 against heuristic profiling, and 519 against 261 against the Deequ rules; all $p<10^{-25}$). From $n=150$ on, \verdict{} had the highest mean F1 at every sample size. The Deequ rules are the most precise (0.93) but catch only about half of the errors, including only 51.9\% of gross numeric outliers, because they contain no range rules.
+
+Below $n=75$ the picture reverses: \verdict{} certifies no rule that can catch an outlier or a swap, so it detects nothing, while the Deequ rules reach F1 0.55 to 0.61 with few false alarms and heuristic profiling reaches 0.37 to 0.54 at the cost of flagging up to 34\% of intact rows. This is the price of the guarantee. In this regime \verdict{} returns its ranges as advisory rules with certified coverage, and one-sided rules such as non-negativity, which Deequ suggests, can be certified from $n=59$ (\cref{rem:onesided}); adding them as candidates is a direct way to recover detection at small $n$.
 
 \subsection{Labelled benchmark}
 \label{sec:labelled}
@@ -471,17 +524,17 @@ Dataset & Model & Precision & Recall & F1 & Cost (USD) & Latency (s) \\
 
 \paragraph{What certification buys} The hold-out benchmark separates two properties that are easily confused: a rule that is true of the sample, and a rule that will hold on future data. Profiling tools optimise the first; deployment needs the second. \Cref{prop:illusion} shows that a statistical test does not automatically provide it: a test applied to a rule chosen from the same rows can be as optimistic as no test at all. Certification makes the error rate a property of the procedure again, at the price of declining to certify ranges from fewer than 93 rows. We think this price is the honest one: below that size the user receives the rule as advisory, with its certified coverage, and the planner states how many rows are needed.
 
-\paragraph{Practical guidance} For $n<93$, use the reported $\gamma^{*}(n)$ rather than a binary verdict, or widen ranges with domain knowledge. For permutation-tested rules, raise $B$ so that $B\geq m/(s\alpha)-1$ holds for the expected number $s$ of strong signals. Treat noisy dependencies as soft dependencies. When more than 10\% of a column is missing, report the imputation-aware confidence.
+\paragraph{Practical guidance} For $n<93$, use the reported $\gamma^{*}(n)$ rather than a binary verdict, add one-sided rules such as non-negativity (certifiable from $n=59$), or widen ranges with domain knowledge. For permutation-tested rules, raise $B$ so that $B\geq m/(s\alpha)-1$ holds for the expected number $s$ of strong signals. Treat noisy dependencies as soft dependencies. When more than 10\% of a column is missing, report the imputation-aware confidence.
 
-\paragraph{Limitations} The guarantees assume exchangeable rows; ordered time series, clustered records and samples taken after filtering can violate this, and the reported metadata are meant to make that assumption visible rather than to remove it. The Fisher-$z$ test is asymptotic and assumes approximate bivariate normality. The row-agreement test is exact for a pre-specified dependency but only approximate for a dependency proposed from the same rows, and 15\% of the dependencies it certified still failed on unseen rows. The hold-out benchmark judges rules by the remaining rows of the same dataset, which may themselves contain errors, so the false-alarm rate is an upper bound on the false alarms on clean data. Cross-column discovery remains the least mature part: dependency candidates are pairwise, noisy dependencies are not proposed, and the dependency baselines are re-implementations. The labelled benchmark relies on author-specified rules, which a two-annotator pilot (agreement on 45 of 50 rules, Cohen's $\kappa=0.734$) supports but does not replace. The LLM comparison covers four datasets.
+\paragraph{Limitations} The guarantees assume exchangeable rows; ordered time series, clustered records and samples taken after filtering can violate this, and the reported metadata are meant to make that assumption visible rather than to remove it. The Fisher-$z$ test is asymptotic and assumes approximate bivariate normality. The row-agreement test is exact for a pre-specified dependency but only approximate for a dependency proposed from the same rows, and 15\% of the dependencies it certified still failed on unseen rows. The hold-out benchmark judges rules by the remaining rows of the same dataset, which may themselves contain errors, so the false-alarm rate is an upper bound on the false alarms on clean data. Cross-column discovery remains the least mature part: dependency candidates are pairwise, noisy dependencies are not proposed, and the dependency baselines are re-implementations. The labelled benchmark relies on author-specified rules, which a two-annotator pilot (agreement on 45 of 50 rules, Cohen's $\kappa=0.734$) supports but does not replace. The LLM comparison covers four datasets. The Deequ baseline is a port of its published rules, not the Spark library itself. Below $n=75$ \verdict{} certifies too few rules to detect injected errors (\cref{sec:detection}).
 
-\paragraph{Future work} Natural extensions are tolerance certification for categorical domains and patterns, sample splitting~\cite{cox1975datasplitting} to make dependency certification exact under selection, certification under temporal dependence via block permutations, and a full evaluation of LLM proposers followed by \verdict{} certification.
+\paragraph{Future work} Natural extensions are tolerance certification for categorical domains and patterns, sample splitting~\cite{cox1975datasplitting} to make dependency certification exact under selection, certification under temporal dependence via block permutations, and a full evaluation of LLM proposers followed by \verdict{} certification on the hold-out benchmark, for which a ready-to-run script is included in the repository.
 
 %% ===================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 
-Automatic rule suggestion is only as trustworthy as the evidence behind each rule. We showed that testing a data-derived rule on the data that produced it gives a false sense of security on small tables, and we presented \verdict{}, which certifies each candidate with a test matched to its claim and reports the evidence with the rule. On 1\,056 hold-out runs per method over eight public datasets, certification cut invalid accepted rules by 70\% and false alarms on unseen rows by more than half relative to in-sample validation, and found more valid rules once a hundred rows were available. The system runs on ordinary hardware, needs no external service, and can sit behind any profiler or LLM that proposes rules.
+Automatic rule suggestion is only as trustworthy as the evidence behind each rule. We showed that testing a data-derived rule on the data that produced it gives a false sense of security on small tables, and we presented \verdict{}, which certifies each candidate with a test matched to its claim and reports the evidence with the rule. On 1\,848 hold-out runs per method over fourteen public datasets, certification accepted 77\% fewer invalid rules than in-sample validation and 59\% fewer than Deequ's default suggestion rules, matched Deequ's low false-alarm rate, and from a hundred rows on detected injected errors better than every baseline. Below about 75 rows it deliberately certifies little, and one-sided rules are the natural way to extend it there. The system runs on ordinary hardware, needs no external service, and can sit behind any profiler or LLM that proposes rules.
 
 %% ===================================================================
 \section*{CRediT authorship contribution statement}

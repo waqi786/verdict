@@ -29,8 +29,14 @@ plt.rcParams.update({
     "legend.framealpha": 1.0, "savefig.bbox": "tight", "savefig.pad_inches": 0.06,
 })
 C = {"heur": "#B71C1C", "ins": "#D98000", "ver": "#1F5FBF", "green": "#1B8A3A", "purple": "#6A3D9A", "brown": "#8C564B"}
-METHODS = [("Heuristic profiling", "heur", "s", "-"), ("SmallDQ in-sample", "ins", "^", "--"), ("VERDICT", "ver", "o", "-")]
-LABEL = {"Heuristic profiling": "Heuristic profiling", "SmallDQ in-sample": "VERDICT-IS (in-sample)", "VERDICT": "VERDICT (certified)"}
+METHODS = [("Heuristic profiling", "heur", "s", "-"), ("Deequ-style suggestion", "green", "D", "-."),
+           ("SmallDQ in-sample", "ins", "^", "--"), ("VERDICT", "ver", "o", "-")]
+LABEL = {"Heuristic profiling": "Heuristic profiling", "Deequ-style suggestion": "Deequ rules (port)",
+         "SmallDQ in-sample": "VERDICT-IS (in-sample)", "VERDICT": "VERDICT (certified)"}
+PRETTY = {"adult_census": "Adult Census", "bank_marketing": "Bank Marketing", "california_housing": "California Housing",
+          "bike_sharing_hour": "Bike Sharing", "online_shoppers": "Online Shoppers", "air_quality": "Air Quality",
+          "mushroom": "Mushroom", "abalone": "Abalone", "diamonds": "Diamonds", "nyc_taxis": "NYC Taxis",
+          "magic": "MAGIC Telescope", "letter": "Letter", "nursery": "Nursery", "shuttle": "Shuttle"}
 
 
 def save(fig, name):
@@ -99,7 +105,7 @@ def fig_theory(hold):
     ax.set_ylim(-0.02, max(0.25, top * 1.15))
     ax.set_xlabel("Sample size n (log scale)")
     ax.set_ylabel("Share of accepted range rules\ninvalid on held-out rows")
-    ax.set_title("(b) Measured on 8 real datasets")
+    ax.set_title(f"(b) Measured on {hold.dataset.nunique()} real datasets")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, fontsize=8.8)
     frame(ax)
     fig.tight_layout(w_pad=2.2)
@@ -138,7 +144,7 @@ def fig_holdout(hold):
         ax.set_title(title)
         frame(ax)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
+    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
     fig.tight_layout(w_pad=1.8)
     save(fig, "fig3_holdout_main")
 
@@ -146,36 +152,64 @@ def fig_holdout(hold):
 # ------------------------------------------------------------------ Fig 4
 def fig_dataset_bars(hold, n_sel):
     d = per_run(hold, "all")
-    d = d[d.n.isin(n_sel)]
-    g = d.groupby(["dataset", "method"]).agg(inv=("invalid", "sum"), acc=("accepted", "sum"), alarm=("alarm_rate", "mean")).reset_index()
+    g = d.groupby(["dataset", "method"]).agg(inv=("invalid", "sum"), acc=("accepted", "sum"),
+                                             alarm=("alarm_rate", "mean")).reset_index()
     g["fdp"] = g.inv / g.acc.clip(lower=1)
-    names = sorted(g.dataset.unique())
-    pretty = {k: k.replace("_", " ").title().replace("Hour", "(hour)") for k in names}
-    x = np.arange(len(names))
-    w = 0.26
-    fig, axes = plt.subplots(2, 1, figsize=(10.2, 6.2), sharex=True)
-    for ax, col, ylab, title in [(axes[0], "fdp", "False discovery proportion", "(a) Invalid share of all accepted rules (pooled)"),
-                                 (axes[1], "alarm", "Held-out rows flagged", "(b) False-alarm rate on unseen rows")]:
+    order = (g[g.method == "Heuristic profiling"].sort_values("alarm").dataset.tolist())
+    y = np.arange(len(order))
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 6.0), sharey=True)
+    offs = np.linspace(-0.27, 0.27, len(METHODS))
+    for ax, col, xlab, title in [(axes[0], "fdp", "False discovery proportion (pooled)", "(a) Invalid share of accepted rules"),
+                                 (axes[1], "alarm", "Share of held-out rows flagged", "(b) False alarms on unseen rows")]:
         top = 0
-        for i, (m, key, mk, ls) in enumerate(METHODS):
-            vals = [float(g[(g.dataset == nm) & (g.method == m)][col].iloc[0]) if len(g[(g.dataset == nm) & (g.method == m)]) else 0 for nm in names]
-            top = max(top, max(vals))
-            hatch = ["//", "..", ""][i]
-            ax.bar(x + (i - 1) * w, vals, w * 0.92, color=C[key], edgecolor="black", lw=1.0, hatch=hatch, label=LABEL[m])
-            for xi, v in zip(x, vals):
-                if v == 0:
-                    ax.text(xi + (i - 1) * w, 0.002 if col == "fdp" else 0.003, "0", ha="center", va="bottom", fontsize=8.5)
-        ax.set_ylim(0, top * 1.18 + 1e-3)
-        ax.set_ylabel(ylab)
+        for (m, key, mk, ls), off in zip(METHODS, offs):
+            vals = [float(g[(g.dataset == ds) & (g.method == m)][col].iloc[0]) if len(g[(g.dataset == ds) & (g.method == m)]) else np.nan for ds in order]
+            top = max(top, np.nanmax(vals))
+            ax.hlines(y + off, 0, vals, color=C[key], lw=1.6, alpha=0.9)
+            ax.plot(vals, y + off, ls="none", marker=mk, ms=6.5, color=C[key], mec="black", mew=0.8, label=LABEL[m])
+        ax.set_xlim(-0.01, top * 1.12)
+        ax.set_xlabel(xlab)
         ax.set_title(title, loc="left")
-        ax.grid(axis="x", visible=False)
+        ax.grid(axis="y", visible=False)
         frame(ax)
-    axes[0].legend(loc="upper right", ncol=3, fontsize=8.8)
-    axes[1].set_xticks(x)
-    axes[1].set_xticklabels([pretty[k] for k in names], rotation=20, ha="right")
-    axes[1].set_xlim(-0.6, len(names) - 0.4)
-    fig.tight_layout(h_pad=1.2)
+    axes[0].set_yticks(y)
+    axes[0].set_yticklabels([PRETTY.get(k, k) for k in order])
+    axes[0].set_ylim(-0.6, len(order) - 0.4)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.55, 1.05), fontsize=9.5)
+    fig.tight_layout(w_pad=1.5)
     save(fig, "fig4_holdout_by_dataset")
+
+
+# ------------------------------------------------------------------ Fig 7
+def fig_error_detection(hold):
+    d = per_run(hold, "all")
+    ticks = [20, 30, 50, 75, 100, 150, 200, 300, 500]
+    fig, axes = plt.subplots(1, 3, figsize=(12.6, 3.9))
+    for ax, col, ylab, title in [(axes[0], "det_recall", "Share of corrupted rows flagged", "(a) Errors caught"),
+                                 (axes[1], "det_false_alarm", "Share of intact rows flagged", "(b) Intact rows flagged"),
+                                 (axes[2], "det_f1", "F1 of error detection", "(c) Detection F1")]:
+        ymax = 0
+        for m, key, mk, ls in METHODS:
+            sub = d[d.method == m].groupby("n")[col]
+            mean, err = sub.mean(), sub.apply(ci95)
+            ymax = max(ymax, float((mean + err).max()))
+            ax.errorbar(mean.index, mean.values, yerr=err.values, color=C[key], marker=mk, ms=6, lw=2.0, ls=ls,
+                        mec="black", mew=0.8, capsize=2.5, elinewidth=1.0, label=LABEL[m])
+        ax.set_xscale("log")
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([str(t) for t in ticks], fontsize=9)
+        ax.minorticks_off()
+        ax.set_xlim(17, 590)
+        ax.set_ylim(-0.04 * ymax, ymax * 1.12)
+        ax.set_xlabel("Sample size n (log scale)")
+        ax.set_ylabel(ylab)
+        ax.set_title(title)
+        frame(ax)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
+    fig.tight_layout(w_pad=1.6)
+    save(fig, "fig7_error_detection")
 
 
 # ------------------------------------------------------------------ Fig 5
@@ -283,12 +317,15 @@ def fig_supporting():
 
 
 if __name__ == "__main__":
-    hp = os.path.join(RES, "holdout_runs.csv")
+    hp = os.path.join(RES, "holdout_v2_runs.csv")
+    if len(sys.argv) > 2:
+        hp = sys.argv[2]
     if os.path.exists(hp):
         hold = pd.read_csv(hp)
         fig_theory(hold)
         fig_holdout(hold)
         fig_dataset_bars(hold, sorted(hold.n.unique()))
+        fig_error_detection(hold)
     fig_labelled()
     fig_supporting()
     print("figures written to", OUT)

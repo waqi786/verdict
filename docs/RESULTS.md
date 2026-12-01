@@ -4,7 +4,8 @@ The `results/` directory contains CSV outputs used to support the VERDICT manusc
 
 Important files include:
 
-- `holdout_runs.csv`: hold-out benchmark, 1,056 runs per method (main result)
+- `holdout_v2_runs.csv`: 14-dataset hold-out benchmark with Deequ baseline and injected errors, 1,848 runs per method (main result)
+- `holdout_runs.csv`: original 8-dataset hold-out benchmark (reproduced exactly inside `holdout_v2_runs.csv`)
 - `labelled_benchmark_certified.csv`: labelled benchmark in in-sample and certified modes
 
 - `precision_recall.csv`: dataset-level method comparison

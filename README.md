@@ -14,9 +14,9 @@ certified coverage of future rows.
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-23%20passed-2E7D32?style=flat-square">
-  <img alt="Datasets" src="https://img.shields.io/badge/datasets-18%20public-2E7D32?style=flat-square">
-  <img alt="Hold-out runs" src="https://img.shields.io/badge/hold--out%20runs-1%2C056%20per%20method-1F5FBF?style=flat-square">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-24%20passed-2E7D32?style=flat-square">
+  <img alt="Datasets" src="https://img.shields.io/badge/datasets-24%20public-2E7D32?style=flat-square">
+  <img alt="Hold-out runs" src="https://img.shields.io/badge/hold--out%20runs-1%2C848%20per%20method-1F5FBF?style=flat-square">
   <img alt="Hardware" src="https://img.shields.io/badge/hardware-CPU%20only-FF8A3D?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0A1220?style=flat-square">
 </p>
@@ -48,22 +48,23 @@ future rows with 95% confidence).
 
 ## Key results
 
-Hold-out benchmark: rules are mined from n = 20 to 500 sampled rows of eight
-public datasets and judged on up to 20,000 unseen rows (1,056 runs per method).
+Hold-out benchmark: rules are mined from n = 20 to 500 sampled rows of fourteen
+public datasets and judged on up to 20,000 unseen rows (1,848 runs per method),
+plus an injected-error test on 2,000 held-out rows per run.
 
-| Method | Invalid accepted rules | False discovery proportion | Unseen rows flagged as errors |
-|---|---:|---:|---:|
-| Heuristic profiling (min-max, not-null, unique, type) | 2,081 | 4.7% | 12.0% |
-| In-sample validation (original SmallDQ) | 1,721 | 4.5% | 4.6% |
-| **VERDICT (certified)** | **509** | **1.5%** | **1.9%** |
+| Method | Invalid accepted rules | False discovery proportion | Unseen rows flagged | Error-detection F1 (n >= 100) |
+|---|---:|---:|---:|---:|
+| Heuristic profiling (min-max, not-null, unique, type) | 3,223 | 4.4% | 11.5% | 0.691 |
+| Deequ default suggestion rules (Python port) | 1,434 | 2.5% | 1.9% | 0.663 |
+| In-sample validation (original SmallDQ) | 2,578 | 4.1% | 4.6% | 0.675 |
+| **VERDICT (certified)** | **590** | **1.1%** | **1.9%** | **0.704** |
 
-* 70% fewer invalid rules than in-sample validation (paired Wilcoxon p = 6.9e-65).
-* Invalid correlation rules: 9.4% -> 1.7% (claim-matched Fisher-z test).
-* Functional dependencies: more valid ones certified (2,207 vs 1,281) and fewer
-  invalid ones (395 vs 659) with the row-agreement test.
-* For 59 <= n <= 92, in-sample validation flags 9.3% of unseen rows; VERDICT 0.04%.
-* From n = 100 on, VERDICT finds more valid rules than in-sample validation
-  (49.7 vs 48.7 per run) and runs about 35 times faster (no permutations).
+* 77% fewer invalid rules than in-sample validation and 59% fewer than Deequ's
+  rules (paired Wilcoxon p = 6.3e-119 and 1.8e-54).
+* From n = 100 on: best error-detection F1 of all methods (all paired p < 1e-25)
+  and as many valid rules as in-sample validation (44.7 vs 44.8 per run).
+* Honest limitation: below n = 75 VERDICT certifies too few rules to catch errors;
+  Deequ's one-sided rules do better there.
 
 On the twelve-dataset labelled benchmark the in-sample configuration
 reproduces the original SmallDQ numbers (F1 0.817); certification gives F1 0.818
@@ -88,7 +89,7 @@ reproduces the original SmallDQ numbers (F1 0.817); certification gives F1 0.818
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest                   # 23 passed, 1 skipped
+python -m pytest                   # 24 passed, 1 skipped
 ```
 
 Certify the rules of your own table:
@@ -112,13 +113,15 @@ for rule in result["accepted_rules"]:
 
 | Experiment | Command | Output |
 |---|---|---|
-| Hold-out benchmark (main result) | `python experiments/population_holdout_benchmark.py --seeds 12 --sizes 20 30 50 60 75 90 100 150 200 300 500` | `results/holdout_runs.csv` |
+| Hold-out benchmark, 14 datasets, 4 methods, injected errors (main result) | `python experiments/population_holdout_benchmark_v2.py` then `python experiments/analyze_holdout_v2.py` | `results/holdout_v2_runs.csv` |
+| Original 8-dataset hold-out benchmark | `python experiments/population_holdout_benchmark.py --seeds 12 --sizes 20 30 50 60 75 90 100 150 200 300 500` | `results/holdout_runs.csv` |
+| LLM proposes, VERDICT certifies (needs an API key) | `python experiments/llm_propose_then_certify.py --provider openai` | `results/llm_certify_runs.csv` |
 | Labelled benchmark, in-sample vs certified | `python experiments/labelled_benchmark_certified.py` | `results/labelled_benchmark_certified.csv` |
 | Original SmallDQ experiments | `python experiments/experiment_runner.py` | `results/*.csv` |
 | Statistical extensions (SAPT, SES, planner, grouped FDR) | `python experiments/real_data_extension_integration.py` | `results/real_extension*` |
 | All manuscript figures (PDF + 900 dpi PNG) | `python paper_figures/make_figures.py figures/` and `python paper_figures/architecture.py figures/` | `figures/` |
 
-The full hold-out benchmark takes about 90 minutes on two CPU cores (VERDICT alone: about 4 minutes).
+The 14-dataset hold-out benchmark takes about two hours on two CPU cores; almost all of it is the in-sample baseline's permutation tests (VERDICT alone needs minutes).
 
 ## Repository structure
 
@@ -136,7 +139,7 @@ experiments/
 paper_figures/               # figure and architecture-diagram scripts
 results/                     # every number reported in the paper
 figures/                     # manuscript figures
-tests/                       # 23 regression tests
+tests/                       # 24 regression tests
 ```
 
 ## Code availability
