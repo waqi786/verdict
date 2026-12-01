@@ -38,3 +38,13 @@ The dataset audit files record the expected row and column counts used during ve
 Files were downloaded unchanged (PMLB `.tsv.gz` converted to CSV, including the
 `target` column). Citations: Olson et al., BioData Mining 10:36 (2017); Waskom,
 JOSS 6(60):3021 (2021).
+
+## Real-error tables (Raha benchmark)
+
+`experiments/real_error_benchmark.py` uses the six dirty/clean table pairs distributed with
+the Raha error-detection system (Mahdavi et al., SIGMOD 2019, doi:10.1145/3299869.3324956;
+https://github.com/BigDaMa/raha, Apache-2.0): hospital, flights, beers, rayyan, movies_1 and
+tax. They are not committed (tax alone is 29 MB); run
+`bash experiments/datasets/raha/download.sh`, which fetches them from GitHub and writes
+`SHA256SUMS.txt`. The checksums of the files used in the paper are committed in the same folder.
+A row counts as erroneous when any cell differs between the dirty and the clean table.

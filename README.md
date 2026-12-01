@@ -57,29 +57,49 @@ plus an injected-error test on 2,000 held-out rows per run.
 | Heuristic profiling (min-max, not-null, unique, type) | 3,223 | 4.4% | 11.5% | 0.691 |
 | Deequ default suggestion rules (Python port) | 1,434 | 2.5% | 1.9% | 0.663 |
 | In-sample validation (original SmallDQ) | 2,578 | 4.1% | 4.6% | 0.675 |
-| **VERDICT (certified)** | **590** | **1.1%** | **1.9%** | **0.704** |
+| VERDICT (certified) | 590 | 1.1% | 1.9% | 0.704 |
+| **VERDICT+D (with split-certified domains)** | **562** | **1.0%** | 2.1% | **0.733** |
 
 * 77% fewer invalid rules than in-sample validation and 59% fewer than Deequ's
   rules (paired Wilcoxon p = 6.3e-119 and 1.8e-54).
 * From n = 100 on: best error-detection F1 of all methods (all paired p < 1e-25)
   and as many valid rules as in-sample validation (44.7 vs 44.8 per run).
+* VERDICT+D certified 4,097 domain rules with a split-sample test (Proposition 2 in
+  the paper); none failed on unseen rows. From n = 100 it has the best detection F1
+  (0.733) and the most valid rules per run (49.5 vs 44.8 in-sample).
 * Honest limitation: below n = 75 VERDICT certifies too few rules to catch errors;
   Deequ's one-sided rules do better there.
+
+### Real errors (Raha dirty/clean tables)
+
+Six tables with natural errors (hospital, flights, beers, rayyan, movies, tax). Rules are
+mined from n = 100-500 rows and detect erroneous rows in the rest (120 runs per method).
+
+| Method | F1, rules mined from clean rows | Clean rows flagged | F1, rules mined from dirty rows |
+|---|---:|---:|---:|
+| Heuristic profiling | 0.541 | 7.1% | 0.073 |
+| Deequ rules (port) | 0.493 | 1.2% | 0.016 |
+| In-sample validation | 0.572 | 7.1% | 0.158 |
+| VERDICT | 0.499 | 4.3% | 0.063 |
+| VERDICT+D | 0.521 | 4.3% | 0.076 |
+
+No method dominates on natural errors; VERDICT is competitive with fewer false alarms
+than in-sample validation, and every method fails when rules are mined from dirty rows.
 
 ### Free local LLM as proposer, VERDICT as certifier
 
 Qwen2.5-1.5B-Instruct (4-bit GGUF, Apache-2.0) runs on two CPU cores through
 `llama-cpp-python`, with no API key and greedy decoding. It proposes rules from a
-profile of n = 50, 100 or 300 sampled rows of each of the 14 datasets (42 runs).
+profile of n = 50, 100 or 300 sampled rows of each of the 14 datasets, two seeds (84 runs).
 
 | Method | Accepted rules | Invalid on unseen rows | FDP | Intact rows flagged (n >= 100) | Detection F1 (n >= 100) |
 |---|---:|---:|---:|---:|---:|
-| LLM, accept every proposal | 796 | 135 | 17.0% | 15.8% | 0.480 |
-| **LLM + VERDICT** | 439 | **2** | **0.46%** | **1.8%** | 0.531 |
-| VERDICT, templates only | 1,305 | 13 | 1.0% | 4.6% | 0.688 |
-| Templates + LLM + VERDICT | 1,747 | 15 | 0.86% | 4.7% | 0.688 |
+| LLM, accept every proposal | 1,612 | 253 | 15.7% | 15.7% | 0.504 |
+| **LLM + VERDICT** | 860 | **4** | **0.47%** | **1.7%** | 0.545 |
+| VERDICT, templates only | 2,608 | 28 | 1.07% | 5.0% | 0.689 |
+| Templates + LLM + VERDICT | 3,506 | 32 | 0.91% | 5.1% | 0.690 |
 
-VERDICT removed 133 of the 135 invalid LLM rules (paired Wilcoxon p = 4.3e-4),
+VERDICT removed 249 of the 253 invalid LLM rules (paired Wilcoxon p = 5.5e-6),
 including all 25 uniqueness and all 16 correlation guesses at n = 100. At this
 model size the LLM adds no detection power over the templates.
 
@@ -115,11 +135,11 @@ Certify the rules of your own table:
 import pandas as pd
 from src.profiler import profile_dataframe
 from src.rule_generator import generate_rules
-from src.verdict import certify_rules
+from src.verdict import certify_rules, domain_candidates
 
 df = pd.read_csv("my_table.csv")
 profile = profile_dataframe(df)
-candidates = generate_rules(df, profile)          # or add LLM-proposed rules here
+candidates = generate_rules(df, profile) + domain_candidates(df)  # VERDICT+D; add LLM rules here too
 result = certify_rules(candidates, df, profile=profile, alpha=0.05)
 for rule in result["accepted_rules"]:
     print(rule["rule_text"], rule["calibration_method"], round(rule["q_value"], 4),
@@ -132,9 +152,12 @@ for rule in result["accepted_rules"]:
 |---|---|---|
 | Hold-out benchmark, 14 datasets, 4 methods, injected errors (main result) | `python experiments/population_holdout_benchmark_v2.py` then `python experiments/analyze_holdout_v2.py` | `results/holdout_v2_runs.csv` |
 | Original 8-dataset hold-out benchmark | `python experiments/population_holdout_benchmark.py --seeds 12 --sizes 20 30 50 60 75 90 100 150 200 300 500` | `results/holdout_runs.csv` |
-| LLM proposes, VERDICT certifies, free local Qwen2.5-1.5B (no API key) | `pip install llama-cpp-python`, download `qwen2.5-1.5b-instruct-q4_k_m.gguf` (SHA-256 `6a1a2eb6...e9407e`), then `python experiments/llm_local_holdout.py --model <path> --sizes 50 100 300 --seeds 1` and `python experiments/analyze_llm_local.py` | `results/llm_local_runs.csv` |
+| LLM proposes, VERDICT certifies, free local Qwen2.5-1.5B (no API key) | `pip install llama-cpp-python`, download `qwen2.5-1.5b-instruct-q4_k_m.gguf` (SHA-256 `6a1a2eb6...e9407e`), then `python experiments/llm_local_holdout.py --model <path> --sizes 50 100 300 --seeds 2` and `python experiments/analyze_llm_local.py` | `results/llm_local_runs.csv` |
 | Rule types proposed by the local LLM | `python experiments/llm_local_rule_types.py --model <path>` | `results/llm_local_rule_types.csv` |
 | LLM proposes, VERDICT certifies with a paid API (optional) | `python experiments/llm_propose_then_certify.py --provider openai` | `results/llm_certify_runs.csv` |
+| VERDICT+D on the hold-out benchmark | `python experiments/holdout_v2_verdict_domain.py` | `results/holdout_v2_verdict_domain.csv` |
+| Real-error benchmark (Raha) | `bash experiments/datasets/raha/download.sh`, `python experiments/real_error_benchmark.py`, `python experiments/analyze_real_errors.py` | `results/real_error_runs.csv` |
+| Monte Carlo check of split domain certification | `python experiments/domain_split_validity.py` | `results/domain_split_validity.csv` |
 | Labelled benchmark, in-sample vs certified | `python experiments/labelled_benchmark_certified.py` | `results/labelled_benchmark_certified.csv` |
 | Original SmallDQ experiments | `python experiments/experiment_runner.py` | `results/*.csv` |
 | Statistical extensions (SAPT, SES, planner, grouped FDR) | `python experiments/real_data_extension_integration.py` | `results/real_extension*` |

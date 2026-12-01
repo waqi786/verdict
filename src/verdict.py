@@ -21,6 +21,7 @@ All p-values are then corrected with Benjamini-Hochberg, exactly as before.
 import math
 
 import numpy as np
+import pandas as pd
 from scipy.optimize import brentq
 from scipy.stats import binom, norm
 
@@ -106,6 +107,49 @@ def fd_agreement_pvalue(df, lhs, rhs, agreement=0.95):
     return float(binom.sf(agree - 1, trials, agreement)), agree / trials, trials
 
 
+def _canon_values(series):
+    """String form of values; integral floats lose their trailing .0 (39.0 -> "39")."""
+    return series.map(lambda v: str(int(v)) if isinstance(v, float) and float(v).is_integer() else str(v))
+
+
+def split_domain_pvalue(series, null_rate=0.95, seed=0):
+    """Split-sample certificate for a data-derived domain rule (Proposition 3).
+
+    The deployed domain D is the set of all values seen in the sample. A random half A
+    builds D_A, a subset of D; the other half B, independent of D_A given A, tests
+    H0: P(X in D_A) < null_rate with an exact binomial test. Rejecting H0 certifies
+    P(X in D) >= P(X in D_A) >= null_rate, because D_A is contained in D.
+    Returns (p_value, share of B inside D_A, |B|).
+    """
+    vals = _canon_values(series.dropna()).reset_index(drop=True)
+    n = len(vals)
+    if n < 2:
+        return 1.0, 0.0, 0
+    order = np.random.default_rng(seed).permutation(n)
+    cut = n // 3
+    part_a, part_b = vals.iloc[order[:cut]], vals.iloc[order[cut:]]
+    k = int(part_b.isin(set(part_a)).sum())
+    return float(binom.sf(k - 1, len(part_b), null_rate)), k / len(part_b), int(len(part_b))
+
+
+def domain_candidates(df, max_distinct=120):
+    """Data-derived domain candidates for categorical, boolean and integer columns."""
+    rules = []
+    for col in df.columns:
+        s = df[col]
+        if pd.api.types.is_float_dtype(s):
+            continue
+        clean = s.dropna()
+        distinct = clean.nunique()
+        if len(clean) < 2 or distinct > max_distinct or distinct > len(clean) / 2:
+            continue
+        values = sorted(set(_canon_values(clean)))
+        rules.append({"rule_id": f"verdict_domain_{col}", "rule_type": "domain", "column": col,
+                      "params": {"values": values, "derived_from_sample": True},
+                      "rule_text": f"{col} takes one of its {len(values)} observed values"})
+    return rules
+
+
 def _test_rule(rule, df, n_permutations, null_rate, profile):
     rtype = rule.get("rule_type")
     extra = {}
@@ -120,6 +164,10 @@ def _test_rule(rule, df, n_permutations, null_rate, profile):
             p_value = wilks_tolerance_pvalue(n, null_rate)
             method = "wilks_order_statistic_tolerance"
         extra["certified_coverage"] = certified_coverage(n)
+    elif rtype == "domain" and rule.get("params", {}).get("derived_from_sample"):
+        p_value, observed, n_test = split_domain_pvalue(df[rule["column"]], null_rate=null_rate)
+        method = "split_sample_domain_test"
+        extra["domain_test_rows"] = int(n_test)
     elif rtype == "domain":
         values = set(str(v) for v in rule.get("params", {}).get("values", []))
         col = df[rule["column"]].dropna()

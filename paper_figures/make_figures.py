@@ -31,8 +31,10 @@ plt.rcParams.update({
 C = {"heur": "#B71C1C", "ins": "#D98000", "ver": "#1F5FBF", "green": "#1B8A3A", "purple": "#6A3D9A", "brown": "#8C564B"}
 METHODS = [("Heuristic profiling", "heur", "s", "-"), ("Deequ-style suggestion", "green", "D", "-."),
            ("SmallDQ in-sample", "ins", "^", "--"), ("VERDICT", "ver", "o", "-")]
+METHODS5 = METHODS + [("VERDICT + domains", "purple", "P", ":")]
 LABEL = {"Heuristic profiling": "Heuristic profiling", "Deequ-style suggestion": "Deequ rules (port)",
-         "SmallDQ in-sample": "VERDICT-IS (in-sample)", "VERDICT": "VERDICT (certified)"}
+         "SmallDQ in-sample": "VERDICT-IS (in-sample)", "VERDICT": "VERDICT (certified)",
+         "VERDICT + domains": "VERDICT+D (with domains)"}
 PRETTY = {"adult_census": "Adult Census", "bank_marketing": "Bank Marketing", "california_housing": "California Housing",
           "bike_sharing_hour": "Bike Sharing", "online_shoppers": "Online Shoppers", "air_quality": "Air Quality",
           "mushroom": "Mushroom", "abalone": "Abalone", "diamonds": "Diamonds", "nyc_taxis": "NYC Taxis",
@@ -117,7 +119,7 @@ def per_run(hold, family="all"):
     return hold[hold.family == family]
 
 
-def fig_holdout(hold):
+def fig_holdout(hold, methods=METHODS):
     d = per_run(hold, "all")
     fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.8))
     specs = [("fdp", "False discovery proportion\nof accepted rules", "(a) Rules that fail on unseen rows"),
@@ -126,7 +128,7 @@ def fig_holdout(hold):
     ticks = [20, 30, 50, 75, 100, 150, 200, 300, 500]
     for ax, (col, ylab, title) in zip(axes, specs):
         ymax = 0
-        for m, key, mk, ls in METHODS:
+        for m, key, mk, ls in methods:
             sub = d[d.method == m]
             g = sub.groupby("n")[col]
             mean, err = g.mean(), g.apply(ci95)
@@ -144,7 +146,7 @@ def fig_holdout(hold):
         ax.set_title(title)
         frame(ax)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
+    fig.legend(h, l, loc="upper center", ncol=len(methods), bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
     fig.tight_layout(w_pad=1.8)
     save(fig, "fig3_holdout_main")
 
@@ -182,7 +184,7 @@ def fig_dataset_bars(hold, n_sel):
 
 
 # ------------------------------------------------------------------ Fig 7
-def fig_error_detection(hold):
+def fig_error_detection(hold, methods=METHODS):
     d = per_run(hold, "all")
     ticks = [20, 30, 50, 75, 100, 150, 200, 300, 500]
     fig, axes = plt.subplots(1, 3, figsize=(12.6, 3.9))
@@ -190,7 +192,7 @@ def fig_error_detection(hold):
                                  (axes[1], "det_false_alarm", "Share of intact rows flagged", "(b) Intact rows flagged"),
                                  (axes[2], "det_f1", "F1 of error detection", "(c) Detection F1")]:
         ymax = 0
-        for m, key, mk, ls in METHODS:
+        for m, key, mk, ls in methods:
             sub = d[d.method == m].groupby("n")[col]
             mean, err = sub.mean(), sub.apply(ci95)
             ymax = max(ymax, float((mean + err).max()))
@@ -207,7 +209,7 @@ def fig_error_detection(hold):
         ax.set_title(title)
         frame(ax)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
+    fig.legend(h, l, loc="upper center", ncol=len(methods), bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
     fig.tight_layout(w_pad=1.6)
     save(fig, "fig7_error_detection")
 
@@ -319,8 +321,7 @@ def fig_supporting():
 # ------------------------------------------------------------------ Fig 8
 def fig_llm(llm, hold):
     """Free local LLM (Qwen2.5-1.5B) as proposer, VERDICT as certifier."""
-    llm = llm[llm.seed == 0]
-    h = hold[(hold.family == "all") & (hold.seed == 0) & (hold.method == "VERDICT") & (hold.n.isin(llm.n.unique()))].copy()
+    h = hold[(hold.family == "all") & (hold.seed.isin(llm.seed.unique())) & (hold.method == "VERDICT") & (hold.n.isin(llm.n.unique()))].copy()
     h["method"] = "VERDICT (templates only)"
     d = pd.concat([llm, h[llm.columns.intersection(h.columns)]], ignore_index=True)
     meths = [("LLM (accept all)", C["heur"], "///"), ("LLM + VERDICT", C["purple"], "\\\\\\"),
@@ -372,9 +373,12 @@ if __name__ == "__main__":
     if os.path.exists(hp):
         hold = pd.read_csv(hp)
         fig_theory(hold)
-        fig_holdout(hold)
+        dp = os.path.join(RES, "holdout_v2_verdict_domain.csv")
+        hold5 = pd.concat([hold, pd.read_csv(dp)], ignore_index=True) if os.path.exists(dp) else hold
+        m5 = METHODS5 if os.path.exists(dp) else METHODS
+        fig_holdout(hold5, m5)
         fig_dataset_bars(hold, sorted(hold.n.unique()))
-        fig_error_detection(hold)
+        fig_error_detection(hold5, m5)
         lp = os.path.join(RES, "llm_local_runs.csv")
         if os.path.exists(lp):
             fig_llm(pd.read_csv(lp), hold)

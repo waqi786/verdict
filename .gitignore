@@ -38,3 +38,4 @@ experiments/sklearn_data/
 *.synctex.gz
 *.toc
 
+experiments/datasets/raha/*.csv

@@ -85,3 +85,18 @@ def test_deequ_port_rules_and_canonical_domain():
     assert ("domain", "code") in rules and ("domain", "city") in rules
     assert not any(t == "range" for t, _ in rules)          # Deequ default rules propose no ranges
     assert list(canon(pd.Series([39.0, 39, "39"]))) == ["39", "39", "39"]
+
+
+def test_split_domain_certificate_valid_and_powerful():
+    import numpy as np
+    import pandas as pd
+    from src.verdict import split_domain_pvalue
+    rng = np.random.default_rng(1)
+    # many rare categories: the observed domain covers well under 95%, so certification must be rare
+    false = sum(split_domain_pvalue(pd.Series(rng.integers(0, 400, 150)))[0] < 0.05 for _ in range(200))
+    assert false <= 20
+    # five common categories: certified from 150 rows
+    assert split_domain_pvalue(pd.Series(rng.integers(0, 5, 150)))[0] < 0.05
+    # too few rows: two thirds of 80 rows cannot certify 95% coverage (0.95**54 > 0.05)
+    assert split_domain_pvalue(pd.Series(rng.integers(0, 3, 80)))[0] > 0.05
+    assert split_domain_pvalue(pd.Series(rng.integers(0, 3, 100)))[0] < 0.05

@@ -14,7 +14,7 @@ from scipy.stats import wilcoxon
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "results", "llm_local_runs.csv")
 d = pd.read_csv(path)
-d = d[d["seed"] == 0]  # one seed per (dataset, n) for a balanced design
+# all seeds; paired tests pair runs on (dataset, n, seed)
 methods = ["LLM (accept all)", "LLM + VERDICT", "Templates + LLM + VERDICT"]
 print(f"runs per method: {d.groupby('method').size().to_dict()}")
 print(f"datasets: {d['dataset'].nunique()}, sizes: {sorted(d['n'].unique())}")
@@ -58,11 +58,11 @@ for metric in ["invalid", "alarm_rate", "det_false_alarm", "det_f1"]:
 v2 = os.path.join(ROOT, "results", "holdout_v2_runs.csv")
 if os.path.exists(v2):
     h = pd.read_csv(v2)
-    h = h[(h["method"] == "VERDICT") & (h["family"] == "all") & (h["seed"] == 0) & (h["n"].isin(d["n"].unique()))
+    h = h[(h["method"] == "VERDICT") & (h["family"] == "all") & (h["seed"].isin(d["seed"].unique())) & (h["n"].isin(d["n"].unique()))
           & (h["dataset"].isin(d["dataset"].unique()))]
     if "det_f1" in h:
-        hv = h.groupby(["dataset", "n"])[["det_f1", "alarm_rate"]].mean()
-        tl = d[d["method"] == methods[2]].set_index(["dataset", "n"])[["det_f1", "alarm_rate"]]
+        hv = h.groupby(["dataset", "n", "seed"])[["det_f1", "alarm_rate"]].mean()
+        tl = d[d["method"] == methods[2]].set_index(["dataset", "n", "seed"])[["det_f1", "alarm_rate"]]
         j = hv.join(tl, lsuffix="_templates", rsuffix="_templates_llm").dropna()
         print(f"\nTemplates-only VERDICT vs Templates+LLM+VERDICT on {len(j)} matched cells:")
         print(j.mean().round(4).to_string())
