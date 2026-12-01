@@ -90,19 +90,19 @@
   <rect x="540" y="150" width="4" height="430" rx="2" fill="url(#accent)" opacity="0.7"/>
 
   <!-- Title block -->
-  <text x="600" y="315" font-family="Georgia, 'Times New Roman', serif" font-size="124" font-weight="700" fill="#F7FAFF">SmallDQ</text>
-  <text x="600" y="382" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#A9BBD6">Confidence-calibrated data quality rule discovery</text>
-  <text x="600" y="426" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#A9BBD6">for small tabular datasets</text>
+  <text x="600" y="315" font-family="Georgia, 'Times New Roman', serif" font-size="124" font-weight="700" fill="#F7FAFF">VERDICT</text>
+  <text x="600" y="382" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#A9BBD6">Distribution-free certification of data-quality rules</text>
+  <text x="600" y="426" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#A9BBD6">mined from small tabular samples</text>
 
   <!-- Feature badge strip -->
   <g font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="500">
     <rect x="600" y="488" width="270" height="58" rx="29" fill="url(#badgeFill)" stroke="#FF8A3D" stroke-opacity="0.55" stroke-width="1.5"/>
     <circle cx="630" cy="517" r="5" fill="#FF8A3D"/>
-    <text x="648" y="523" fill="#E7EEF9">Permutation testing</text>
+    <text x="648" y="523" fill="#E7EEF9">Wilks tolerance</text>
 
     <rect x="885" y="488" width="240" height="58" rx="29" fill="url(#badgeFill)" stroke="#3D8BFF" stroke-opacity="0.55" stroke-width="1.5"/>
     <circle cx="912" cy="517" r="5" fill="#3D8BFF"/>
-    <text x="930" y="523" fill="#E7EEF9">BH-FDR correction</text>
+    <text x="930" y="523" fill="#E7EEF9">Claim-matched tests</text>
 
     <rect x="1140" y="488" width="185" height="58" rx="29" fill="url(#badgeFill)" stroke="#FF8A3D" stroke-opacity="0.55" stroke-width="1.5"/>
     <circle cx="1167" cy="517" r="5" fill="#FF8A3D"/>
@@ -115,7 +115,7 @@
 
   <!-- Footer strip -->
   <line x1="600" y1="625" x2="1920" y2="625" stroke="#233252" stroke-width="1.5"/>
-  <text x="600" y="667" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#7C8FAD">Statistical rule validation &#183; small-sample aware &#183; reproducible on standard hardware</text>
+  <text x="600" y="667" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#7C8FAD">Validated Evidence-bounded Rule Discovery In Compact Tables &#183; CPU only</text>
   <text x="1920" y="667" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#7C8FAD">by Waqar Ali</text>
 
   <!-- Lower evidence panel -->
@@ -126,7 +126,7 @@
 
     <g font-size="17" font-weight="600">
       <rect x="42" y="132" width="154" height="54" rx="18" fill="#101C30" stroke="#3D8BFF" stroke-opacity="0.45"/>
-      <text x="66" y="166" fill="#E7EEF9">p-value</text>
+      <text x="66" y="166" fill="#E7EEF9">test used</text>
       <circle cx="170" cy="158" r="6" fill="#3D8BFF"/>
 
       <rect x="216" y="132" width="154" height="54" rx="18" fill="#101C30" stroke="#FF8A3D" stroke-opacity="0.45"/>
@@ -138,7 +138,7 @@
       <circle cx="170" cy="230" r="6" fill="#FF8A3D"/>
 
       <rect x="216" y="204" width="154" height="54" rx="18" fill="#101C30" stroke="#3D8BFF" stroke-opacity="0.45"/>
-      <text x="240" y="238" fill="#E7EEF9">missingness</text>
+      <text x="240" y="238" fill="#E7EEF9">coverage &#947;*</text>
       <circle cx="344" cy="230" r="6" fill="#3D8BFF"/>
     </g>
 
@@ -169,8 +169,8 @@
       <rect x="660" y="86" width="260" height="136" rx="28" fill="url(#panelFill)" stroke="#3D8BFF" stroke-opacity="0.5"/>
       <rect x="684" y="118" width="56" height="56" rx="16" fill="#0E1B2E" stroke="#3D8BFF" stroke-width="2"/>
       <path d="M700 158 c8 -34 36 -34 44 0 M696 158 h52" fill="none" stroke="#78B6FF" stroke-width="3" stroke-linecap="round"/>
-      <text x="760" y="138" font-size="22" font-weight="700" fill="#F7FAFF">Validate</text>
-      <text x="760" y="168" font-size="15" fill="#A9BBD6">exact tests + BH-FDR</text>
+      <text x="760" y="138" font-size="22" font-weight="700" fill="#F7FAFF">Certify</text>
+      <text x="760" y="168" font-size="15" fill="#A9BBD6">claim-matched + BH-FDR</text>
 
       <rect x="990" y="86" width="300" height="136" rx="28" fill="url(#panelFill)" stroke="#FF8A3D" stroke-opacity="0.5"/>
       <rect x="1014" y="118" width="56" height="56" rx="16" fill="#0E1B2E" stroke="#FF8A3D" stroke-width="2"/>
@@ -184,7 +184,7 @@
       <text x="28" y="43" fill="#E7EEF9">18 verified public datasets</text>
 
       <rect x="350" y="0" width="330" height="70" rx="24" fill="#101C30" stroke="#31476E"/>
-      <text x="378" y="43" fill="#E7EEF9">controlled robustness checks</text>
+      <text x="378" y="43" fill="#E7EEF9">hold-out ground truth</text>
 
       <rect x="720" y="0" width="300" height="70" rx="24" fill="#101C30" stroke="#31476E"/>
       <text x="748" y="43" fill="#E7EEF9">baseline comparisons</text>

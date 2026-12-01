@@ -1,61 +1,38 @@
-# Repository and EAAI Submission Checklist
+# Submission Checklist (VERDICT)
 
-Date: 2026-07-27
+Date: 2026-12-01
 
-## Main Repository Files
+## Manuscript
 
-- `paper/SmallDQ_Final_Manuscript.pdf` - formatted manuscript PDF.
-- `paper/SmallDQ_Manuscript.tex` - LaTeX manuscript source.
-- `paper/Highlights.txt` - five short manuscript highlights.
-- `figures/graphical_abstract_smalldq.png` - graphical abstract image.
-- `figures/` - manuscript figures and graphical abstract.
-- `src/` - core implementation and statistical extension code.
-- `experiments/` - experiment runners and baseline scripts.
-- `results/` - CSV and JSON result files referenced by the manuscript.
-- `docs/RESULTS_PROVENANCE.md` - script-to-result mapping.
-- `dataset_audit.json` and `dataset_provenance.json` - dataset verification metadata.
+- `paper/VERDICT_Manuscript.tex`, `paper/references.bib`, `paper/VERDICT_Manuscript.pdf`
+- `paper/Highlights.txt` (five highlights, each under 85 characters)
+- Elsevier `elsarticle` class, single-column preprint, prepared for Information Systems.
+- Abstract: 237 words. No long dashes anywhere in the text or bibliography.
+- Declarations included: CRediT, competing interests, funding, data and code
+  availability, generative-AI use.
 
-## Format and Metadata Checks
+## Figures (`figures/`)
 
-- Elsevier `elsarticle` class is used in the LaTeX source.
-- The LaTeX source is targeted to Engineering Applications of Artificial Intelligence.
-- The manuscript uses single-column preprint formatting.
-- Author and affiliation are present:
-  - Waqar Ali
-  - Department of Data Science, Faculty of Computing and Information Technology, University of the Punjab, Lahore, Pakistan
-  - `bsdsf23a027@pucit.edu.pk`
-- Phone number is not included.
-- The title page and abstract are separated in the formatted PDF.
-- The manuscript title is `Evidence-Bounded Data-Quality Rule Generation for Small Tabular Datasets`.
+- `fig1_architecture` (PDF, 900 dpi PNG, editable PPTX with caption in speaker notes)
+- `fig2_in_sample_illusion`, `fig3_holdout_main`, `fig4_holdout_by_dataset`,
+  `fig5_labelled_benchmark`, `fig6_supporting_analyses` (PDF + 900 dpi PNG)
+- Regenerate: `python paper_figures/make_figures.py figures/` and
+  `python paper_figures/architecture.py figures/`
 
-## Content Checks
+## Numbers and where they come from
 
-- SAPT result is reported as exact mismatch `0/228`.
-- Theorem 1's permutation-feasibility condition is foregrounded in the abstract.
-- SES boundedness, monotonicity, and consistency are foregrounded as novelty.
-- Power Monte Carlo audit reports non-perfect real cases first:
-  - 40 MC cases
-  - 10 non-perfect cases
-  - max error `0.0054`
-  - mean error `0.0005`
-- SES lower AUC versus raw confidence remains stated plainly.
-- SAPT smaller real-data saving remains stated plainly.
-- Grouped FDR improvement remains described as modest.
-- Cross-column discovery remains described as exploratory.
-- Novelty language is cautious and avoids absolute overclaiming.
-- No prior-submission wording is included in reviewer-facing repository files.
+| Claim | File | Script |
+|---|---|---|
+| Hold-out benchmark (Tables 2-3, Figs 2-4) | `results/holdout_runs.csv` | `experiments/population_holdout_benchmark.py` |
+| Labelled benchmark, both modes (Table 4, Fig 5) | `results/labelled_benchmark_certified.csv` | `experiments/labelled_benchmark_certified.py` |
+| GE, TANE-style, CORDS-style baselines | `results/great_expectations_baseline.csv`, `results/rule_type_breakdown.csv` | `experiments/experiment_runner.py` |
+| Statistical components (Table 5) | `results/real_data_extension_summary.json`, `results/extension_validation_*` | `experiments/real_data_extension_integration.py` |
+| LLM baseline (Table 6) | `results/llm_baseline.csv` | `experiments/experiment_runner.py` |
+| FD failure probe (Section 4) | regenerated to `/tmp/fd_probe2.csv` | `experiments/fd_failure_probe.py` |
 
-## Code and Data Checks
+## Before submitting
 
-- Test command: `python -m pytest`.
-- Latest test result: `17 passed`.
-- No API keys or credentials are stored in the repository.
-- Dataset audit and provenance files are included.
-- Result CSV/JSON files are included.
-- Public datasets included in `experiments/datasets/` remain subject to their original source licenses and terms.
-
-## Notes
-
-- The PDF is the authoritative formatted manuscript copy.
-- The repository supports reproducibility through code, datasets, provenance files, figures, and saved result tables.
-- Acceptance by any journal cannot be guaranteed; this checklist only records repository readiness and consistency.
+- Make sure no other manuscript with overlapping content (for example the
+  earlier SmallDQ manuscript) is under review elsewhere.
+- Make the repository public on acceptance, as stated in the availability
+  statement.

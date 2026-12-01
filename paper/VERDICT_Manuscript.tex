@@ -20,7 +20,7 @@
 %\linenumbers % uncomment for the review copy if the journal asks for line numbers
 
 \journal{Information Systems}
-\biboptions{numbers,sort&compress}
+\biboptions{numbers,sort}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
@@ -51,7 +51,7 @@
             country={Pakistan}}
 
 \begin{abstract}
-Profiling tools and large language models now propose data-quality rules automatically, but on small tables a rule can look perfect simply because too few rows were seen. We show that testing a data-derived rule on the rows that produced it is statistically invalid: for a min-max range rule the in-sample exact test certifies the rule from $n=59$ rows, yet the probability that it covers less than 95\% of future rows is still $0.199$ at that size and stays above 5\% until $n=93$. We present \verdict{} (Validated Evidence-bounded Rule Discovery In Compact Tables), a CPU-only system that certifies each candidate rule with a test matched to what the rule claims: a distribution-free order-statistic tolerance test for ranges, exact binomial tests for row predicates, a Fisher-$z$ test of the claimed strength for correlations, and permutation tests for dependencies, under Benjamini-Hochberg control. We also correct an earlier permutation-budget bound, proving the necessary condition $B\geq m/(s\alpha)-1$ for $s$ strong signals. On a new hold-out benchmark with objective ground truth, where rules mined from small samples of eight public datasets are checked on up to 20{,}000 unseen rows, \verdict{} cuts invalid accepted rules by 57\% relative to in-sample validation (false discovery proportion 4.5\% to 2.2\%) and the share of unseen rows falsely flagged from 4.6\% to 2.0\% (paired Wilcoxon $p<10^{-38}$), while retaining 99\% of valid rules once $n\geq 100$. Every accepted rule ships with its sample size, test, $q$-value and certified coverage.
+Profiling tools and large language models now propose data-quality rules automatically, but on small tables a rule can look perfect simply because too few rows were seen. We show that testing a data-derived rule on the rows that produced it is statistically invalid: for a min-max range rule the in-sample exact test certifies the rule from $n=59$ rows, yet the probability that it covers less than 95\% of future rows is still $0.199$ at that size and stays above 5\% until $n=93$. We present \verdict{} (Validated Evidence-bounded Rule Discovery In Compact Tables), a CPU-only system that certifies each candidate rule with a test matched to what the rule claims: a distribution-free order-statistic tolerance test for ranges, exact binomial tests for row predicates, a Fisher-$z$ test of the claimed strength for correlations, and a row-agreement test for functional dependencies, under Benjamini-Hochberg control. We also correct an earlier permutation-budget bound, proving the necessary condition $B\geq m/(s\alpha)-1$ for $s$ strong signals. On a new hold-out benchmark with objective ground truth, where rules mined from small samples of eight public datasets are checked on up to 20{,}000 unseen rows, \verdict{} cuts invalid accepted rules by 70\% relative to in-sample validation (false discovery proportion 4.5\% to 1.5\%) and the share of unseen rows falsely flagged from 4.6\% to 1.9\% (paired Wilcoxon $p<10^{-40}$); from $n=100$ rows it also finds more valid rules. Every accepted rule ships with its sample size, test, $q$-value and certified coverage.
 \end{abstract}
 
 \begin{highlights}
@@ -59,7 +59,7 @@ Profiling tools and large language models now propose data-quality rules automat
 \item Distribution-free tolerance tests certify range rules with exact error control.
 \item Claim-matched tests certify what each rule asserts, not mere association.
 \item Corrected permutation-budget bound for Benjamini-Hochberg with sparse signals.
-\item Hold-out benchmark on eight real datasets gives objective rule ground truth.
+\item On unseen rows of eight datasets, invalid accepted rules drop by 70\%.
 \end{highlights}
 
 \begin{keyword}
@@ -76,14 +76,14 @@ Validation rules are the first line of defence of any data pipeline. A rule such
 
 Automatic proposal raises a question that is easy to overlook: \emph{how much evidence does the sample actually provide for the rule?} On a table with 50\,000 rows the answer rarely matters. On a table with 50 rows, the situation of many clinical studies, laboratory logs, survey pilots and newly onboarded data sources, a rule can hold on every observed row simply because the rows that would violate it have not been seen yet. Such a rule is then deployed, and every legitimate future record outside the narrow observed range raises a false alarm.
 
-A natural remedy is to attach a hypothesis test to each candidate. Our earlier system, SmallDQ, did this: every candidate was tested with an exact binomial or permutation test and the family of tests was corrected with Benjamini-Hochberg (BH)~\cite{benjamini1995fdr}. This paper starts from a flaw in that design which, we believe, affects any validator that tests a data-derived rule on the data that produced it. A range rule built from the sample minimum and maximum is satisfied by 100\% of the sample \emph{by construction}. An exact test of ``satisfaction rate $>0.95$'' therefore returns $p=0.95^{n}$ regardless of the data, and certifies the rule as soon as $n\geq 59$. The rule's real reliability is its coverage of future rows, which is random; we prove that at $n=59$ the probability that it covers less than 95\% of future rows is $0.199$, four times the nominal level (\cref{prop:illusion}). The same mismatch appears for correlation rules, where a permutation test of independence is used to certify a claim about \emph{strength}.
+A natural remedy is to attach a hypothesis test to each candidate. Our earlier system, SmallDQ, did this: every candidate was tested with an exact binomial or permutation test and the family of tests was corrected with Benjamini-Hochberg (BH)~\cite{benjamini1995fdr}. This paper starts from a flaw in that design which, we believe, affects any validator that tests a data-derived rule on the data that produced it. A range rule built from the sample minimum and maximum is satisfied by 100\% of the sample \emph{by construction}. An exact test of ``satisfaction rate $>0.95$'' therefore returns $p=0.95^{n}$ regardless of the data, and certifies the rule as soon as $n\geq 59$. The rule's real reliability is its coverage of future rows, which is random; we prove that at $n=59$ the probability that it covers less than 95\% of future rows is $0.199$, four times the nominal level (\cref{prop:illusion}). The same mismatch appears for correlation rules, where a permutation test of independence is used to certify a claim about \emph{strength}, and for functional dependencies, whose apparent purity on a small sample comes mostly from left-hand values that occur only once.
 
-\paragraph{Approach} We present \verdict{} (\emph{Validated Evidence-bounded Rule Discovery In Compact Tables}), which replaces in-sample validation with \emph{claim-matched certification}: every candidate is tested against the hypothesis that the rule actually asserts, using a test whose error rate holds for rules that were selected from the same data. For range rules this is a distribution-free order-statistic tolerance test going back to Wilks~\cite{wilks1941tolerance}; for correlation rules it is a one-sided Fisher-$z$ test of $|\rho|>\rho_0$~\cite{fisher1915frequency}; row predicates keep the exact binomial test and dependencies keep permutation tests, and the whole family is corrected by BH. Rules that cannot yet be certified are not discarded silently: they are returned as \emph{advisory} rules with a certified coverage level $\gamma^{*}(n)$, so a user with 40 rows learns that the observed range will cover at least $\gamma^{*}(40)\approx 0.89$ of future rows with 95\% confidence, not that it is ``valid''.
+\paragraph{Approach} We present \verdict{} (\emph{Validated Evidence-bounded Rule Discovery In Compact Tables}), which replaces in-sample validation with \emph{claim-matched certification}: every candidate is tested against the hypothesis that the rule actually asserts, using a test whose error rate holds for rules that were selected from the same data. For range rules this is a distribution-free order-statistic tolerance test going back to Wilks~\cite{wilks1941tolerance}; for correlation rules it is a one-sided Fisher-$z$ test of $|\rho|>\rho_0$~\cite{fisher1915frequency}; for functional dependencies it is an exact binomial test that counts only rows able to contradict the dependency; row predicates keep the exact binomial test, and the whole family is corrected by BH. Rules that cannot yet be certified are not discarded silently: they are returned as \emph{advisory} rules with a certified coverage level $\gamma^{*}(n)$, so a user with 40 rows learns that the observed range will cover at least $\gamma^{*}(40)\approx 0.89$ of future rows with 95\% confidence, not that it is ``valid''.
 
 \paragraph{Contributions}
 \begin{enumerate}
 \item \textbf{A failure analysis of in-sample rule validation.} We prove that in-sample exact testing of min-max range rules is anti-conservative on small samples, with closed-form error $n\pi_0^{n-1}-(n-1)\pi_0^{n}$ (\cref{prop:illusion}), and confirm the effect on real data.
-\item \textbf{Claim-matched certification.} We give tests whose false-certification rate is controlled for data-derived rules, including the discrete case (\cref{thm:wilks}), and attach a certified coverage to each range rule (\cref{cor:coverage}).
+\item \textbf{Claim-matched certification.} We give a distribution-free tolerance test for range rules that is valid for data-derived ranges, including discrete data (\cref{thm:wilks}), a certified coverage for each range rule (\cref{cor:coverage}), and a row-agreement test for dependencies that ignores uninformative singleton groups (\cref{prop:fd}).
 \item \textbf{A corrected permutation-budget theorem.} We show that the bound $B\geq m/\alpha-1$ stated for BH in earlier work only holds when a single signal is present, and prove the general necessary condition $B\geq m/(s\alpha)-1$ (\cref{thm:budget}).
 \item \textbf{An objective hold-out benchmark.} Rules are mined from $n\in[20,500]$ sampled rows of eight public datasets and judged on up to 20\,000 unseen rows, removing the need for hand-written ground truth. We release it with the code.
 \item \textbf{A complete, CPU-only system} with sequential permutation testing, sample-size planning, imputation-aware confidence, executable outputs, and an evaluation on eighteen public datasets against heuristic profiling, Great Expectations, TANE- and CORDS-style miners and two LLMs.
@@ -112,7 +112,7 @@ A natural remedy is to attach a hypothesis test to each candidate. Our earlier s
 Let $D=(x_1,\dots,x_n)$ be the rows of a table, drawn exchangeably from an unknown population $P$ over $d$ columns. A \emph{rule} $r$ is either a \emph{row predicate} $r:\mathcal{X}\to\{0,1\}$ (range, not-null, type, pattern) or a \emph{dataset-level claim} about $P$ (a correlation of at least $\rho_0$, a functional dependency $A\to B$). A \emph{proposer} $\mathcal{G}$ maps $D$ to a candidate set $\mathcal{R}(D)=\{r_1,\dots,r_m\}$; it may be a profiler, a rule template or an LLM.
 
 \begin{definition}[Validity and certification]
-A row predicate $r$ is \emph{valid at level $\pi_0$} if its population satisfaction $\theta(r)=P(r(X)=1)$ exceeds $\pi_0$; a correlation rule with threshold $\rho_0$ is valid if the population correlation satisfies $|\rho|>\rho_0$. A \emph{certifier} returns the subset $\mathcal{A}\subseteq\mathcal{R}(D)$ it accepts. A \emph{false certification} is an accepted rule that is not valid; the \emph{false discovery proportion} is $\mathrm{FDP}=|\{r\in\mathcal{A}: r\text{ invalid}\}|/\max(|\mathcal{A}|,1)$.
+A row predicate $r$ is \emph{valid at level $\pi_0$} if its population satisfaction $\theta(r)=P(r(X)=1)$ exceeds $\pi_0$; a correlation rule with threshold $\rho_0$ is valid if the population correlation satisfies $|\rho|>\rho_0$; a functional dependency $A\to B$ is valid if at least 90\% of the $A$-values have a single $B$ value in the population. A \emph{certifier} returns the subset $\mathcal{A}\subseteq\mathcal{R}(D)$ it accepts. A \emph{false certification} is an accepted rule that is not valid; the \emph{false discovery proportion} is $\mathrm{FDP}=|\{r\in\mathcal{A}: r\text{ invalid}\}|/\max(|\mathcal{A}|,1)$.
 \end{definition}
 
 The difficulty is that $r$ depends on $D$. For a fixed predicate $r$, the exact binomial test of $H_0:\theta(r)\leq\pi_0$ on the $n$ rows is valid. For $r=r(D)$ chosen by looking at $D$, $\theta(r(D))$ is a random quantity and the same test can be far from valid, as the next section shows. Throughout we use $\pi_0=0.95$, $\alpha=0.05$ and $\rho_0=0.7$, the defaults of the system.
@@ -140,6 +140,8 @@ $U_i=F(X_i)$ are i.i.d.\ uniform, and $C_n=U_{(n)}-U_{(1)}$ is the range of $n$ 
 The in-sample $p$-value is therefore not a $p$-value for the rule's reliability: it is a deterministic function of $n$ that says nothing about how the observed range will behave on new rows. The error is largest exactly in the small-sample regime that motivates automatic validation (\cref{fig:illusion}a). The expected violation rate of $r_n$ on a fresh row is $E[1-C_n]=2/(n+1)$ (for exchangeable rows this holds without continuity), so a profile with $k$ range rules learnt from $n=50$ rows flags on the order of $2k/51$ of clean future rows; with $k=10$ columns that is up to 39\%.
 
 A similar mismatch affects correlation rules. A proposer emits ``$A$ and $B$ correlate'' when the sample satisfies $|r|\geq\rho_0$, and a permutation test then checks independence. Independence is rejected for any $\rho\neq 0$, so the test certifies the weaker statement ``$A$ and $B$ are associated'', not the claimed strength. With few rows, $|r|\geq 0.7$ is frequently observed when $|\rho|$ is well below 0.7.
+
+Functional dependencies suffer from a third form of the problem. A candidate $A\to B$ is proposed when more than 90\% of the $A$-groups in the sample have a single $B$ value. On a small sample most $A$-values occur once, and a group with one row is pure by definition. In a probe of the hold-out setting (four sample sizes, three seeds, 628 proposed dependencies), the dependencies that later failed had a median of only 3 repeated $A$-groups out of 15, against 6 out of 9 for those that held. A permutation test of independence does not correct this, because it again certifies association rather than determinism.
 
 %% ===================================================================
 \section{The \verdict{} system}
@@ -189,7 +191,20 @@ z=\big(\operatorname{artanh}|r|-\operatorname{artanh}\rho_0\big)\sqrt{n-3},\qqua
 \end{equation}
 which is asymptotically exact under bivariate normality~\cite{fisher1915frequency}. It certifies the claimed strength rather than mere dependence.
 
-\paragraph{Dependencies and other cross-column rules} Functional dependencies $A\to B$ are scored by the share of comparable row pairs in each $A$-group that agree on $B$, which ignores singleton groups, and tested by permuting $B$; ordered, temporal, sum and conditional rules use the corresponding permutation test. All permutation $p$-values use the add-one estimator $p=(1+\#\{s(D_\pi)\geq s(D)\})/(B+1)$, which is valid for a finite number of random permutations~\cite{phipson2010permutation}.
+\paragraph{Functional dependencies} Only rows that could contradict a dependency carry evidence for it. For a candidate $A\to B$, \verdict{} takes the rows of each $A$-group in table order; the first row fixes the group's $B$ value and every later row is a trial that succeeds if it repeats that value. Singleton groups contribute no trials. With $K$ successes in $N$ trials, the $p$-value is $p_{\mathrm{FD}}=P\big(\mathrm{Bin}(N,\pi_0)\geq K\big)$.
+
+\begin{proposition}[Validity of the row-agreement test]
+\label{prop:fd}
+Let the rows be exchangeable and let $q_a=\max_b P(B=b\mid A=a)$ be the largest $B$-share within group $a$. Under $H_0:q_a\leq\pi_0$ for every $a$, $K$ is stochastically no larger than $\mathrm{Bin}(N,\pi_0)$ given the group sizes, so $P(p_{\mathrm{FD}}\leq\alpha)\leq\alpha$ for a pre-specified pair $(A,B)$.
+\end{proposition}
+
+\begin{proof}
+Condition on the group sizes and on the first row of each group. The later rows of group $a$ are i.i.d.\ given $A=a$, so each matches the first value $b_1$ independently with probability $P(B=b_1\mid A=a)\leq q_a\leq\pi_0$. A sum of independent Bernoulli variables with success probabilities at most $\pi_0$ is stochastically dominated by $\mathrm{Bin}(N,\pi_0)$; removing the conditioning preserves the bound.
+\end{proof}
+
+Because the candidate pair is itself chosen from the data, the guarantee is approximate for proposed dependencies; the hold-out benchmark measures how well it holds in practice (\cref{sec:hold-results}).
+
+\paragraph{Other cross-column rules} Ordered, temporal, sum and conditional rules use permutation tests. All permutation $p$-values use the add-one estimator $p=(1+\#\{s(D_\pi)\geq s(D)\})/(B+1)$, which is valid for a finite number of random permutations~\cite{phipson2010permutation}.
 
 \subsection{Multiplicity control and the permutation budget}
 \label{sec:budget}
@@ -206,7 +221,7 @@ Let $m$ hypotheses be tested by BH at level $\alpha$, let every permutation-test
 BH rejects the $R$ smallest $p$-values, where $R=\max\{k:p_{(k)}\leq k\alpha/m\}$. Every rejected $p$-value is at most $p_{(R)}\leq R\alpha/m\leq\alpha$, hence $R\leq s$. If a permutation-tested hypothesis is rejected, its $p$-value $p_i\geq 1/(B+1)$ satisfies $p_i\leq p_{(R)}\leq R\alpha/m\leq s\alpha/m$. Rearranging $1/(B+1)\leq s\alpha/m$ gives the claim.
 \end{proof}
 
-\Cref{thm:budget} explains an observation that the single-signal bound cannot: in the eighteen real datasets the fixed budget $B=200$ was below $m/\alpha-1$ for every table, yet 27 permutation-tested rules were certified, because the exact tests of many single-column rules supply small $p$-values that raise $s$. \verdict{} sets $B=\max\{B_{\mathrm{req}},\lceil c\,(m/(\hat s\alpha)-1)\rceil\}$ with a safety factor $c=2$ and $\hat s=1$ by default, which is conservative.
+\Cref{thm:budget} explains an observation that the single-signal bound cannot: in the eighteen real datasets the fixed budget $B=200$ was below $m/\alpha-1$ for every table, yet BH certified 167 of the 228 permutation-tested cross-column candidates, because the exact tests of many single-column rules supply small $p$-values that raise $s$. Under the stricter per-test threshold $\alpha/m$, for which the single-signal bound does apply, only 27 passed. \verdict{} sets $B=\max\{B_{\mathrm{req}},\lceil c\,(m/(\hat s\alpha)-1)\rceil\}$ with a safety factor $c=2$ and $\hat s=1$ by default, which is conservative.
 
 \paragraph{Sequential permutation testing} To save work, \verdict{} can stop permutation tests early (SAPT). Permutations are drawn in batches of 20; after each batch a Clopper-Pearson interval~\cite{clopper1934} for the exceedance rate is compared with the threshold, and the test stops as soon as the interval lies entirely on one side of it.
 
@@ -215,7 +230,7 @@ BH rejects the $R$ smallest $p$-values, where $R=\max\{k:p_{(k)}\leq k\alpha/m\}
 Each rule is returned with its sample size, test, permutation budget, raw $p$-value, $q$-value, and, for ranges, the certified coverage $\gamma^{*}(n)$. When a rule depends on columns with more than 10\% missing values, its confidence $c=1-q$ is shrunk to $c\prod_{j}(1-m_j)^{\lambda}$, where $m_j$ is the missing rate and $\lambda\in\{0.80,0.85,0.90,0.95\}$ reflects the imputation method (mean, median, $k$NN, MICE). The SmallDQ Evidence Score $\mathrm{SES}=(1-q)\,\tfrac{n}{n+n_0}\prod_j(1-m_j)^{\lambda}$, which lies in $[0,1]$, increases with $n$ and decreases with missingness, is kept as a single sortable summary. A sample-size planner inverts the exact binomial power function to report how many rows a rule needs before it can be certified with a target power.
 
 \subsection{Outputs and complexity}
-Certified and advisory rules are written as a JSON specification, an executable Python validator and an HTML evidence report. Profiling costs $O(nd)$, pairwise candidate generation $O(nd^{2})$, exact and Fisher-$z$ tests $O(n)$ per rule and permutation tests $O(Bn)$ per cross-column rule; the tolerance and Fisher-$z$ tests remove permutations entirely for ranges and correlations. Memory is $O(nd+m)$. The system needs no GPU, network access or API key.
+Certified and advisory rules are written as a JSON specification, an executable Python validator and an HTML evidence report. Profiling costs $O(nd)$, pairwise candidate generation $O(nd^{2})$, the exact, Fisher-$z$ and row-agreement tests $O(n)$ per rule and permutation tests $O(Bn)$ per remaining cross-column rule; the tolerance, Fisher-$z$ and row-agreement tests remove permutations entirely for ranges, correlations and dependencies. Memory is $O(nd+m)$. The system needs no GPU, network access or API key.
 
 %% ===================================================================
 \section{Experimental setup}
@@ -277,7 +292,7 @@ Hand-written ground truth is the weakest part of most rule-discovery evaluations
 \label{fig:illusion}
 \end{figure}
 
-\Cref{fig:illusion}b confirms \cref{prop:illusion} on real data. Heuristic profiling, which accepts every observed range, produces ranges that fail on unseen rows in 49.8\% of cases at $n=20$, 32.7\% at $n=30$ and 15.8\% at $n=50$. The in-sample configuration declines to certify below $n=59$ but then certifies the same ranges: at $n=60$, 16.0\% of the ranges it certified were invalid. \verdict{} certifies no range below $n=93$ and, over all sizes, 21 of its 4\,535 certified ranges (0.46\%) were invalid, against 164 of 6\,971 (2.4\%) for the in-sample configuration and 1\,109 of 10\,296 (10.8\%) for heuristic profiling.
+\Cref{fig:illusion}b confirms \cref{prop:illusion} on real data. Heuristic profiling, which accepts every observed range, produces ranges that fail on unseen rows in 49.8\% of cases at $n=20$, 32.7\% at $n=30$ and 15.8\% at $n=50$. The in-sample configuration declines to certify below $n=59$ but then certifies the same ranges: at $n=60$, 16.0\% of the ranges it certified were invalid. \verdict{} certifies no range below $n=93$ and, over all sizes, 20 of its 4\,375 certified ranges (0.46\%) were invalid, against 164 of 6\,971 (2.4\%) for the in-sample configuration and 1\,109 of 10\,296 (10.8\%) for heuristic profiling.
 
 \begin{figure}[t]
 \centering
@@ -298,26 +313,26 @@ Method & Accepted & Invalid & FDP & Alarm & Valid \\
 \multicolumn{6}{l}{\emph{All sample sizes} ($20\leq n\leq 500$)} \\
 Heuristic profiling & 44\,523 & 2\,081 & 0.047 & 0.120 & 40.2 \\
 \verdict{}-IS (in-sample) & 38\,391 & 1\,721 & 0.045 & 0.046 & 34.7 \\
-\verdict{} (certified) & 33\,201 & \textbf{737} & \textbf{0.022} & \textbf{0.020} & 30.7 \\
+\verdict{} (certified) & 33\,747 & \textbf{509} & \textbf{0.015} & \textbf{0.019} & 31.5 \\
 \midrule
 \multicolumn{6}{l}{\emph{False-certification zone} ($59\leq n\leq 92$)} \\
 Heuristic profiling & 12\,123 & 413 & 0.034 & 0.112 & 40.7 \\
 \verdict{}-IS (in-sample) & 12\,765 & 842 & 0.066 & 0.093 & 41.4 \\
-\verdict{} (certified) & 8\,277 & \textbf{309} & 0.037 & \textbf{0.000} & 27.7 \\
+\verdict{} (certified) & 8\,298 & \textbf{219} & \textbf{0.026} & \textbf{0.000} & 28.1 \\
 \midrule
 \multicolumn{6}{l}{\emph{Certifiable sizes} ($n\geq 100$)} \\
-Heuristic profiling & 19\,960 & 182 & \textbf{0.009} & 0.047 & 41.2 \\
+Heuristic profiling & 19\,960 & \textbf{182} & \textbf{0.009} & 0.047 & 41.2 \\
 \verdict{}-IS (in-sample) & 24\,009 & 633 & 0.026 & 0.044 & 48.7 \\
-\verdict{} (certified) & 23\,487 & 365 & 0.016 & \textbf{0.043} & 48.2 \\
+\verdict{} (certified) & 24\,131 & 255 & 0.011 & \textbf{0.041} & \textbf{49.7} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Cref{fig:holdout} and \cref{tab:holdout} give the overall picture. Over all 1\,056 runs, \verdict{} accepted 737 invalid rules against 1\,721 for the in-sample configuration, a 57\% reduction, and halved the pooled false discovery proportion from 4.5\% to 2.2\%. The share of clean held-out rows that triggered a false alarm fell from 4.6\% to 2.0\%; heuristic profiling flagged 12.0\% on average, and 35.2\% of all unseen rows at $n=20$. The gain is concentrated where \cref{prop:illusion} predicts it: for $59\leq n\leq 92$ the in-sample configuration flagged 9.3\% of unseen rows and \verdict{} 0.04\%. Once ranges become certifiable ($n\geq 100$) the three methods converge on row rules, and \verdict{} keeps 48.2 of the 48.7 valid rules per run found by the in-sample configuration (99\%) while accepting 42\% fewer invalid ones. Heuristic profiling has the lowest FDP at large $n$ only because it proposes no cross-column rules; it also finds 15\% fewer valid rules.
+\Cref{fig:holdout} and \cref{tab:holdout} give the overall picture. Over all 1\,056 runs, \verdict{} accepted 509 invalid rules against 1\,721 for the in-sample configuration and 2\,081 for heuristic profiling, a reduction of 70\% and 76\%, and lowered the pooled false discovery proportion from 4.5\% and 4.7\% to 1.5\%. The share of held-out rows that triggered a false alarm fell from 4.6\% to 1.9\%; heuristic profiling flagged 12.0\% on average, and 35.2\% of all unseen rows at $n=20$. The gain on row rules is concentrated where \cref{prop:illusion} predicts it: for $59\leq n\leq 92$ the in-sample configuration flagged 9.3\% of unseen rows and \verdict{} 0.04\%. Certification does not trade usefulness for safety once evidence suffices: for $n\geq 100$ \verdict{} accepted 49.7 valid rules per run against 48.7 for the in-sample configuration and 41.2 for heuristic profiling, while accepting 60\% fewer invalid rules than the in-sample configuration. Heuristic profiling has a slightly lower false discovery proportion at these sizes (0.9\% against 1.1\%) only because it proposes no cross-column rules, and it finds 17\% fewer valid rules.
 
-Paired over identical samples, \verdict{} had a lower false discovery proportion than the in-sample configuration in 397 runs and a higher one in 69 (590 ties; one-sided Wilcoxon signed-rank $p=7.0\times 10^{-47}$), fewer invalid rules in 418 runs and more in 14 ($p=2.3\times 10^{-70}$), and a lower false-alarm rate in 225 runs and a higher one in none ($p=5.8\times 10^{-39}$).
+Paired over identical samples, \verdict{} had a lower false discovery proportion than the in-sample configuration in 514 runs and a higher one in 48 (494 ties; one-sided Wilcoxon signed-rank $p=3.9\times 10^{-60}$), fewer invalid rules in 458 runs and more in 30 ($p=6.9\times 10^{-65}$), and a lower false-alarm rate in 237 runs and a higher one in none ($p=6.2\times 10^{-41}$). Against heuristic profiling its false discovery proportion was lower in 449 runs and higher in 165 ($p=2.7\times 10^{-31}$).
 
-The cost of certification is visible in \cref{fig:holdout}c: between $n=75$ and $n=90$ \verdict{} returns about ten fewer certified rules per run, because the corresponding ranges are returned as advisory with a certified coverage of 0.94 to 0.95 instead of being certified at 0.95. This is the intended behaviour; the in-sample configuration certifies them at a false-alarm cost of about 9\% of future rows.
+The cost of certification is visible in \cref{fig:holdout}c: at $n=75$ and $n=90$ \verdict{} returns about nine fewer certified rules per run, because the corresponding ranges are returned as advisory with a certified coverage of 0.94 to 0.95 instead of being certified at 0.95. This is the intended behaviour; the in-sample configuration certifies them at a false-alarm cost of about 9\% of future rows.
 
 \begin{table}[t]
 \centering
@@ -330,19 +345,19 @@ The cost of certification is visible in \cref{fig:holdout}c: between $n=75$ and 
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
 Rule type & Acc. & Inv. & Acc. & Inv. & Acc. & Inv. \\
 \midrule
-Range & 10\,296 & 1\,109 & 6\,971 & 164 & 4\,535 & 21 \\
+Range & 10\,296 & 1\,109 & 6\,971 & 164 & 4\,375 & 20 \\
 Not-null & 16\,471 & 112 & 11\,111 & 0 & 10\,386 & 0 \\
 Type & 16\,632 & 0 & 11\,309 & 0 & 10\,584 & 0 \\
-Uniqueness & 1\,124 & 860 & 505 & 317 & 0 & 0 \\
-Correlation & - & - & 6\,200 & 581 & 5\,463 & 96 \\
-Functional dependency & - & - & 1\,940 & 659 & 1\,888 & 620 \\
 Pattern (regex) & - & - & 93 & 0 & 84 & 0 \\
+Uniqueness & 1\,124 & 860 & 505 & 317 & 0 & 0 \\
+Correlation & - & - & 6\,200 & 581 & 5\,455 & 94 \\
+Functional dependency & - & - & 1\,940 & 659 & 2\,602 & 395 \\
 Ordered / sum rules & - & - & 262 & 0 & 261 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Cref{tab:types} breaks the result down by rule type. Three mechanisms account for the improvement. First, the tolerance test removes 87\% of the invalid ranges certified in-sample. Second, uniqueness inferred from a sample is wrong most of the time: 77\% of the uniqueness rules accepted by heuristic profiling and 63\% of those certified in-sample did not hold on the remaining rows, and \verdict{} certified none of them. Third, the claim-matched Fisher-$z$ test reduced invalid correlation rules from 581 (9.4\% of certified correlations) to 96 (1.8\%) while keeping 88\% of the correlations. Functional dependencies are not improved: about a third of the dependencies certified by either configuration fail the 90\% purity criterion on unseen rows, because a permutation test of independence certifies association rather than near-determinism. This is the main remaining weakness and the natural target for a claim-matched dependency test.
+\Cref{tab:types} breaks the result down by rule type. Four mechanisms account for the improvement. First, the tolerance test removes 88\% of the invalid ranges certified in-sample. Second, uniqueness inferred from a sample is wrong most of the time: 77\% of the uniqueness rules accepted by heuristic profiling and 63\% of those certified in-sample did not hold on the remaining rows, and \verdict{} certified none of them. Third, the claim-matched Fisher-$z$ test reduced invalid correlation rules from 581 (9.4\% of certified correlations) to 94 (1.7\%) while keeping 88\% of the correlations. Fourth, the row-agreement test changed functional dependencies in both directions at once: \verdict{} certified more valid dependencies (2\,207 against 1\,281) and fewer invalid ones (395 against 659), lowering the invalid share from 34.0\% to 15.2\%. Dependencies remain the least reliable rule type, because the candidate pair is selected from the same rows and the 90\% purity criterion on 20\,000 unseen rows is strict.
 
 \begin{figure}[t]
 \centering
@@ -351,7 +366,7 @@ Ordered / sum rules & - & - & 262 & 0 & 261 & 0 \\
 \label{fig:bydataset}
 \end{figure}
 
-Per dataset (\cref{fig:bydataset}), \verdict{} has a false discovery proportion no higher than the in-sample configuration on all eight datasets and the lowest of the three methods on five; on Bank Marketing, Mushroom and Online Shoppers heuristic profiling is lower because the remaining errors of \verdict{} are functional dependencies, which heuristic profiling does not propose. \verdict{} has the lowest false-alarm rate on all seven datasets with numeric columns, by a factor of 5.3 to 7.1 relative to heuristic profiling.
+Per dataset (\cref{fig:bydataset}), \verdict{} has a lower false discovery proportion than the in-sample configuration on all eight datasets and the lowest of the three methods on seven. The exception is Mushroom, whose columns are all categorical: heuristic profiling proposes only not-null and type rules there, while the remaining errors of \verdict{} are functional dependencies. \verdict{} has the lowest false-alarm rate on all seven datasets with numeric columns, by a factor of 5.3 to 12 relative to heuristic profiling.
 
 
 \subsection{Labelled benchmark}
@@ -380,27 +395,27 @@ Great Expectations 1.19 & 0.970 & 0.620 & 0.755 & - & - & - \\
 TANE-style FD miner & - & - & - & 0.000 & 0.000 & 0.000 \\
 CORDS-style miner & - & - & - & 0.038 & 0.667 & 0.070 \\
 \verdict{}-IS (in-sample) & 0.753 & 0.911 & 0.817 & 0.085 & 0.667 & 0.149 \\
-\verdict{} (certified) & 0.761 & 0.909 & 0.822 & 0.085 & 0.667 & 0.149 \\
+\verdict{} (certified) & 0.754 & 0.909 & 0.818 & 0.085 & 0.667 & 0.149 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Cref{tab:labelled} and \cref{fig:labelled} report the twelve-dataset benchmark with author-specified rules. The in-sample configuration reproduces the SmallDQ numbers (precision 0.753, recall 0.911, F1 0.817), and certification raises precision to 0.761 and F1 to 0.822 at a recall cost of 0.002, mainly by rejecting correlation candidates whose sample strength does not support the claimed $|\rho|>0.7$. Heuristic profiling scores highest here because the labelled sets consist mostly of the single-column rules that it emits, all of which hold on the very data being labelled; this benchmark rewards reproducing the observed table rather than generalising beyond it, which is why we treat the hold-out benchmark as the primary evaluation. Great Expectations reaches precision 0.970 but recall 0.620 with profile-derived expectations. The dependency miners are scored only on cross-column rules, where every method is weak; cross-column discovery remains the least mature part of the system.
+\Cref{tab:labelled} and \cref{fig:labelled} report the twelve-dataset benchmark with author-specified rules. The in-sample configuration reproduces the SmallDQ numbers (precision 0.753, recall 0.911, F1 0.817), and certification gives precision 0.754, recall 0.909 and F1 0.818. On these full-size tables (median 730 rows) almost every candidate is supported by ample evidence, so the two configurations take nearly the same decisions; the benchmark cannot show the small-sample effect that certification targets. Heuristic profiling scores highest here because the labelled sets consist mostly of the single-column rules that it emits, all of which hold on the very data being labelled; this benchmark rewards reproducing the observed table rather than generalising beyond it, which is why we treat the hold-out benchmark as the primary evaluation. Great Expectations reaches precision 0.970 but recall 0.620 with profile-derived expectations. The dependency miners are scored only on cross-column rules, where every method is weak; cross-column discovery remains the least mature part of the system.
 
 \subsection{Statistical components}
 \label{sec:components}
 
 \begin{table}[t]
 \centering
-\caption{Statistical components, measured on the eighteen real datasets unless stated otherwise.}
+\caption{Statistical components (in-sample configuration, which uses permutation tests for all cross-column rules), measured on the eighteen real datasets unless stated otherwise.}
 \label{tab:components}
 \small
 \begin{tabular}{p{3.6cm}p{10.4cm}}
 \toprule
 Component & Result \\
 \midrule
-Permutation budget (\cref{thm:budget}) & 18 datasets with 19 to 223 candidates; fixed $B=200$ below the single-signal bound $m/\alpha-1$ in all 18 (largest bound 4\,459), yet 27 permutation-tested rules certified, as predicted by the $s$-dependent bound. \\
-SAPT & 228 cross-column candidates; 0/228 decisions differ from the fixed-budget test; mean budget 152.1 of 200 permutations (saving 0.2395). \\
+Permutation budget (\cref{thm:budget}) & 18 datasets (up to 1\,000 sampled rows) with 19 to 223 candidates; fixed $B=200$ below the single-signal bound $m/\alpha-1$ in all 18 (largest bound 4\,459), yet BH certified 167 of 228 permutation-tested candidates, as the $s$-dependent bound allows; 27 passed the per-test threshold $\alpha/m$. \\
+SAPT & 228 cross-column candidates under the threshold $\alpha/m$; 0/228 decisions differ from the fixed-budget test; mean budget 152.1 of 200 permutations (saving 0.2395). \\
 Sample-size planner & 1\,017 single-column rules; 997 have enough rows for 80\% and 90\% power; Monte Carlo check on 40 settings: maximum error 0.0054, mean 0.0005. \\
 Grouped FDR & Mean F1 0.8625 $\to$ 0.8632, precision 0.8073 $\to$ 0.8087. \\
 SES & Leave-one-seed-out AUC 0.9929 (s.d.\ 0.0151) on controlled rules vs 0.9964 for raw confidence; applied to 1\,166 accepted real rules. \\
@@ -419,7 +434,7 @@ Implementation check & Permutation $p$-values and BH match hand computation and 
 \label{fig:supporting}
 \end{figure}
 
-\Cref{fig:supporting} collects further checks. Lowering $\alpha$ to 0.01 raises precision from 0.756 to 0.889 at a recall cost of 0.014 (panel a), so $\alpha$ is a usable knob between exploratory profiling and production checks. Under 10\%, 30\% and 50\% injected missingness the statistical confidence of Iris rules stays near 0.96 to 0.98 while the imputation-aware confidence falls to 0.896, 0.606 and 0.439 (panel b). A budget of $B=30$ is too coarse to certify any constructed dependency, while $B=100$ suffices (panel c), as \cref{thm:budget} predicts for these candidate counts. On Forest CoverType the rejection rate falls from 0.118 to 0.012 as the evaluated sample grows from 10\,000 to 100\,000 rows (panel d): the gate relaxes when evidence becomes abundant. In a controlled sweep, all methods recover a deterministic dependency $A\to B$ from 20 rows, but no exact dependency is proposed once 5\% or 10\% of rows violate it; noisy dependencies require an approximate-dependency model, which we leave to future work.
+\Cref{fig:supporting} collects further checks. Lowering $\alpha$ to 0.01 raises precision from 0.756 to 0.889 at a recall cost of 0.014 (panel a), so $\alpha$ is a usable knob between exploratory profiling and production checks. Under 10\%, 30\% and 50\% injected missingness the statistical confidence of Iris rules stays near 0.96 to 0.98 while the imputation-aware confidence falls to 0.896, 0.606 and 0.439 (panel b). A budget of $B=30$ is too coarse to certify any constructed dependency, while $B=100$ suffices (panel c), as \cref{thm:budget} predicts for these candidate counts. On Forest CoverType the rejection rate falls from 0.118 to 0.012 as the evaluated sample grows from 10\,000 to 100\,000 rows (panel d): the gate relaxes when evidence becomes abundant. In a controlled sweep, the in-sample configuration and the TANE- and CORDS-style miners recover a deterministic dependency $A\to B$ from 20 rows (heuristic profiling proposes no dependencies), but no exact dependency is proposed once 5\% or 10\% of rows violate it; noisy dependencies require an approximate-dependency proposer, which we leave to future work.
 
 \subsection{Comparison with LLM rule generation}
 \label{sec:llm}
@@ -448,7 +463,7 @@ Dataset & Model & Precision & Recall & F1 & Cost (USD) & Latency (s) \\
 \Cref{tab:llm} reports two LLMs prompted with column names, types and a few rows. Mean F1 was 0.734 for GPT-4o-mini and 0.757 for Claude Sonnet 4.5, at a total cost of USD 0.093 and 79.7\,s of latency for the eight calls; the experiment is deliberately small and is not a reproduction of LLM-DQR. The LLMs propose plausible, semantically rich rules but attach no evidence to them, and their recall varies widely across datasets. Because \verdict{} accepts external candidates, the natural combination is an LLM as the proposer and \verdict{} as the certifier, which keeps semantic breadth while rejecting rules the data cannot support.
 
 \subsection{Runtime}
-\verdict{} ran on a CPU with no API cost. On the labelled benchmark every dataset, including Adult Census (32\,561 rows) and Digits (65 columns), finished in under 22\,s; certification was faster than in-sample validation because tolerance and Fisher-$z$ tests replace permutations for ranges and correlations. In the hold-out benchmark a certification run took 3.3\,s on average against 4.6\,s for in-sample validation, a 28\% saving.
+\verdict{} runs on a CPU with no API cost. Because the tolerance, Fisher-$z$ and row-agreement tests need no permutations, a certification run in the hold-out benchmark took 0.13\,s on average against 4.6\,s for in-sample validation with $B=200$. On the labelled benchmark ($B=30$) both configurations finished every full dataset, including Adult Census (32\,561 rows) and Digits (65 columns), in under 3.5\,s. The original end-to-end SmallDQ pipeline, which also writes reports and validators, took at most 43.6\,s (Digits).
 
 %% ===================================================================
 \section{Discussion}
@@ -456,17 +471,17 @@ Dataset & Model & Precision & Recall & F1 & Cost (USD) & Latency (s) \\
 
 \paragraph{What certification buys} The hold-out benchmark separates two properties that are easily confused: a rule that is true of the sample, and a rule that will hold on future data. Profiling tools optimise the first; deployment needs the second. \Cref{prop:illusion} shows that a statistical test does not automatically provide it: a test applied to a rule chosen from the same rows can be as optimistic as no test at all. Certification makes the error rate a property of the procedure again, at the price of declining to certify ranges from fewer than 93 rows. We think this price is the honest one: below that size the user receives the rule as advisory, with its certified coverage, and the planner states how many rows are needed.
 
-\paragraph{Practical guidance} For $n<93$, use the reported $\gamma^{*}(n)$ rather than a binary verdict, or widen ranges with domain knowledge. For cross-column evidence, raise $B$ so that $B\geq m/(s\alpha)-1$ holds for the expected number $s$ of strong signals. Treat noisy dependencies as soft dependencies. When more than 10\% of a column is missing, report the imputation-aware confidence.
+\paragraph{Practical guidance} For $n<93$, use the reported $\gamma^{*}(n)$ rather than a binary verdict, or widen ranges with domain knowledge. For permutation-tested rules, raise $B$ so that $B\geq m/(s\alpha)-1$ holds for the expected number $s$ of strong signals. Treat noisy dependencies as soft dependencies. When more than 10\% of a column is missing, report the imputation-aware confidence.
 
-\paragraph{Limitations} The guarantees assume exchangeable rows; ordered time series, clustered records and samples taken after filtering can violate this, and the reported metadata are meant to make that assumption visible rather than to remove it. The Fisher-$z$ test is asymptotic and assumes approximate bivariate normality. The hold-out benchmark judges rules by the remaining rows of the same dataset, which may themselves contain errors, so the false-alarm rate is an upper bound on the false alarms on clean data. Cross-column discovery is exploratory: dependency candidates are pairwise, noisy dependencies are not proposed, and the dependency baselines are re-implementations. The labelled benchmark relies on author-specified rules, which a two-annotator pilot (agreement on 45 of 50 rules, Cohen's $\kappa=0.734$) supports but does not replace. The LLM comparison covers four datasets.
+\paragraph{Limitations} The guarantees assume exchangeable rows; ordered time series, clustered records and samples taken after filtering can violate this, and the reported metadata are meant to make that assumption visible rather than to remove it. The Fisher-$z$ test is asymptotic and assumes approximate bivariate normality. The row-agreement test is exact for a pre-specified dependency but only approximate for a dependency proposed from the same rows, and 15\% of the dependencies it certified still failed on unseen rows. The hold-out benchmark judges rules by the remaining rows of the same dataset, which may themselves contain errors, so the false-alarm rate is an upper bound on the false alarms on clean data. Cross-column discovery remains the least mature part: dependency candidates are pairwise, noisy dependencies are not proposed, and the dependency baselines are re-implementations. The labelled benchmark relies on author-specified rules, which a two-annotator pilot (agreement on 45 of 50 rules, Cohen's $\kappa=0.734$) supports but does not replace. The LLM comparison covers four datasets.
 
-\paragraph{Future work} Natural extensions are tolerance certification for categorical domains and patterns, selection-aware tests for approximate dependencies, certification under temporal dependence via block permutations, and a full evaluation of LLM proposers followed by \verdict{} certification.
+\paragraph{Future work} Natural extensions are tolerance certification for categorical domains and patterns, sample splitting~\cite{cox1975datasplitting} to make dependency certification exact under selection, certification under temporal dependence via block permutations, and a full evaluation of LLM proposers followed by \verdict{} certification.
 
 %% ===================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 
-Automatic rule suggestion is only as trustworthy as the evidence behind each rule. We showed that testing a data-derived rule on the data that produced it gives a false sense of security on small tables, and we presented \verdict{}, which certifies each candidate with a test matched to its claim and reports the evidence with the rule. On 1\,056 hold-out runs per method over eight public datasets, certification cut invalid accepted rules by 57\% and false alarms on unseen rows by more than half relative to in-sample validation, and kept 99\% of the valid rules once a hundred rows were available. The system runs on ordinary hardware, needs no external service, and can sit behind any profiler or LLM that proposes rules.
+Automatic rule suggestion is only as trustworthy as the evidence behind each rule. We showed that testing a data-derived rule on the data that produced it gives a false sense of security on small tables, and we presented \verdict{}, which certifies each candidate with a test matched to its claim and reports the evidence with the rule. On 1\,056 hold-out runs per method over eight public datasets, certification cut invalid accepted rules by 70\% and false alarms on unseen rows by more than half relative to in-sample validation, and found more valid rules once a hundred rows were available. The system runs on ordinary hardware, needs no external service, and can sit behind any profiler or LLM that proposes rules.
 
 %% ===================================================================
 \section*{CRediT authorship contribution statement}

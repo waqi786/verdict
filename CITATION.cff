@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use SmallDQ, please cite the submitted manuscript or the final published paper when available."
-title: "Evidence-Bounded Data-Quality Rule Generation for Small Tabular Datasets"
+message: "If you use VERDICT (formerly SmallDQ), please cite the manuscript, or the published paper when available."
+title: "VERDICT: Distribution-Free Certification of Data-Quality Rules Mined from Small Tabular Samples"
 authors:
   - family-names: "Ali"
     given-names: "Waqar"
@@ -8,4 +8,3 @@ authors:
 year: 2026
 repository-code: "https://github.com/waqi786/SmallDQ"
 type: software
-

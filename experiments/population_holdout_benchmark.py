@@ -100,7 +100,7 @@ def score_method(method, accepted, hold):
 
 
 def run_one(args):
-    name, n, seed, n_perm = args
+    name, n, seed, n_perm, methods = args
     full = load(name)
     if n >= len(full) - 100:
         return []
@@ -112,18 +112,20 @@ def run_one(args):
     profile = profile_dataframe(sample)
     candidates = generate_rules(sample, profile)
     out = []
-    t0 = time.time()
-    heur = run_heuristic_baseline(sample)
-    t_h = time.time() - t0
-    t0 = time.time()
-    v1 = validate_all_rules(candidates, sample, n_permutations=n_perm, alpha=0.05)["accepted_rules"]
-    t_v1 = time.time() - t0
-    t0 = time.time()
-    vd = certify_rules(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"]
-    t_vd = time.time() - t0
-    for method, accepted, secs in [("Heuristic profiling", heur, t_h),
-                                   ("SmallDQ in-sample", v1, t_v1),
-                                   ("VERDICT", vd, t_vd)]:
+    runs = []
+    if "Heuristic profiling" in methods:
+        t0 = time.time()
+        heur = run_heuristic_baseline(sample)
+        runs.append(("Heuristic profiling", heur, time.time() - t0))
+    if "SmallDQ in-sample" in methods:
+        t0 = time.time()
+        v1 = validate_all_rules(candidates, sample, n_permutations=n_perm, alpha=0.05)["accepted_rules"]
+        runs.append(("SmallDQ in-sample", v1, time.time() - t0))
+    if "VERDICT" in methods:
+        t0 = time.time()
+        vd = certify_rules(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"]
+        runs.append(("VERDICT", vd, time.time() - t0))
+    for method, accepted, secs in runs:
         rows, alarm = score_method(method, accepted, hold)
         for family in ["all", "single", "cross"]:
             sel = [r for r in rows if family == "all" or r[1] == family]
@@ -153,9 +155,12 @@ def main():
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--datasets", nargs="*", default=DATASETS)
     parser.add_argument("--sizes", nargs="*", type=int, default=SAMPLE_SIZES)
+    parser.add_argument("--methods", nargs="*", default=["Heuristic profiling", "SmallDQ in-sample", "VERDICT"])
     parser.add_argument("--out", default=os.path.join(ROOT, "results", "holdout_runs.csv"))
+    parser.add_argument("--merge", action="store_true",
+                        help="replace only the listed methods' rows in an existing --out file")
     args = parser.parse_args()
-    jobs = [(d, n, s, args.perm) for d in args.datasets for n in args.sizes for s in range(args.seeds)]
+    jobs = [(d, n, s, args.perm, tuple(args.methods)) for d in args.datasets for n in args.sizes for s in range(args.seeds)]
     rows = []
     t0 = time.time()
     with Pool(args.workers) as pool:
@@ -163,7 +168,11 @@ def main():
             rows.extend(res)
             if (i + 1) % 50 == 0:
                 print(f"{i + 1}/{len(jobs)} jobs, {time.time() - t0:.0f}s", flush=True)
-    pd.DataFrame(rows).to_csv(args.out, index=False)
+    new = pd.DataFrame(rows)
+    if args.merge and os.path.exists(args.out):
+        old = pd.read_csv(args.out)
+        new = pd.concat([old[~old.method.isin(args.methods)], new], ignore_index=True)
+    new.to_csv(args.out, index=False)
     print("wrote", args.out, len(rows), "rows in", round(time.time() - t0), "s")
 
 

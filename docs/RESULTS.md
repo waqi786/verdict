@@ -1,8 +1,11 @@
-﻿# Result Files
+# Result Files
 
-The `results/` directory contains CSV outputs used to support the SmallDQ manuscript.
+The `results/` directory contains CSV outputs used to support the VERDICT manuscript (and the earlier SmallDQ manuscript).
 
 Important files include:
+
+- `holdout_runs.csv`: hold-out benchmark, 1,056 runs per method (main result)
+- `labelled_benchmark_certified.csv`: labelled benchmark in in-sample and certified modes
 
 - `precision_recall.csv`: dataset-level method comparison
 - `ablation.csv`: ablation study

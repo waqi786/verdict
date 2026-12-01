@@ -56,3 +56,21 @@ def test_certify_rejects_small_range_and_accepts_large():
     assert not certify_rules([rule(small)], small)["accepted_rules"]
     out = certify_rules([rule(large)], large)["accepted_rules"]
     assert out and out[0]["certified_coverage"] > 0.95
+
+
+def test_fd_agreement_ignores_singletons_and_certifies_repeated_groups():
+    from src.verdict import fd_agreement_pvalue
+    # every LHS value appears once: no evidence at all
+    singletons = pd.DataFrame({"a": range(100), "b": range(100)})
+    assert fd_agreement_pvalue(singletons, "a", "b")[0] == 1.0
+    # 5 LHS values, 40 rows each, exact dependency: strong evidence
+    a = np.repeat(np.arange(5), 40)
+    exact = pd.DataFrame({"a": a, "b": a * 10})
+    p, rate, trials = fd_agreement_pvalue(exact, "a", "b")
+    assert trials == 195 and rate == 1.0 and p < 1e-3
+    # 30% of rows disagree: not certified
+    rng = np.random.default_rng(0)
+    noisy = exact.copy()
+    flip = rng.random(len(noisy)) < 0.3
+    noisy.loc[flip, "b"] = -1
+    assert fd_agreement_pvalue(noisy, "a", "b")[0] > 0.05

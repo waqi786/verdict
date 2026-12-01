@@ -115,7 +115,7 @@ def fig_holdout(hold):
     d = per_run(hold, "all")
     fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.8))
     specs = [("fdp", "False discovery proportion\nof accepted rules", "(a) Rules that fail on unseen rows"),
-             ("alarm_rate", "Share of clean held-out rows\nflagged as errors", "(b) False alarms on future data"),
+             ("alarm_rate", "Share of held-out rows\nflagged as errors", "(b) False alarms on future data"),
              ("valid", "Valid rules accepted\n(per dataset and run)", "(c) Useful rules retained")]
     ticks = [20, 30, 50, 75, 100, 150, 200, 300, 500]
     for ax, (col, ylab, title) in zip(axes, specs):
@@ -155,7 +155,7 @@ def fig_dataset_bars(hold, n_sel):
     w = 0.26
     fig, axes = plt.subplots(2, 1, figsize=(10.2, 6.2), sharex=True)
     for ax, col, ylab, title in [(axes[0], "fdp", "False discovery proportion", "(a) Invalid share of all accepted rules (pooled)"),
-                                 (axes[1], "alarm", "Clean held-out rows flagged", "(b) False-alarm rate on unseen rows")]:
+                                 (axes[1], "alarm", "Held-out rows flagged", "(b) False-alarm rate on unseen rows")]:
         top = 0
         for i, (m, key, mk, ls) in enumerate(METHODS):
             vals = [float(g[(g.dataset == nm) & (g.method == m)][col].iloc[0]) if len(g[(g.dataset == nm) & (g.method == m)]) else 0 for nm in names]

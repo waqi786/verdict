@@ -1,4 +1,7 @@
-# Review Pass Notes
+# Review Pass Notes (SmallDQ version, July 2026)
+
+These notes describe the earlier SmallDQ manuscript. See `docs/SUBMISSION_CHECKLIST.md`
+for the current VERDICT manuscript.
 
 Date: 2026-07-24
 

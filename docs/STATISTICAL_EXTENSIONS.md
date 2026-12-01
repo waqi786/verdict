@@ -60,8 +60,18 @@ audit for the two values most likely to look suspicious in review:
 
 ## Manuscript Files
 
-- `paper/SmallDQ_Final_Manuscript.pdf`
-- `paper/SmallDQ_Manuscript.tex`
+- `paper/VERDICT_Manuscript.pdf` and `paper/VERDICT_Manuscript.tex` (current manuscript)
+- `paper/archive_smalldq/` (earlier SmallDQ manuscript, kept for reference)
 
-The manuscript uses Elsevier `elsarticle` formatting and is targeted to
-Engineering Applications of Artificial Intelligence.
+The manuscript uses Elsevier `elsarticle` formatting and is prepared for
+Information Systems (Elsevier).
+
+## Correction note
+
+The earlier SmallDQ manuscript stated the bound `B >= m/alpha - 1` as necessary
+for any Benjamini-Hochberg discovery. Because BH is a step-up procedure this is
+only true when a single p-value can be small. The corrected statement, proved in
+the VERDICT manuscript (Theorem 2), is `B >= m/(s alpha) - 1`, where `s` is the
+number of p-values at or below `alpha`. In the real-data audit, BH certified 167
+of 228 permutation-tested candidates at `B = 200`; 27 passed the stricter
+per-test threshold `alpha/m`.

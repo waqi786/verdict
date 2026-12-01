@@ -2,4 +2,4 @@
 - Distribution-free tolerance tests certify range rules with exact error control.
 - Claim-matched tests certify what each rule asserts, not mere association.
 - Corrected permutation-budget bound for Benjamini-Hochberg with sparse signals.
-- Hold-out benchmark on eight real datasets gives objective rule ground truth.
+- On unseen rows of eight datasets, invalid accepted rules drop by 70%.

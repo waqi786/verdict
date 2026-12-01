@@ -12,6 +12,7 @@ step with claim-matched, selection-aware evidence:
 * range rules  -> distribution-free order-statistic (Wilks) tolerance p-value
 * correlation  -> one-sided Fisher-z test of the claimed strength |rho| >= rho0
 * uniqueness   -> not certifiable from a sample unless the column is an identifier
+* dependencies -> exact binomial test of row-level agreement within repeated LHS groups
 * other rules  -> the original exact / permutation tests
 
 All p-values are then corrected with Benjamini-Hochberg, exactly as before.
@@ -21,7 +22,7 @@ import math
 
 import numpy as np
 from scipy.optimize import brentq
-from scipy.stats import norm
+from scipy.stats import binom, norm
 
 from src.statistical_validator import (
     benjamini_hochberg_adjust,
@@ -79,6 +80,32 @@ def fisher_z_strength_pvalue(r, n, rho0=0.7):
     return float(1.0 - norm.cdf(z))
 
 
+def fd_agreement_pvalue(df, lhs, rhs, agreement=0.95):
+    """Claim-matched test for a functional dependency lhs -> rhs.
+
+    Only rows that could contradict the dependency carry evidence. Within each
+    LHS group (rows in table order), the first row fixes the group's value and
+    every later row is a trial that succeeds when it repeats that value;
+    singleton groups contribute nothing. For exchangeable rows, the trials of a
+    group are independent given its first value, each with success probability
+    at most the group's largest RHS share. So if no group has an RHS value with
+    share above `agreement`, K is stochastically no larger than
+    Bin(N, agreement), and P(Bin(N, agreement) >= K) is a valid p-value.
+    Returns (p_value, agreement_rate, trials).
+    """
+    sub = df[[lhs, rhs]].dropna()
+    if sub.empty:
+        return 1.0, 0.0, 0
+    first = sub.groupby(lhs, sort=False)[rhs].transform("first")
+    position = sub.groupby(lhs, sort=False).cumcount()
+    later = position > 0
+    trials = int(later.sum())
+    if trials == 0:
+        return 1.0, 0.0, 0
+    agree = int((sub.loc[later, rhs] == first[later]).sum())
+    return float(binom.sf(agree - 1, trials, agreement)), agree / trials, trials
+
+
 def _test_rule(rule, df, n_permutations, null_rate, profile):
     rtype = rule.get("rule_type")
     extra = {}
@@ -113,9 +140,10 @@ def _test_rule(rule, df, n_permutations, null_rate, profile):
         p_value = fisher_z_strength_pvalue(observed, len(values), rho0)
         method = "fisher_z_claim_matched_strength_test"
     elif rtype == "functional_dependency":
-        p_value, observed, pairs = permutation_test_functional_dependency(rule, df, n_permutations=n_permutations)
-        method = "functional_dependency_pair_permutation_test"
-        extra["fd_comparable_pairs"] = int(pairs)
+        cols = rule["columns"]
+        p_value, observed, trials = fd_agreement_pvalue(df, cols[0], cols[-1], agreement=null_rate)
+        method = "fd_row_agreement_binomial_test"
+        extra["fd_agreement_trials"] = int(trials)
     else:
         p_value, observed = permutation_test_cross_column(rule, df, n_permutations=n_permutations)
         method = "cross_column_permutation_test"

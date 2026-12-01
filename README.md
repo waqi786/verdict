@@ -1,5 +1,5 @@
 ﻿<p align="center">
-  <img src="assets/smalldq_banner.svg" alt="VERDICT banner" width="100%">
+  <img src="assets/verdict_banner.svg" alt="VERDICT banner" width="100%">
 </p>
 
 # VERDICT
@@ -14,7 +14,7 @@ certified coverage of future rows.
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-22%20passed-2E7D32?style=flat-square">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-23%20passed-2E7D32?style=flat-square">
   <img alt="Datasets" src="https://img.shields.io/badge/datasets-18%20public-2E7D32?style=flat-square">
   <img alt="Hold-out runs" src="https://img.shields.io/badge/hold--out%20runs-1%2C056%20per%20method-1F5FBF?style=flat-square">
   <img alt="Hardware" src="https://img.shields.io/badge/hardware-CPU%20only-FF8A3D?style=flat-square">
@@ -37,7 +37,8 @@ VERDICT fixes this with **claim-matched certification**:
 | Range `[min, max]` | Wilks order-statistic tolerance test | P(coverage < 95%) <= alpha, distribution-free, also for discrete data |
 | Not-null, type, pattern | Exact one-sided binomial test | Satisfaction rate above pi0 |
 | Correlation `abs(r) >= 0.7` | One-sided Fisher-z test of the claimed strength | Strength, not mere association |
-| Functional dependency, order, sum | Permutation test (+ sequential early stopping) | Dependence beyond chance |
+| Functional dependency | Exact binomial test of row agreement in repeated groups | Singleton groups count for nothing; exact for a fixed pair |
+| Order, sum, conditional | Permutation test (+ sequential early stopping) | Dependence beyond chance |
 | Uniqueness | Certified only for identifier columns | Avoids certifying keys from samples |
 
 All p-values are corrected together with Benjamini-Hochberg. Rules that cannot
@@ -50,22 +51,23 @@ future rows with 95% confidence).
 Hold-out benchmark: rules are mined from n = 20 to 500 sampled rows of eight
 public datasets and judged on up to 20,000 unseen rows (1,056 runs per method).
 
-| Method | Invalid accepted rules | False discovery proportion | Unseen rows falsely flagged |
+| Method | Invalid accepted rules | False discovery proportion | Unseen rows flagged as errors |
 |---|---:|---:|---:|
 | Heuristic profiling (min-max, not-null, unique, type) | 2,081 | 4.7% | 12.0% |
 | In-sample validation (original SmallDQ) | 1,721 | 4.5% | 4.6% |
-| **VERDICT (certified)** | **737** | **2.2%** | **2.0%** |
+| **VERDICT (certified)** | **509** | **1.5%** | **1.9%** |
 
-* 57% fewer invalid rules than in-sample validation (paired Wilcoxon p = 2.3e-70).
-* Invalid correlation rules: 9.4% -> 1.8% thanks to the claim-matched Fisher-z test.
-* For 59 <= n <= 92, in-sample validation flags 9.3% of clean future rows; VERDICT flags 0.04%.
-* From n = 100 on, VERDICT keeps 99% of the valid rules found in-sample.
-* Known weakness: about one third of certified functional dependencies still fail
-  on unseen rows (for both modes); a claim-matched dependency test is future work.
+* 70% fewer invalid rules than in-sample validation (paired Wilcoxon p = 6.9e-65).
+* Invalid correlation rules: 9.4% -> 1.7% (claim-matched Fisher-z test).
+* Functional dependencies: more valid ones certified (2,207 vs 1,281) and fewer
+  invalid ones (395 vs 659) with the row-agreement test.
+* For 59 <= n <= 92, in-sample validation flags 9.3% of unseen rows; VERDICT 0.04%.
+* From n = 100 on, VERDICT finds more valid rules than in-sample validation
+  (49.7 vs 48.7 per run) and runs about 35 times faster (no permutations).
 
 On the twelve-dataset labelled benchmark the in-sample configuration
-reproduces the original SmallDQ numbers (F1 0.817) and certification raises F1
-to 0.822.
+reproduces the original SmallDQ numbers (F1 0.817); certification gives F1 0.818
+(on full-size tables both modes take nearly the same decisions).
 
 ## Theory in one place
 
@@ -74,6 +76,8 @@ to 0.822.
 * **Theorem 1 (tolerance certification).** The same bound holds for any
   distribution, so certifying only when it is <= alpha controls false
   certification. Minimum certifiable size at 95/95: n = 93.
+* **Proposition 2 (row-agreement test).** For a fixed dependency A -> B and
+  exchangeable rows, the binomial test of agreement within repeated A-groups is valid.
 * **Theorem 2 (permutation budget under BH).** If BH makes a
   permutation-tested discovery and s p-values are <= alpha, then
   B >= m/(s alpha) - 1. The earlier bound B >= m/alpha - 1 is the s = 1 case.
@@ -84,7 +88,7 @@ to 0.822.
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m pytest                   # 22 passed, 1 skipped
+python -m pytest                   # 23 passed, 1 skipped
 ```
 
 Certify the rules of your own table:
@@ -114,7 +118,7 @@ for rule in result["accepted_rules"]:
 | Statistical extensions (SAPT, SES, planner, grouped FDR) | `python experiments/real_data_extension_integration.py` | `results/real_extension*` |
 | All manuscript figures (PDF + 900 dpi PNG) | `python paper_figures/make_figures.py figures/` and `python paper_figures/architecture.py figures/` | `figures/` |
 
-The hold-out benchmark takes about 90 minutes on two CPU cores.
+The full hold-out benchmark takes about 90 minutes on two CPU cores (VERDICT alone: about 4 minutes).
 
 ## Repository structure
 
@@ -132,7 +136,7 @@ experiments/
 paper_figures/               # figure and architecture-diagram scripts
 results/                     # every number reported in the paper
 figures/                     # manuscript figures
-tests/                       # 22 regression tests
+tests/                       # 23 regression tests
 ```
 
 ## Code availability

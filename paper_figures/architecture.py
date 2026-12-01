@@ -36,7 +36,7 @@ SUB = [  # certification sub-tests inside the dashed container
     ("Range rules", "Wilks tolerance p-value"),
     ("Row predicates", "exact binomial vs π₀"),
     ("Correlations", "Fisher-z test of |ρ| > ρ₀"),
-    ("FD / other", "permutation test + SAPT"),
+    ("Dependencies", "row-agreement binomial test"),
 ]
 CERT = (4.3, 0.95, 2.85, 3.62)       # dashed container
 OUTC = (9.3, 0.95, 1.12, 3.62)       # outputs container
