@@ -82,19 +82,35 @@ mined from n = 100-500 rows and detect erroneous rows in the rest (120 runs per 
 | In-sample validation | 0.572 | 7.1% | 0.158 |
 | VERDICT | 0.499 | 4.3% | 0.063 |
 | VERDICT+D | 0.521 | 4.3% | 0.076 |
-| **VERDICT-G (graded certificates)** | **0.721** | 12.3% | **0.341** |
+| **VERDICT-G (graded certificates)** | **0.719** | 12.1% | **0.332** |
 
 Strict methods are close on natural errors. The graded mode, which returns each rule with
-the coverage the sample certifies (99.3% of 35,434 graded claims held on unseen rows), is
+the coverage the sample certifies (99.9% of 25,407 graded claims held on unseen rows), is
 the best detector (all paired p < 1e-8), at the price of more false alarms.
 
 ### Graded certificates for small samples (VERDICT-G)
 
-Below n = 93 a 95% claim is often impossible. `graded_certify` returns each single-column
-rule with its certified coverage (order-statistic bound for ranges, split certificate for
-domains, Clopper-Pearson bound for predicates; Proposition 4 in the paper). For n = 20-90:
-0.56% of its claims failed (heuristic profiling 7.4%), with the same detection F1 as
-heuristic profiling (0.509 vs 0.510) and the most valid rules per run (47.2).
+Below n = 93 a 95% claim is often impossible. `graded_certify` returns each domain,
+not-null, type, pattern and non-negativity rule with its certified coverage (split
+certificate for domains, Clopper-Pearson bound for predicates; Proposition 4 in the paper);
+uncertifiable ranges stay advisory (`graded_types=None` also grades them: VERDICT-G+R).
+For n = 20-90: 0.07% of its claims failed (Deequ 3.1%, heuristic profiling 7.4%), detection
+F1 0.599 (Deequ 0.606), 30% more valid rules than Deequ. Over all sizes it has the best
+detection F1 of all methods (0.648 vs Deequ 0.632).
+
+Naming in the result files: `VERDICT-GP` is the paper's VERDICT-G and `VERDICT-G` is the
+paper's VERDICT-G+R. Two further presets were run as a sensitivity check and are kept for
+transparency: `holdout_v2_graded_nonneg.csv` (adds non-negativity candidates; no change in
+detection) and `holdout_v2_graded90_nonneg.csv` (minimum claimed coverage 0.90).
+
+### Exact dependencies (VERDICT-X) and robustness to bad proposers
+
+* `fd_split_candidates` proposes dependencies on half of the sample and tests them on the
+  other half, so the row-agreement test is exact. Judged by the claim it certifies
+  (held-out agreement >= 0.95), 0.4% of certified dependencies fail (1.1% without splitting).
+* A synthetic proposer with 0-75% flawed proposals (overfit ranges, truncated domains, weak
+  correlations, spurious dependencies): the invalid share of proposals grows from 8% to 72%,
+  the invalid share of certified rules stays at 0.9-1.6% (`experiments/stress_proposer.py`).
 
 ### Free local LLM as proposer, VERDICT as certifier
 
@@ -167,7 +183,10 @@ for rule in result["accepted_rules"]:
 | LLM proposes, VERDICT certifies with a paid API (optional) | `python experiments/llm_propose_then_certify.py --provider openai` | `results/llm_certify_runs.csv` |
 | VERDICT+D on the hold-out benchmark | `python experiments/holdout_v2_verdict_domain.py` | `results/holdout_v2_verdict_domain.csv` |
 | Real-error benchmark (Raha) | `bash experiments/datasets/raha/download.sh`, `python experiments/real_error_benchmark.py`, `python experiments/analyze_real_errors.py` | `results/real_error_runs.csv` |
-| VERDICT-G (graded) on the hold-out benchmark | `python experiments/holdout_v2_graded.py` | `results/holdout_v2_graded.csv`, `results/graded_calibration.csv` |
+| VERDICT-G+R (graded ranges) on the hold-out benchmark | `python experiments/holdout_v2_graded.py` | `results/holdout_v2_graded.csv`, `results/graded_calibration.csv` |
+| VERDICT-G (graded, default) | `python experiments/holdout_v2_graded.py --no-graded-ranges --method "VERDICT-GP (graded, no graded ranges)" --out results/holdout_v2_graded_precise.csv --calib results/graded_calibration_precise.csv` | as named |
+| VERDICT-X (exact dependencies) | `python experiments/holdout_v2_verdict_domain.py --variant exactfd`, `python experiments/fd_claim_check.py` | `results/holdout_v2_exactfd.csv`, `results/fd_claim_check.csv` |
+| Stress test with flawed proposers | `python experiments/stress_proposer.py` | `results/stress_proposer_runs.csv` |
 | Monte Carlo check of split domain certification | `python experiments/domain_split_validity.py` | `results/domain_split_validity.csv` |
 | Labelled benchmark, in-sample vs certified | `python experiments/labelled_benchmark_certified.py` | `results/labelled_benchmark_certified.csv` |
 | Original SmallDQ experiments | `python experiments/experiment_runner.py` | `results/*.csv` |

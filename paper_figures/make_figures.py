@@ -369,8 +369,8 @@ def fig_llm(llm, hold):
 # ------------------------------------------------------------------ Fig 9
 def fig_graded(hold6, calib):
     """Graded certificates (VERDICT-G): calibration of claims and small-sample detection."""
-    meths = METHODS + [("VERDICT-G", "brown", "X", "-")]
-    lab = dict(LABEL, **{"VERDICT-G": "VERDICT-G (graded)"})
+    meths = METHODS + [("VERDICT-G+R", "purple", "P", ":"), ("VERDICT-G", "brown", "X", "-")]
+    lab = dict(LABEL, **{"VERDICT-G": "VERDICT-G (graded)", "VERDICT-G+R": "VERDICT-G+R (graded ranges)"})
     fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.0))
     # (a) single-column rules: share that fails its claim, by n
     d = hold6[hold6.family == "single"]
@@ -435,6 +435,53 @@ def fig_graded(hold6, calib):
     save(fig, "fig9_graded_certificates")
 
 
+# ------------------------------------------------------------------ Fig 10
+def fig_stress(d):
+    """VERDICT behind synthetic proposers with 0-75% flawed proposals."""
+    shares = sorted(d.flawed_share.unique())
+    fig, axes = plt.subplots(1, 2, figsize=(11.0, 3.9))
+    ax = axes[0]
+    g = d.groupby("flawed_share")[["proposed", "invalid_proposed", "accepted", "invalid_accepted"]].sum()
+    x = np.arange(len(shares))
+    a = 100 * g.invalid_proposed / g.proposed
+    b = 100 * g.invalid_accepted / g.accepted
+    b1 = ax.bar(x - 0.2, a, 0.38, color=C["heur"], edgecolor="black", linewidth=1.0, hatch="//", label="Accept every proposal")
+    b2 = ax.bar(x + 0.2, b, 0.38, color=C["ver"], edgecolor="black", linewidth=1.0, label="Certified by VERDICT")
+    for bars, vals in ((b1, a), (b2, b)):
+        for r, v in zip(bars, vals):
+            ax.text(r.get_x() + r.get_width() / 2, v + 1.5, f"{v:.1f}", ha="center", va="bottom", fontsize=8.5)
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"{int(100 * s_)}%" for s_ in shares])
+    ax.set_xlim(-0.6, len(shares) - 0.4)
+    ax.set_ylim(0, max(a) * 1.18)
+    ax.set_xlabel("Share of flawed proposals")
+    ax.set_ylabel("Invalid share of rules (%)")
+    ax.set_title("(a) Invalid rules, proposed vs certified")
+    ax.legend(loc="upper left", fontsize=9)
+    ax.grid(axis="x", visible=False)
+    frame(ax)
+    ax = axes[1]
+    cols = {0.0: ("ver", "o", "-"), 0.25: ("green", "s", "--"), 0.5: ("ins", "^", "-."), 0.75: ("heur", "D", ":")}
+    for sh in shares:
+        sub = d[d.flawed_share == sh].groupby("n")[["valid_accepted", "valid_proposed"]].sum()
+        v = 100 * sub.valid_accepted / sub.valid_proposed
+        key, mk, ls = cols[sh]
+        ax.plot(v.index, v.values, color=C[key], marker=mk, ms=6.5, lw=2.0, ls=ls, mec="black", mew=0.8,
+                label=f"{int(100 * sh)}% flawed")
+    ax.set_xscale("log")
+    ns = sorted(d.n.unique())
+    ax.set_xticks(ns); ax.set_xticklabels([str(n) for n in ns]); ax.minorticks_off()
+    ax.set_xlim(min(ns) * 0.85, max(ns) * 1.18)
+    ax.set_ylim(-4, 108)
+    ax.set_xlabel("Sample size n (log scale)")
+    ax.set_ylabel("Valid proposals certified (%)")
+    ax.set_title("(b) Valid proposals kept")
+    ax.legend(loc="lower right", fontsize=9)
+    frame(ax)
+    fig.tight_layout(w_pad=2.0)
+    save(fig, "fig10_stress_proposer")
+
+
 if __name__ == "__main__":
     hp = os.path.join(RES, "holdout_v2_runs.csv")
     if len(sys.argv) > 2:
@@ -449,8 +496,14 @@ if __name__ == "__main__":
         fig_dataset_bars(hold, sorted(hold.n.unique()))
         fig_error_detection(hold5, m5)
         gp, cp = os.path.join(RES, "holdout_v2_graded.csv"), os.path.join(RES, "graded_calibration.csv")
-        if os.path.exists(gp) and os.path.exists(cp):
-            fig_graded(pd.concat([hold5, pd.read_csv(gp)], ignore_index=True), pd.read_csv(cp))
+        pp, ppc = os.path.join(RES, "holdout_v2_graded_precise.csv"), os.path.join(RES, "graded_calibration_precise.csv")
+        if all(os.path.exists(x) for x in (gp, cp, pp, ppc)):
+            g_r = pd.read_csv(gp).assign(method="VERDICT-G+R")
+            g_p = pd.read_csv(pp).assign(method="VERDICT-G")
+            fig_graded(pd.concat([hold5, g_r, g_p], ignore_index=True), pd.read_csv(ppc))
+        sp = os.path.join(RES, "stress_proposer_runs.csv")
+        if os.path.exists(sp):
+            fig_stress(pd.read_csv(sp))
         lp = os.path.join(RES, "llm_local_runs.csv")
         if os.path.exists(lp):
             fig_llm(pd.read_csv(lp), hold)

@@ -18,9 +18,18 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 
 import experiments.population_holdout_benchmark_v2 as v2  # noqa: E402
-from src.verdict import certify_rules, domain_candidates  # noqa: E402
+from src.verdict import certify_rules, domain_candidates, fd_split_candidates  # noqa: E402
 
 METHOD = "VERDICT + domains"
+VARIANTS = {"domains": "VERDICT + domains", "exactfd": "VERDICT-X (exact dependencies)"}
+VARIANT = "domains"
+
+
+def build_candidates(sample, profile):
+    base = v2.generate_rules(sample, profile)
+    if VARIANT == "exactfd":
+        base = [r for r in base if r.get("rule_type") != "functional_dependency"] + fd_split_candidates(sample)
+    return base + domain_candidates(sample)
 
 
 def run_one(args):
@@ -36,7 +45,7 @@ def run_one(args):
     err_base = hold.iloc[:v2.ERROR_ROWS].reset_index(drop=True)
     corrupted, err_mask, err_types = v2.inject_errors(err_base, full, err_rng)
     profile = v2.profile_dataframe(sample)
-    candidates = v2.generate_rules(sample, profile) + domain_candidates(sample)
+    candidates = build_candidates(sample, profile)
     t0 = time.time()
     accepted = certify_rules(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"]
     secs = time.time() - t0
@@ -69,7 +78,7 @@ def run_one(args):
         sel = np.array([t == kind for t in err_types])
         rows_k = np.where(err_mask)[0][sel] if sel.any() else np.array([], dtype=int)
         by_type[f"recall_{kind}"] = float(det[rows_k].mean()) if len(rows_k) else np.nan
-    base = {"dataset": name, "n": n, "seed": seed, "method": METHOD, "seconds": secs,
+    base = {"dataset": name, "n": n, "seed": seed, "method": VARIANTS[VARIANT], "seconds": secs,
             "candidates": len(candidates), "alarm_rate": float(alarm.mean()),
             "det_precision": prec, "det_recall": rec, "det_f1": f1,
             "det_false_alarm": fp / max(int((~err_mask).sum()), 1), **by_type}
@@ -92,8 +101,14 @@ def main():
     p.add_argument("--seeds", type=int, default=12)
     p.add_argument("--perm", type=int, default=200)
     p.add_argument("--workers", type=int, default=1)
-    p.add_argument("--out", default=os.path.join(ROOT, "results", "holdout_v2_verdict_domain.csv"))
+    p.add_argument("--variant", choices=sorted(VARIANTS), default="domains")
+    p.add_argument("--out", default=None)
     a = p.parse_args()
+    global VARIANT
+    VARIANT = a.variant
+    if a.out is None:
+        a.out = os.path.join(ROOT, "results", "holdout_v2_verdict_domain.csv" if VARIANT == "domains"
+                             else f"holdout_v2_{VARIANT}.csv")
     jobs = [(d, n, s, a.perm) for d in v2.DATASETS for n in v2.SAMPLE_SIZES for s in range(a.seeds)]
     rows, t0 = [], time.time()
     with Pool(a.workers) as pool:

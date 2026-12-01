@@ -22,9 +22,12 @@ sys.path.insert(0, ROOT)
 
 import experiments.population_holdout_benchmark_v2 as v2  # noqa: E402
 from src.statistical_validator import evaluate_rule  # noqa: E402
-from src.verdict import GRADED_TYPES, domain_candidates, graded_certify  # noqa: E402
+from src.verdict import GRADED_TYPES, domain_candidates, graded_certify, nonnegativity_candidates  # noqa: E402
 
 METHOD = "VERDICT-G"
+MIN_COV = 0.75
+NONNEG = False
+NO_RANGES = False
 
 
 def satisfaction(rule, hold):
@@ -48,8 +51,11 @@ def run_one(args):
     corrupted, err_mask, err_types = v2.inject_errors(err_base, full, err_rng)
     profile = v2.profile_dataframe(sample)
     candidates = v2.generate_rules(sample, profile) + domain_candidates(sample)
+    if NONNEG:
+        candidates = candidates + nonnegativity_candidates(sample)
     t0 = time.time()
-    accepted = graded_certify(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"]
+    accepted = graded_certify(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05, min_coverage=MIN_COV,
+                              graded_types=(GRADED_TYPES - {"range"}) if NO_RANGES else None)["accepted_rules"]
     secs = time.time() - t0
     alarm = np.zeros(len(hold), dtype=bool)
     det = np.zeros(len(corrupted), dtype=bool)
@@ -113,8 +119,15 @@ def main():
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--out", default=os.path.join(ROOT, "results", "holdout_v2_graded.csv"))
     p.add_argument("--calib", default=os.path.join(ROOT, "results", "graded_calibration.csv"))
+    p.add_argument("--min-coverage", type=float, default=0.75)
+    p.add_argument("--nonneg", action="store_true")
+    p.add_argument("--no-graded-ranges", action="store_true")
+    p.add_argument("--method", default="VERDICT-G")
+    p.add_argument("--sizes", nargs="*", type=int, default=None)
     a = p.parse_args()
-    jobs = [(d, n, s, a.perm) for d in v2.DATASETS for n in v2.SAMPLE_SIZES for s in range(a.seeds)]
+    global MIN_COV, NONNEG, METHOD, NO_RANGES
+    MIN_COV, NONNEG, METHOD, NO_RANGES = a.min_coverage, a.nonneg, a.method, a.no_graded_ranges
+    jobs = [(d, n, s, a.perm) for d in v2.DATASETS for n in (a.sizes or v2.SAMPLE_SIZES) for s in range(a.seeds)]
     rows, calib, t0 = [], [], time.time()
     with Pool(a.workers) as pool:
         for i, (res, cal) in enumerate(pool.imap_unordered(run_one, jobs, chunksize=4)):

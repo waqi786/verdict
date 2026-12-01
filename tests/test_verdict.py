@@ -120,3 +120,18 @@ def test_graded_certificates():
         x = rng.uniform(size=30)
         fails += (x.max() - x.min()) < 0.851  # true coverage under U(0,1)
     assert fails / 2000 <= 0.065
+
+
+def test_split_fd_and_nonneg_candidates():
+    import numpy as np
+    import pandas as pd
+    from src.verdict import certify_rules, fd_split_candidates, nonnegativity_candidates
+    rng = np.random.default_rng(3)
+    a = rng.integers(0, 4, 400)
+    df = pd.DataFrame({"a": a, "b": a * 10, "c": rng.normal(size=400), "d": rng.uniform(0, 5, 400)})
+    cands = fd_split_candidates(df)
+    assert any(r["columns"] == ["a", "b"] for r in cands)
+    acc = certify_rules(cands, df)["accepted_rules"]
+    assert any(r["columns"] == ["a", "b"] and r["calibration_method"] == "split_fd_row_agreement_test" for r in acc)
+    cols = {r["column"] for r in nonnegativity_candidates(df)}
+    assert "d" in cols and "c" not in cols

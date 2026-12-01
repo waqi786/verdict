@@ -132,6 +132,27 @@ def split_domain_pvalue(series, null_rate=0.95, seed=0):
     return float(binom.sf(k - 1, len(part_b), null_rate)), k / len(part_b), int(len(part_b))
 
 
+def _split_index(n, frac, seed):
+    order = np.random.default_rng(seed).permutation(n)
+    cut = int(n * frac)
+    return order[:cut], order[cut:]
+
+
+def fd_split_candidates(df, frac=0.5, seed=1):
+    """Dependency candidates proposed from a random part A of the rows only.
+
+    They are tested on the complementary part B (split_fd_row_agreement_test), so the pair is
+    fixed before the test data are seen and Proposition 3 applies exactly, with no selection.
+    """
+    from src.rule_generator import generate_dependency_rules
+    part_a, _ = _split_index(len(df), frac, seed)
+    rules, _ = generate_dependency_rules(df.iloc[part_a].reset_index(drop=True), 0)
+    for i, r in enumerate(rules):
+        r["rule_id"] = f"verdict_split_fd_{i:03d}"
+        r["params"] = {"split_fd": True, "split_frac": frac, "split_seed": seed}
+    return rules
+
+
 def domain_candidates(df, max_distinct=120):
     """Data-derived domain candidates for categorical, boolean and integer columns."""
     rules = []
@@ -195,6 +216,12 @@ def _test_rule(rule, df, n_permutations, null_rate, profile):
         rho0 = float(rule.get("params", {}).get("min_correlation", 0.7))
         p_value = fisher_z_strength_pvalue(observed, len(values), rho0)
         method = "fisher_z_claim_matched_strength_test"
+    elif rtype == "functional_dependency" and rule.get("params", {}).get("split_fd"):
+        cols = rule["columns"]
+        _, part_b = _split_index(len(df), rule["params"]["split_frac"], rule["params"]["split_seed"])
+        p_value, observed, trials = fd_agreement_pvalue(df.iloc[part_b], cols[0], cols[-1], agreement=null_rate)
+        method = "split_fd_row_agreement_test"
+        extra["fd_agreement_trials"] = int(trials)
     elif rtype == "functional_dependency":
         cols = rule["columns"]
         p_value, observed, trials = fd_agreement_pvalue(df, cols[0], cols[-1], agreement=null_rate)
@@ -287,7 +314,7 @@ def graded_coverage(rule, df, alpha=0.05):
 
 
 def graded_certify(candidate_rules, df, profile=None, n_permutations=200, alpha=0.05, null_rate=0.95,
-                   min_coverage=0.75):
+                   min_coverage=0.75, graded_types=None):
     """VERDICT-G: certify at pi0 where possible, otherwise state the coverage the data support.
 
     Rules certified by certify_rules keep the claim null_rate. A single-column candidate that
@@ -303,8 +330,9 @@ def graded_certify(candidate_rules, df, profile=None, n_permutations=200, alpha=
         r["claimed_coverage"] = float(null_rate)
         r["certificate"] = "full"
         accepted.append(r)
+    types = GRADED_TYPES if graded_types is None else set(graded_types)
     for rule in res["rejected_rules"]:
-        if rule.get("rule_type") not in GRADED_TYPES:
+        if rule.get("rule_type") not in types:
             continue
         g = graded_coverage(rule, df, alpha=alpha)
         if g >= min_coverage:
@@ -315,3 +343,20 @@ def graded_certify(candidate_rules, df, profile=None, n_permutations=200, alpha=
             accepted.append(r)
     return {"accepted_rules": accepted, "rejected_rules": [r for r in res["rejected_rules"]
                                                           if r["rule_id"] not in {a["rule_id"] for a in accepted}]}
+
+
+def nonnegativity_candidates(df):
+    """One-sided candidates X >= 0 for numeric columns whose sample minimum is non-negative.
+
+    The coverage of a one-sided data-derived bound is Beta(n, 1), so the exact binomial test is
+    valid for it (Remark 1); such rules are certifiable at 0.95 from n = 59.
+    """
+    rules = []
+    for col in df.columns:
+        s = df[col]
+        if pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s):
+            clean = s.dropna()
+            if len(clean) and float(clean.min()) >= 0:
+                rules.append({"rule_id": f"verdict_nonneg_{col}", "rule_type": "positive", "column": col,
+                              "params": {"min": 0}, "rule_text": f"{col} is non-negative"})
+    return rules
