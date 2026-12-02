@@ -457,6 +457,10 @@ On the labelled benchmark (twelve small datasets with author-specified rules, su
 \section{Conclusion}
 Rules read off a small table describe that table. \verdict{} turns them into claims about future data with tests that remain valid although the rules were chosen by looking at the data: it removed most invalid rules on 14 datasets, certified thousands of domains without a failure, detected injected and real errors better than profiling, Deequ's suggestion rules and in-sample validation, stated honest coverage where 95\% could not be supported, refused to certify serially dependent windows that were too short, and kept the error rate of accepted rules near 1\% behind proposers of any quality. It runs on a CPU and can sit behind any profiler or LLM.
 
+\paragraph{Artifact availability} The source code of \verdict{}, all experiment scripts, benchmarks, ground-truth files, raw results, figure scripts and the extended version with full proofs are available at \url{https://github.com/waqi786/VERDICT}, with one command per experiment to reproduce every table and figure.
+
+\paragraph{Use of AI tools} The author used AI assistants (Claude, ChatGPT and DeepSeek) for brainstorming, for help with parts of the code and for improving the wording of the paper. The author reviewed, ran and checked all code, experiments and text, and takes full responsibility for the content. The LLMs evaluated in \cref{sec:llm} were used only as experimental subjects.
+
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 
