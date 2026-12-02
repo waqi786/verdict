@@ -135,3 +135,18 @@ def test_split_fd_and_nonneg_candidates():
     assert any(r["columns"] == ["a", "b"] and r["calibration_method"] == "split_fd_row_agreement_test" for r in acc)
     cols = {r["column"] for r in nonnegativity_candidates(df)}
     assert "d" in cols and "c" not in cols
+
+
+def test_dependent_thinning_refuses_strong_autocorrelation():
+    import numpy as np
+    import pandas as pd
+    from src.verdict import certify_dependent, dependence_block_length
+    rng = np.random.default_rng(5)
+    iid = pd.DataFrame({"x": rng.normal(size=400)})
+    assert dependence_block_length(iid)[0] <= 2
+    x = np.zeros(300)
+    for t in range(1, 300):
+        x[t] = 0.98 * x[t - 1] + rng.normal()
+    rule = {"rule_id": "r", "rule_type": "range", "column": "x", "params": {"min": float(x.min()), "max": float(x.max())}}
+    res = certify_dependent([rule], pd.DataFrame({"x": x}))
+    assert res["accepted_rules"] == []
