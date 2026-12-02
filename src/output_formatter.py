@@ -16,7 +16,7 @@ def clean_value(value):
 def generate_json_output(rules, output_path):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     payload = {
-        "project": "SmallDQ",
+        "project": "VERDICT",
         "rule_count": len(rules),
         "rules": rules
     }
@@ -105,7 +105,7 @@ def generate_html_report(rules, rejected_rules, output_path):
     html = f"""
 <html>
 <head>
-<title>SmallDQ Report</title>
+<title>VERDICT Report</title>
 <style>
 body {{ font-family: Arial, sans-serif; margin: 32px; color: #222; }}
 table {{ border-collapse: collapse; width: 100%; margin-bottom: 28px; }}
@@ -117,7 +117,7 @@ h1, h2 {{ color: #FF8C00; }}
 </style>
 </head>
 <body>
-<h1>SmallDQ Report</h1>
+<h1>VERDICT Report</h1>
 <div class="summary">
 <div class="box">Total rules<br><strong>{len(rules) + len(rejected_rules)}</strong></div>
 <div class="box">Accepted<br><strong>{len(rules)}</strong></div>

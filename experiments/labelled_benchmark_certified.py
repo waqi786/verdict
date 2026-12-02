@@ -2,7 +2,7 @@
 
 Uses exactly the same candidate generator, ground-truth files and rule-matching
 function as experiments/experiment_runner.py, so the in-sample rows reproduce the
-published SmallDQ-FDR numbers and the certified rows isolate the effect of the
+in-sample (VERDICT-IS) numbers and the certified rows isolate the effect of the
 VERDICT certification layer. Output: results/labelled_benchmark_certified.csv
 """
 

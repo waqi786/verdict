@@ -11,7 +11,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "results", "holdout_v2_runs.csv")
 d = pd.read_csv(path)
 a = d[d.family == "all"]
-M = ["Heuristic profiling", "Deequ-style suggestion", "SmallDQ in-sample", "VERDICT"]
+M = ["Heuristic profiling", "Deequ rules (port)", "VERDICT-IS", "VERDICT"]
 pd.set_option("display.width", 220)
 
 print("runs per method", a.groupby("method").size().to_dict(), "datasets", a.dataset.nunique())
@@ -36,7 +36,7 @@ print(t.to_string())
 
 print("\n== paired one-sided Wilcoxon: VERDICT better than X")
 p = a.pivot_table(index=["dataset", "n", "seed"], columns="method", values=["fdp", "alarm_rate", "invalid", "det_f1", "det_false_alarm"])
-for other in ["Heuristic profiling", "Deequ-style suggestion", "SmallDQ in-sample"]:
+for other in ["Heuristic profiling", "Deequ rules (port)", "VERDICT-IS"]:
     for col, better_low in [("invalid", True), ("fdp", True), ("alarm_rate", True), ("det_false_alarm", True), ("det_f1", False)]:
         x, y = p[col][other], p[col]["VERDICT"]
         if better_low:

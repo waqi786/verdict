@@ -2,7 +2,7 @@
 
 VERDICT = Validated Evidence-bounded Rule Discovery In Compact Tables.
 
-The original SmallDQ validator tests every data-derived rule on the same rows
+The in-sample validator (VERDICT-IS) tests every data-derived rule on the same rows
 that produced it. For range rules built from the sample minimum and maximum the
 in-sample satisfaction is always 1.0, so the exact binomial test certifies the
 rule as soon as pi0**n < alpha (n >= 59 for pi0 = 0.95), although the coverage

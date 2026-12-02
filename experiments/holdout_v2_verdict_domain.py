@@ -1,4 +1,4 @@
-"""Adds "VERDICT + domains" to the 14-dataset hold-out benchmark.
+"""Adds "VERDICT+D" to the 14-dataset hold-out benchmark.
 
 Same samples, held-out rows and injected errors as population_holdout_benchmark_v2.py;
 the only change is that VERDICT also receives data-derived domain candidates
@@ -20,8 +20,8 @@ sys.path.insert(0, ROOT)
 import experiments.population_holdout_benchmark_v2 as v2  # noqa: E402
 from src.verdict import certify_rules, domain_candidates, fd_split_candidates  # noqa: E402
 
-METHOD = "VERDICT + domains"
-VARIANTS = {"domains": "VERDICT + domains", "exactfd": "VERDICT-X (exact dependencies)"}
+METHOD = "VERDICT+D"
+VARIANTS = {"domains": "VERDICT+D", "exactfd": "VERDICT-X"}
 VARIANT = "domains"
 
 

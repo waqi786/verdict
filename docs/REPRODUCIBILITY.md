@@ -1,6 +1,6 @@
 ﻿# Reproducibility Guide
 
-This repository contains the code, public dataset metadata, result tables, and figures used to support the SmallDQ manuscript.
+This repository contains the code, public dataset metadata, result tables, and figures used to support the VERDICT manuscript.
 
 ## Environment
 

@@ -10,7 +10,7 @@
 
 \renewcommand\vldbdoi{XX.XX/XXX.XX}
 \renewcommand\vldbpages{XXX-XXX}
-\renewcommand\vldbavailabilityurl{https://github.com/waqi786/SmallDQ}
+\renewcommand\vldbavailabilityurl{https://github.com/waqi786/VERDICT}
 
 \usepackage{booktabs}
 \usepackage[capitalise,nameinlink]{cleveref}
@@ -246,7 +246,7 @@ Shuttle (Statlog) & 58{,}000 & 10 & PMLB \\
 
 \paragraph{Other workloads} Time-ordered data (Beijing hourly PM2.5 records~\cite{liang2015beijing} and simulated AR/MA series), a free local LLM (Qwen2.5-1.5B-Instruct~\cite{qwen2025qwen25} run with llama.cpp~\cite{llamacpp} on two CPU cores), a synthetic proposer of controlled quality, and twelve datasets with author-specified rules for a labelled benchmark (\cref{sec:more}).
 
-\paragraph{Baselines} \emph{Heuristic profiling} accepts observed ranges, domains and completeness rules as in common profilers. \emph{Deequ} is a port of the six rules of Deequ's default suggestion set (completeness, retained completeness, type, categorical range, fractional categorical range, non-negativity) written from its source code~\cite{deequ_source}. \emph{In-sample} (IS) applies binomial and permutation tests to the sample with BH, the procedure that \cref{prop:illusion} analyses. \verdict{} variants: strict \verdict{}+D (templates with certified domains; plain \verdict{} without domains), \verdict{}-X (split dependencies), \verdict{}-G (graded) and \verdict{}-T (thinned).
+\paragraph{Baselines} \emph{Heuristic profiling} accepts observed ranges, domains and completeness rules as in common profilers. \emph{Deequ} is a port of the six rules of Deequ's default suggestion set (completeness, retained completeness, type, categorical range, fractional categorical range, non-negativity) written from its source code~\cite{deequ_source}. \emph{\verdict{}-IS} (in-sample validation) applies binomial and permutation tests to the sample with BH, the procedure that \cref{prop:illusion} analyses. \verdict{} variants: strict \verdict{}+D (templates with certified domains; plain \verdict{} without domains), \verdict{}-X (split dependencies), \verdict{}-G (graded) and \verdict{}-T (thinned).
 
 \section{Results}
 \label{sec:results}
@@ -263,8 +263,8 @@ Shuttle (Statlog) & 58{,}000 & 10 & PMLB \\
 Method & Accepted & Invalid & FDP\,(\%) & Valid/run & F1 \\
 \midrule
 Heuristic profiling & 72{,}530 & 3{,}223 & 4.44 & 38.5 & 0.691 \\
-Deequ (port) & 56{,}558 & 1{,}434 & 2.54 & 31.0 & 0.663 \\
-In-sample (IS) & 62{,}494 & 2{,}578 & 4.13 & 44.8 & 0.675 \\
+Deequ rules (port) & 56{,}558 & 1{,}434 & 2.54 & 31.0 & 0.663 \\
+\verdict{}-IS & 62{,}494 & 2{,}578 & 4.13 & 44.8 & 0.675 \\
 \verdict{} & 52{,}291 & 590 & 1.13 & 44.7 & 0.704 \\
 \verdict{}+D & 56{,}163 & 562 & 1.00 & 49.5 & \textbf{0.733} \\
 \verdict{}-X & 53{,}550 & \textbf{428} & 0.80 & 48.9 & 0.728 \\
@@ -280,7 +280,7 @@ In-sample (IS) & 62{,}494 & 2{,}578 & 4.13 & 44.8 & 0.675 \\
 \label{fig:holdout}
 \end{figure*}
 
-\Cref{tab:holdout,fig:holdout} show that certification removes most invalid rules. \verdict{} accepted 77\% fewer invalid rules than in-sample validation (fewer in 1{,}062 runs and more in 51, paired Wilcoxon $p=6.3\times10^{-119}$) and 59\% fewer than the Deequ rules ($p=1.8\times10^{-54}$), and flagged 1.9\% of unseen rows against 4.6\% for IS; every \verdict{} variant has a pooled FDP between 0.7\% and 1.1\%. The gain is largest where \cref{prop:illusion} predicts: for $59\leq n\leq92$, IS accepts every observed range and 2.2\% of its rules fail, while \verdict{} certifies no range there. From $n=100$ \verdict{} keeps as many valid rules as IS (44.7 against 44.8 per run) at a third of its FDP.
+\Cref{tab:holdout,fig:holdout} show that certification removes most invalid rules. \verdict{} accepted 77\% fewer invalid rules than in-sample validation (fewer in 1{,}062 runs and more in 51, paired Wilcoxon $p=6.3\times10^{-119}$) and 59\% fewer than the Deequ rules ($p=1.8\times10^{-54}$), and flagged 1.9\% of unseen rows against 4.6\% for \verdict{}-IS; every \verdict{} variant has a pooled FDP between 0.7\% and 1.1\%. The gain is largest where \cref{prop:illusion} predicts: for $59\leq n\leq92$, \verdict{}-IS accepts every observed range and 2.2\% of its rules fail, while \verdict{} certifies no range there. From $n=100$ \verdict{} keeps as many valid rules as \verdict{}-IS (44.7 against 44.8 per run) at a third of its FDP.
 
 The improvement is consistent across populations (\cref{fig:perdataset}): \verdict{} has the lowest FDP of the four methods shown on 9 of the 14 datasets, and \verdict{}+D a lower FDP than in-sample validation on all 14 and than Deequ on 10. The level $\alpha$ behaves as intended: on a subset of 336 runs the pooled FDP of \verdict{}+D was 0.45\%, 0.74\%, 0.90\% and 1.67\% for $\alpha=0.01,0.05,0.10,0.20$, while valid rules per run rose from 29.8 to 46.3.
 
@@ -291,11 +291,11 @@ The improvement is consistent across populations (\cref{fig:perdataset}): \verdi
 \label{fig:perdataset}
 \end{figure*}
 
-Certified domains add value without adding risk: \verdict{}+D certified 4{,}097 domains, none of which failed on unseen rows, whereas 158 of the 7{,}657 categorical-range rules of Deequ failed; it raised the valid rules per run at $n\geq100$ to 49.5 (10\% more than IS, $p=4.2\times10^{-45}$). Dependencies, judged by the claim the row-agreement test certifies (held-out agreement $\geq0.95$), failed in 1.1\% of the 2{,}535 certified by \verdict{}+D and in 0.4\% of the 1{,}784 certified by the exact split version \verdict{}-X, and every certified dependency predicted the right-hand value of at least 95\% of unseen rows from the mapping learned on the sample. A stricter criterion, that 90\% of held-out groups be completely pure, fails 14\% of them, because one deviating row among 20{,}000 makes a group impure.
+Certified domains add value without adding risk: \verdict{}+D certified 4{,}097 domains, none of which failed on unseen rows, whereas 158 of the 7{,}657 categorical-range rules of Deequ failed; it raised the valid rules per run at $n\geq100$ to 49.5 (10\% more than \verdict{}-IS, $p=4.2\times10^{-45}$). Dependencies, judged by the claim the row-agreement test certifies (held-out agreement $\geq0.95$), failed in 1.1\% of the 2{,}535 certified by \verdict{}+D and in 0.4\% of the 1{,}784 certified by the exact split version \verdict{}-X, and every certified dependency predicted the right-hand value of at least 95\% of unseen rows from the mapping learned on the sample. A stricter criterion, that 90\% of held-out groups be completely pure, fails 14\% of them, because one deviating row among 20{,}000 makes a group impure.
 
 \subsection{Error detection and graded certificates}
 \label{sec:detection}
-From $n=100$, \verdict{}+D caught 80.4\% of corrupted rows, more than any other method, with F1 0.733 (higher than IS in 443 runs and lower in 28; higher than Deequ in 615 and lower in 165; one-sided $p<10^{-66}$). \begin{figure*}[t]
+From $n=100$, \verdict{}+D caught 80.4\% of corrupted rows, more than any other method, with F1 0.733 (higher than \verdict{}-IS in 443 runs and lower in 28; higher than Deequ in 615 and lower in 165; one-sided $p<10^{-66}$). \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig7_error_detection.pdf}
 \caption{Injected-error detection by sample size: (a) F1, (b) recall, (c) share of intact rows flagged; 95\% confidence intervals.}
@@ -315,7 +315,7 @@ Method & Miss. & Outl. & Unseen & Swap & Rec. & Intact & Prec. & F1 \\
 \midrule
 Heuristic & 0.737 & 0.766 & 0.678 & 0.697 & 0.736 & 0.044 & 0.706 & 0.691 \\
 Deequ & 0.525 & 0.519 & 0.537 & 0.520 & 0.525 & \textbf{0.006} & \textbf{0.931} & 0.663 \\
-IS & 0.765 & 0.792 & 0.723 & 0.731 & 0.765 & 0.078 & 0.665 & 0.675 \\
+\verdict{}-IS & 0.765 & 0.792 & 0.723 & 0.731 & 0.765 & 0.078 & 0.665 & 0.675 \\
 \verdict{} & 0.748 & 0.772 & 0.698 & 0.712 & 0.748 & 0.043 & 0.711 & 0.704 \\
 \verdict{}+D & 0.804 & 0.812 & 0.787 & 0.777 & 0.804 & 0.045 & 0.707 & \textbf{0.733} \\
 \verdict{}-X & 0.792 & 0.802 & 0.768 & 0.761 & 0.792 & 0.044 & 0.716 & 0.728 \\
@@ -350,7 +350,7 @@ The threshold $t$ trades recall against false alarms (\cref{fig:tradeoff}). At $
 \setlength{\tabcolsep}{8pt}
 \begin{tabular}{lcccccc}
 \toprule
- & Heur. & Deequ & IS & \verdict{} & \verdict{}+D & \verdict{}-G \\
+ & Heuristic & Deequ & \verdict{}-IS & \verdict{} & \verdict{}+D & \verdict{}-G \\
 \midrule
 Hospital & 0.373 & 0.852 & 0.533 & 0.594 & 0.764 & \textbf{0.856} \\
 Flights & 0.752 & \textbf{0.821} & 0.752 & 0.752 & 0.752 & 0.811 \\
@@ -366,7 +366,7 @@ Mean F1 (dirty mining) & 0.073 & 0.016 & 0.158 & 0.063 & 0.076 & \textbf{0.332} 
 \end{tabular}
 \end{table*}
 
-On natural errors (\cref{tab:real}) the strict methods are close (mean F1 0.49 to 0.57; \verdict{}+D against Deequ $p=0.20$), and which one wins depends on whether a dataset's errors violate domains (Hospital typos), formats (Movies) or dependencies (Tax). \verdict{}-G was the best detector: F1 0.719 with a trusted batch, higher than heuristic profiling (69 runs against 18, $p=2.4\times10^{-13}$), Deequ ($p=1.1\times10^{-11}$) and IS ($p=7.9\times10^{-9}$), and best or within 0.08 of the best on every table. Its default threshold flags 12.1\% of the clean rows; at $t=0.925$ it still reaches F1 0.592 with 6.5\% flagged, better than heuristic profiling and IS on both axes (\cref{fig:tradeoff}b). Only Deequ flags fewer clean rows (1.2\%), at the lowest F1. When rules are mined from the dirty table itself, strict rules absorb the errors and every strict method fails (F1 at most 0.16); graded rules claim only the coverage the dirty sample supports and still detect errors (F1 0.332).
+On natural errors (\cref{tab:real}) the strict methods are close (mean F1 0.49 to 0.57; \verdict{}+D against Deequ $p=0.20$), and which one wins depends on whether a dataset's errors violate domains (Hospital typos), formats (Movies) or dependencies (Tax). \verdict{}-G was the best detector: F1 0.719 with a trusted batch, higher than heuristic profiling (69 runs against 18, $p=2.4\times10^{-13}$), Deequ ($p=1.1\times10^{-11}$) and \verdict{}-IS ($p=7.9\times10^{-9}$), and best or within 0.08 of the best on every table. Its default threshold flags 12.1\% of the clean rows; at $t=0.925$ it still reaches F1 0.592 with 6.5\% flagged, better than heuristic profiling and \verdict{}-IS on both axes (\cref{fig:tradeoff}b). Only Deequ flags fewer clean rows (1.2\%), at the lowest F1. When rules are mined from the dirty table itself, strict rules absorb the errors and every strict method fails (F1 at most 0.16); graded rules claim only the coverage the dirty sample supports and still detect errors (F1 0.332).
 
 \subsection{Proposers: a free LLM and a stress test}
 \label{sec:llm}
@@ -403,7 +403,7 @@ Templ.\ + LLM + \verdict{} & 3{,}506 & 32 & 0.91 & 5.12 & \textbf{0.690} \\
 A free 1.5B-parameter LLM, prompted with a profile and 15 rows of each sample, proposed rules of which 15.7\% failed on unseen rows (\cref{tab:llm}); every uniqueness and correlation guess at $n=100$ was wrong. \verdict{} kept 860 of the 1{,}612 proposals and only 4 of the 253 invalid ones ($p=5.5\times10^{-6}$), and cut the share of intact rows flagged from 15.7\% to 1.7\% without lowering F1. To test proposers of any quality, a synthetic proposer mixed sound proposals with the typical mistakes of small samples and LLMs: central 5\%-95\% quantiles presented as 95\% ranges, ranges cut at the median, domains truncated to the most frequent values, correlations claimed at 0.7 for $0.4\leq|r|<0.7$, and arbitrary dependencies. As the invalid share of the proposals grew from 8.1\% to 72.4\%, the invalid share of certified rules stayed between 0.9\% and 1.6\%, and \verdict{} removed 92.0\% to 99.6\% of the invalid proposals (\cref{fig:stress}). A worse proposer costs power, not validity: with $n\geq200$ \verdict{} certified 85\% to 96\% of the valid proposals at every flaw level. Scripts that score responses from larger models (Qwen2.5 3B to 32B on a free GPU) with the same protocol are part of the artifact.
 
 \subsection{Time-ordered data}
-In 2{,}000-replication simulations of AR(1) series ($\phi$ up to 0.95) and a 5-dependent moving average, the i.i.d.\ range certificate was wrong in up to 88.5\% of samples, while \verdict{}-T issued a false certificate in at most 2.75\% of samples overall and 0.05\% for dependent series, at the price of needing about $93b$ rows. On the Beijing hourly PM2.5 records (43{,}824 rows), rules mined from 200 to 2{,}000 consecutive hours and judged on the next 2{,}000 hours failed at rates of 12.6\% (heuristic), 12.7\% (Deequ), 13.8\% (IS) and 17.8\% (\verdict{}+D with i.i.d.\ tests). \verdict{}-T estimated dependence lengths of 21 to 201 hours and certified nothing in 39 of 40 windows: the honest answer, since a few weeks of weather do not describe the next twelve.
+In 2{,}000-replication simulations of AR(1) series ($\phi$ up to 0.95) and a 5-dependent moving average, the i.i.d.\ range certificate was wrong in up to 88.5\% of samples, while \verdict{}-T issued a false certificate in at most 2.75\% of samples overall and 0.05\% for dependent series, at the price of needing about $93b$ rows. On the Beijing hourly PM2.5 records (43{,}824 rows), rules mined from 200 to 2{,}000 consecutive hours and judged on the next 2{,}000 hours failed at rates of 12.6\% (heuristic), 12.7\% (Deequ), 13.8\% (\verdict{}-IS) and 17.8\% (\verdict{}+D with i.i.d.\ tests). \verdict{}-T estimated dependence lengths of 21 to 201 hours and certified nothing in 39 of 40 windows: the honest answer, since a few weeks of weather do not describe the next twelve.
 
 \subsection{Validity under controlled distributions}
 \Cref{tab:montecarlo} collects the Monte Carlo checks, in which the true coverage of each certified rule is known exactly. In every setting the certificates of \verdict{} stay at or below the nominal 5\%, while the in-sample or i.i.d.\ alternative is wrong in up to all samples.
@@ -426,7 +426,7 @@ Range, i.i.d.\ (Prop.~2.1) & $\leq$5\% & 19.9\% & in-sample binomial \\
 
 \subsection{Further results}
 \label{sec:more}
-On the labelled benchmark (twelve small datasets with author-specified rules, supported by a two-annotator pilot with $\kappa=0.734$ on 50 rules), certification left rule recovery unchanged (F1 0.818 against 0.817 for IS) while replacing uninformative in-sample confidences by certified coverage. Sequential permutation testing saved 24\% of the permutations without changing any of 228 decisions, and the permutation $p$-values and BH adjustments match an independent implementation exactly. Prompted with column names, types and a few rows, GPT-4o-mini and Claude Sonnet 4.5 recovered the labelled rules of four datasets with mean F1 0.734 and 0.757 but attached no evidence to them, which motivates the proposer-certifier split of \cref{sec:llm}. Proofs, per-dataset results and all statistical analyses are in the extended version included in the artifact.
+On the labelled benchmark (twelve small datasets with author-specified rules, supported by a two-annotator pilot with $\kappa=0.734$ on 50 rules), certification left rule recovery unchanged (F1 0.818 against 0.817 for \verdict{}-IS) while replacing uninformative in-sample confidences by certified coverage. Sequential permutation testing saved 24\% of the permutations without changing any of 228 decisions, and the permutation $p$-values and BH adjustments match an independent implementation exactly. Prompted with column names, types and a few rows, GPT-4o-mini and Claude Sonnet 4.5 recovered the labelled rules of four datasets with mean F1 0.734 and 0.757 but attached no evidence to them, which motivates the proposer-certifier split of \cref{sec:llm}. Proofs, per-dataset results and all statistical analyses are in the extended version included in the artifact.
 
 \section{Discussion}
 \label{sec:discussion}

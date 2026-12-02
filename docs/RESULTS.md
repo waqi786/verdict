@@ -1,6 +1,6 @@
 # Result Files
 
-The `results/` directory contains CSV outputs used to support the VERDICT manuscript (and the earlier SmallDQ manuscript).
+The `results/` directory contains CSV outputs used to support the VERDICT manuscript (and the earlier VERDICT manuscript).
 
 Important files include:
 

@@ -40,7 +40,7 @@ ORIGINAL = ["adult_census", "bank_marketing", "california_housing", "bike_sharin
 NEW = ["diamonds", "nyc_taxis", "magic", "letter", "nursery", "shuttle"]
 DATASETS = ORIGINAL + NEW
 SAMPLE_SIZES = [20, 30, 50, 60, 75, 90, 100, 150, 200, 300, 500]
-METHODS = ["Heuristic profiling", "Deequ-style suggestion", "SmallDQ in-sample", "VERDICT"]
+METHODS = ["Heuristic profiling", "Deequ rules (port)", "VERDICT-IS", "VERDICT"]
 ROW_LEVEL = {"range", "not_null", "type", "positive", "regex", "domain"}
 SINGLE = ROW_LEVEL | {"unique", "completeness_at_least", "domain_fraction"}
 ERROR_ROWS, ERROR_RATE = 2000, 0.10
@@ -154,9 +154,9 @@ def run_one(args):
     candidates = generate_rules(sample, profile)
     runs = []
     t0 = time.time(); runs.append(("Heuristic profiling", run_heuristic_baseline(sample), time.time() - t0))
-    t0 = time.time(); runs.append(("Deequ-style suggestion", run_deequ_style_baseline(sample), time.time() - t0))
+    t0 = time.time(); runs.append(("Deequ rules (port)", run_deequ_style_baseline(sample), time.time() - t0))
     t0 = time.time()
-    runs.append(("SmallDQ in-sample", validate_all_rules(candidates, sample, n_permutations=n_perm, alpha=0.05)["accepted_rules"], time.time() - t0))
+    runs.append(("VERDICT-IS", validate_all_rules(candidates, sample, n_permutations=n_perm, alpha=0.05)["accepted_rules"], time.time() - t0))
     t0 = time.time()
     runs.append(("VERDICT", certify_rules(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"], time.time() - t0))
 

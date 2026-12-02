@@ -483,7 +483,7 @@ def write_summary_and_provenance(ses_cv, ses_real, sapt_summary, power_summary, 
         "outputs": summary["source_files"],
         "notes": [
             "SES is recalibrated on the existing controlled benchmark scenarios over the same 10 seeds used for repeated-seed robustness.",
-            "SES is also applied to accepted SmallDQ-FDR rules from all 18 real datasets using evaluated samples capped at 1000 rows.",
+            "SES is also applied to accepted VERDICT-IS rules from all 18 real datasets using evaluated samples capped at 1000 rows.",
             "SAPT audits every generated cross-column candidate over all 18 real datasets against a fixed 200-permutation reference under the same alpha/m threshold.",
             "Power recommendations are computed for generated single-column rules over all 18 real datasets using observed satisfaction rates as pi1.",
             "APB and Grouped FDR existing real-18-dataset outputs are not modified by this script.",

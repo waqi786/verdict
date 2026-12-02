@@ -1,7 +1,7 @@
 # Statistical Extension Notes
 
-This repository includes the extended evaluation of SmallDQ. The revision keeps
-the original SmallDQ pipeline intact and adds five traceable extensions focused
+This repository includes the extended evaluation of VERDICT. The revision keeps
+the original VERDICT pipeline intact and adds five traceable extensions focused
 on small-sample evidence, permutation feasibility, adaptive testing, and
 reproducibility.
 
@@ -12,7 +12,7 @@ reproducibility.
      FDR-aware cross-column testing.
    - Real-data audit: 18 datasets, maximum required budget `Bmin = 4459`.
 
-2. **SmallDQ Evidence Score (SES)**
+2. **VERDICT Evidence Score (SES)**
    - Combines q-value, sample size, and missingness into a conservative
      evidence score.
    - Controlled real-data calibration: 10 folds, SES AUC `0.9929`,
@@ -61,14 +61,14 @@ audit for the two values most likely to look suspicious in review:
 ## Manuscript Files
 
 - `paper/VERDICT_Manuscript.pdf` and `paper/VERDICT_Manuscript.tex` (current manuscript)
-- `paper/archive_smalldq/` (earlier SmallDQ manuscript, kept for reference)
+- `paper/archive_smalldq/` (earlier VERDICT manuscript, kept for reference)
 
 The manuscript uses Elsevier `elsarticle` formatting and is prepared for
 Information Systems (Elsevier).
 
 ## Correction note
 
-The earlier SmallDQ manuscript stated the bound `B >= m/alpha - 1` as necessary
+The earlier VERDICT manuscript stated the bound `B >= m/alpha - 1` as necessary
 for any Benjamini-Hochberg discovery. Because BH is a step-up procedure this is
 only true when a single p-value can be small. The corrected statement, proved in
 the VERDICT manuscript (Theorem 2), is `B >= m/(s alpha) - 1`, where `s` is the

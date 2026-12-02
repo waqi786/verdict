@@ -29,12 +29,12 @@ plt.rcParams.update({
     "legend.framealpha": 1.0, "savefig.bbox": "tight", "savefig.pad_inches": 0.06,
 })
 C = {"heur": "#B71C1C", "ins": "#D98000", "ver": "#1F5FBF", "green": "#1B8A3A", "purple": "#6A3D9A", "brown": "#8C564B"}
-METHODS = [("Heuristic profiling", "heur", "s", "-"), ("Deequ-style suggestion", "green", "D", "-."),
-           ("SmallDQ in-sample", "ins", "^", "--"), ("VERDICT", "ver", "o", "-")]
-METHODS5 = METHODS + [("VERDICT + domains", "purple", "P", ":")]
-LABEL = {"Heuristic profiling": "Heuristic profiling", "Deequ-style suggestion": "Deequ rules (port)",
-         "SmallDQ in-sample": "VERDICT-IS (in-sample)", "VERDICT": "VERDICT (certified)",
-         "VERDICT + domains": "VERDICT+D (with domains)"}
+METHODS = [("Heuristic profiling", "heur", "s", "-"), ("Deequ rules (port)", "green", "D", "-."),
+           ("VERDICT-IS", "ins", "^", "--"), ("VERDICT", "ver", "o", "-")]
+METHODS5 = METHODS + [("VERDICT+D", "purple", "P", ":")]
+LABEL = {"Heuristic profiling": "Heuristic profiling", "Deequ rules (port)": "Deequ rules (port)",
+         "VERDICT-IS": "VERDICT-IS (in-sample)", "VERDICT": "VERDICT (certified)",
+         "VERDICT+D": "VERDICT+D (with domains)"}
 PRETTY = {"adult_census": "Adult Census", "bank_marketing": "Bank Marketing", "california_housing": "California Housing",
           "bike_sharing_hour": "Bike Sharing", "online_shoppers": "Online Shoppers", "air_quality": "Air Quality",
           "mushroom": "Mushroom", "abalone": "Abalone", "diamonds": "Diamonds", "nyc_taxis": "NYC Taxis",
@@ -485,8 +485,8 @@ def fig_stress(d):
 # ------------------------------------------------------------------ Fig 11
 def fig_pareto(sweep, hold, real):
     """F1 against false alarms: the graded threshold traces a curve; baselines are points."""
-    pts = {"Heuristic profiling": ("heur", "s"), "Deequ-style suggestion": ("green", "D"),
-           "SmallDQ in-sample": ("ins", "^")}
+    pts = {"Heuristic profiling": ("heur", "s"), "Deequ rules (port)": ("green", "D"),
+           "VERDICT-IS": ("ins", "^")}
     fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.1))
     h = hold[(hold.family == "all") & (hold.n < 93)]
     r = real[real.n >= 100]

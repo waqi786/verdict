@@ -117,10 +117,10 @@ def run_one(args):
         t0 = time.time()
         heur = run_heuristic_baseline(sample)
         runs.append(("Heuristic profiling", heur, time.time() - t0))
-    if "SmallDQ in-sample" in methods:
+    if "VERDICT-IS" in methods:
         t0 = time.time()
         v1 = validate_all_rules(candidates, sample, n_permutations=n_perm, alpha=0.05)["accepted_rules"]
-        runs.append(("SmallDQ in-sample", v1, time.time() - t0))
+        runs.append(("VERDICT-IS", v1, time.time() - t0))
     if "VERDICT" in methods:
         t0 = time.time()
         vd = certify_rules(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"]
@@ -155,7 +155,7 @@ def main():
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--datasets", nargs="*", default=DATASETS)
     parser.add_argument("--sizes", nargs="*", type=int, default=SAMPLE_SIZES)
-    parser.add_argument("--methods", nargs="*", default=["Heuristic profiling", "SmallDQ in-sample", "VERDICT"])
+    parser.add_argument("--methods", nargs="*", default=["Heuristic profiling", "VERDICT-IS", "VERDICT"])
     parser.add_argument("--out", default=os.path.join(ROOT, "results", "holdout_runs.csv"))
     parser.add_argument("--merge", action="store_true",
                         help="replace only the listed methods' rows in an existing --out file")

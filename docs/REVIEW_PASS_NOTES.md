@@ -1,13 +1,13 @@
-# Review Pass Notes (SmallDQ version, July 2026)
+# Review Pass Notes (VERDICT version, July 2026)
 
-These notes describe the earlier SmallDQ manuscript. See `docs/SUBMISSION_CHECKLIST.md`
+These notes describe the earlier VERDICT manuscript. See `docs/SUBMISSION_CHECKLIST.md`
 for the current VERDICT manuscript.
 
 Date: 2026-07-24
 
 ## Scope
 
-This pass reviewed the SmallDQ repository, manuscript archive, statistical
+This pass reviewed the VERDICT repository, manuscript archive, statistical
 extension files, result tables, and supplementary-ready code package for
 consistency. Experimental results were kept tied to measured outputs and rerun
 scripts.
@@ -17,7 +17,7 @@ scripts.
 1. **Manuscript archive**
    - Current manuscript files are stored under `paper/`.
    - Stale manuscript artifacts and journal-version file names were removed.
-   - The manuscript title uses only the method name, SmallDQ.
+   - The manuscript title uses only the method name, VERDICT.
 
 2. **Statistical extension code**
    - Extension implementation is stored in `src/statistical_extensions.py`.

@@ -1,6 +1,6 @@
 # Dataset Notes
 
-SmallDQ uses verified public tabular datasets from scikit-learn, UCI Machine Learning Repository, and other public sources. Dataset names, expected shapes, and source links are recorded in:
+VERDICT uses verified public tabular datasets from scikit-learn, UCI Machine Learning Repository, and other public sources. Dataset names, expected shapes, and source links are recorded in:
 
 - `dataset_audit.json`
 - `dataset_provenance.json`

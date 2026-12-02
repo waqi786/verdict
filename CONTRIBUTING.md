@@ -1,6 +1,6 @@
 # Contributing
 
-SmallDQ is currently maintained as a manuscript-support repository. Until the paper review process is complete, development should stay focused on reproducibility, bug fixes, and documentation.
+VERDICT is currently maintained as a manuscript-support repository. Until the paper review process is complete, development should stay focused on reproducibility, bug fixes, and documentation.
 
 ## Local Checks
 

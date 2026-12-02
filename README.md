@@ -56,7 +56,7 @@ plus an injected-error test on 2,000 held-out rows per run.
 |---|---:|---:|---:|---:|
 | Heuristic profiling (min-max, not-null, unique, type) | 3,223 | 4.4% | 11.5% | 0.691 |
 | Deequ default suggestion rules (Python port) | 1,434 | 2.5% | 1.9% | 0.663 |
-| In-sample validation (original SmallDQ) | 2,578 | 4.1% | 4.6% | 0.675 |
+| VERDICT-IS (in-sample validation) | 2,578 | 4.1% | 4.6% | 0.675 |
 | VERDICT (certified) | 590 | 1.1% | 1.9% | 0.704 |
 | **VERDICT+D (with split-certified domains)** | **562** | **1.0%** | 2.1% | **0.733** |
 
@@ -148,7 +148,7 @@ including all 25 uniqueness and all 16 correlation guesses at n = 100. At this
 model size the LLM adds no detection power over the templates.
 
 On the twelve-dataset labelled benchmark the in-sample configuration
-reproduces the original SmallDQ numbers (F1 0.817); certification gives F1 0.818
+reaches F1 0.817; certification gives F1 0.818
 (on full-size tables both modes take nearly the same decisions).
 
 ## Theory in one place
@@ -202,12 +202,12 @@ for rule in result["accepted_rules"]:
 | VERDICT+D on the hold-out benchmark | `python experiments/holdout_v2_verdict_domain.py` | `results/holdout_v2_verdict_domain.csv` |
 | Real-error benchmark (Raha) | `bash experiments/datasets/raha/download.sh`, `python experiments/real_error_benchmark.py`, `python experiments/analyze_real_errors.py` | `results/real_error_runs.csv` |
 | VERDICT-G+R (graded ranges) on the hold-out benchmark | `python experiments/holdout_v2_graded.py` | `results/holdout_v2_graded.csv`, `results/graded_calibration.csv` |
-| VERDICT-G (graded, default) | `python experiments/holdout_v2_graded.py --no-graded-ranges --method "VERDICT-GP (graded, no graded ranges)" --out results/holdout_v2_graded_precise.csv --calib results/graded_calibration_precise.csv` | as named |
-| VERDICT-X (exact dependencies) | `python experiments/holdout_v2_verdict_domain.py --variant exactfd`, `python experiments/fd_claim_check.py` | `results/holdout_v2_exactfd.csv`, `results/fd_claim_check.csv` |
+| VERDICT-G (graded, default) | `python experiments/holdout_v2_graded.py --no-graded-ranges --method "VERDICT-G" --out results/holdout_v2_graded_precise.csv --calib results/graded_calibration_precise.csv` | as named |
+| VERDICT-X | `python experiments/holdout_v2_verdict_domain.py --variant exactfd`, `python experiments/fd_claim_check.py` | `results/holdout_v2_exactfd.csv`, `results/fd_claim_check.csv` |
 | Stress test with flawed proposers | `python experiments/stress_proposer.py` | `results/stress_proposer_runs.csv` |
 | Monte Carlo check of split domain certification | `python experiments/domain_split_validity.py` | `results/domain_split_validity.csv` |
 | Labelled benchmark, in-sample vs certified | `python experiments/labelled_benchmark_certified.py` | `results/labelled_benchmark_certified.csv` |
-| Original SmallDQ experiments | `python experiments/experiment_runner.py` | `results/*.csv` |
+| Labelled-benchmark experiments (in-sample pipeline) | `python experiments/experiment_runner.py` | `results/*.csv` |
 | Statistical extensions (SAPT, SES, planner, grouped FDR) | `python experiments/real_data_extension_integration.py` | `results/real_extension*` |
 | All manuscript figures (PDF + 900 dpi PNG) | `python paper_figures/make_figures.py figures/` and `python paper_figures/architecture.py figures/` | `figures/` |
 

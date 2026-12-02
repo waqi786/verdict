@@ -48,10 +48,10 @@ def main():
             dep = certify_dependent(cands, sample)
             methods = {
                 "Heuristic profiling": run_heuristic_baseline(sample),
-                "Deequ-style suggestion": run_deequ_style_baseline(sample),
-                "SmallDQ in-sample": validate_all_rules(generate_rules(sample, profile), sample, n_permutations=200)["accepted_rules"],
+                "Deequ rules (port)": run_deequ_style_baseline(sample),
+                "VERDICT-IS": validate_all_rules(generate_rules(sample, profile), sample, n_permutations=200)["accepted_rules"],
                 "VERDICT+D (i.i.d. tests)": certify_rules(cands, sample, profile)["accepted_rules"],
-                "VERDICT-T (thinned)": dep["accepted_rules"],
+                "VERDICT-T": dep["accepted_rules"],
             }
             for m, acc in methods.items():
                 valid = []

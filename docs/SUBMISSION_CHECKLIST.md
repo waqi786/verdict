@@ -34,6 +34,6 @@ Date: 2026-12-01
 ## Before submitting
 
 - Make sure no other manuscript with overlapping content (for example the
-  earlier SmallDQ manuscript) is under review elsewhere.
+  earlier VERDICT manuscript) is under review elsewhere.
 - Make the repository public on acceptance, as stated in the availability
   statement.

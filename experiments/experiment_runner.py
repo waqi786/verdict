@@ -125,7 +125,7 @@ def experiment_precision_recall(datasets, output_dir):
         tane_rules = run_tane_baseline(df)
         cords_rules = run_cords_baseline(df)
         methods = [
-            ("SmallDQ-FDR", small_rules, "single-column + cross-column + semantic + imputation-aware + BH-FDR", "CPU", "0.0", "seconds"),
+            ("VERDICT-IS", small_rules, "single-column + cross-column + semantic + imputation-aware + BH-FDR", "CPU", "0.0", "seconds"),
             ("Heuristic Baseline", heuristic_rules, "single-column only", "CPU", "0.0", "seconds"),
             ("TANE Exact FD Baseline", tane_rules, "functional dependencies only; local levelwise implementation", "CPU", "0.0", "seconds"),
             ("CORDS-Style Baseline", cords_rules, "sampled chi-square correlations + soft FDs", "CPU", "0.0", "seconds")
@@ -159,7 +159,7 @@ def experiment_rule_type_breakdown(datasets, output_dir):
         truth = load_ground_truth(name)
         small_rules, rejected, candidates = run_small_dq(df, n_permutations=30, alpha=0.05)
         methods = [
-            ("SmallDQ-FDR", small_rules),
+            ("VERDICT-IS", small_rules),
             ("Heuristic Baseline", run_heuristic_baseline(df)),
             ("TANE Exact FD Baseline", run_tane_baseline(df)),
             ("CORDS-Style Baseline", run_cords_baseline(df)),
@@ -250,7 +250,7 @@ def experiment_latency(datasets, output_dir):
         start = time.time()
         cords_rules = run_cords_baseline(df)
         cords_time = time.time() - start
-        rows.append({"dataset": name, "method": "SmallDQ-FDR", "runtime_seconds": small_time, "cost": "0.0", "hardware": "CPU", "coverage": "single-column + cross-column + semantic + imputation-aware + BH-FDR"})
+        rows.append({"dataset": name, "method": "VERDICT-IS", "runtime_seconds": small_time, "cost": "0.0", "hardware": "CPU", "coverage": "single-column + cross-column + semantic + imputation-aware + BH-FDR"})
         rows.append({"dataset": name, "method": "Heuristic Baseline", "runtime_seconds": heuristic_time, "cost": "0.0", "hardware": "CPU", "coverage": "single-column only"})
         rows.append({"dataset": name, "method": "FD Discovery Baseline", "runtime_seconds": fd_time, "cost": "0.0", "hardware": "CPU", "coverage": "functional dependencies only"})
         rows.append({"dataset": name, "method": "TANE Exact FD Baseline", "runtime_seconds": tane_time, "cost": "0.0", "hardware": "CPU", "coverage": "functional dependencies only; local levelwise implementation"})
@@ -400,7 +400,7 @@ def experiment_synthetic_fd_sweep(output_dir):
     for sample_size in [20, 30, 50, 100, 200, 500]:
         df = make_synthetic_fd_dataset(sample_size, random_state=1000 + sample_size)
         methods = {
-            "SmallDQ-FDR": run_small_dq(df, n_permutations=200, alpha=0.05)[0],
+            "VERDICT-IS": run_small_dq(df, n_permutations=200, alpha=0.05)[0],
             "TANE Exact FD Baseline": run_tane_baseline(df),
             "CORDS-Style Baseline": run_cords_baseline(df),
             "Heuristic Baseline": run_heuristic_baseline(df),

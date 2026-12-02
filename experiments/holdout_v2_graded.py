@@ -24,7 +24,7 @@ import experiments.population_holdout_benchmark_v2 as v2  # noqa: E402
 from src.statistical_validator import evaluate_rule  # noqa: E402
 from src.verdict import GRADED_TYPES, domain_candidates, graded_certify, nonnegativity_candidates  # noqa: E402
 
-METHOD = "VERDICT-G"
+METHOD = "VERDICT-G+R"
 MIN_COV = 0.75
 NONNEG = False
 NO_RANGES = False
@@ -122,7 +122,7 @@ def main():
     p.add_argument("--min-coverage", type=float, default=0.75)
     p.add_argument("--nonneg", action="store_true")
     p.add_argument("--no-graded-ranges", action="store_true")
-    p.add_argument("--method", default="VERDICT-G")
+    p.add_argument("--method", default="VERDICT-G+R")
     p.add_argument("--sizes", nargs="*", type=int, default=None)
     a = p.parse_args()
     global MIN_COV, NONNEG, METHOD, NO_RANGES

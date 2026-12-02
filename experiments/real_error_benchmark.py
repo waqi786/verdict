@@ -45,7 +45,7 @@ from experiments.population_holdout_benchmark_v2 import ROW_LEVEL, row_flags  # 
 DATA = os.path.join(ROOT, "experiments", "datasets", "raha")
 DATASETS = ["hospital", "flights", "beers", "rayyan", "movies_1", "tax"]
 SIZES = [50, 100, 200, 300]
-METHODS = ["Heuristic profiling", "Deequ-style suggestion", "SmallDQ in-sample", "VERDICT", "VERDICT + domains", "VERDICT-G", "VERDICT-GP"]
+METHODS = ["Heuristic profiling", "Deequ rules (port)", "VERDICT-IS", "VERDICT", "VERDICT+D", "VERDICT-G+R", "VERDICT-G"]
 _CACHE = {}
 
 
@@ -91,14 +91,14 @@ def run_one(args):
     candidates = generate_rules(sample, profile)
     makers = {
         "Heuristic profiling": lambda: run_heuristic_baseline(sample),
-        "Deequ-style suggestion": lambda: run_deequ_style_baseline(sample),
-        "SmallDQ in-sample": lambda: validate_all_rules(candidates, sample, n_permutations=n_perm, alpha=0.05)["accepted_rules"],
+        "Deequ rules (port)": lambda: run_deequ_style_baseline(sample),
+        "VERDICT-IS": lambda: validate_all_rules(candidates, sample, n_permutations=n_perm, alpha=0.05)["accepted_rules"],
         "VERDICT": lambda: certify_rules(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"],
-        "VERDICT + domains": lambda: certify_rules(candidates + domain_candidates(sample), sample, profile=profile,
+        "VERDICT+D": lambda: certify_rules(candidates + domain_candidates(sample), sample, profile=profile,
                                                    n_permutations=n_perm, alpha=0.05)["accepted_rules"],
-        "VERDICT-G": lambda: graded_certify(candidates + domain_candidates(sample), sample, profile=profile,
+        "VERDICT-G+R": lambda: graded_certify(candidates + domain_candidates(sample), sample, profile=profile,
                                             n_permutations=n_perm, alpha=0.05)["accepted_rules"],
-        "VERDICT-GP": lambda: graded_certify(candidates + domain_candidates(sample), sample, profile=profile,
+        "VERDICT-G": lambda: graded_certify(candidates + domain_candidates(sample), sample, profile=profile,
                                              n_permutations=n_perm, alpha=0.05,
                                              graded_types=GRADED_TYPES - {"range"})["accepted_rules"],
     }

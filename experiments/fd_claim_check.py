@@ -36,8 +36,8 @@ def run_one(args):
     profile = v2.profile_dataframe(sample)
     base = v2.generate_rules(sample, profile)
     variants = {
-        "VERDICT + domains": base + domain_candidates(sample),
-        "VERDICT-X (exact dependencies)": [r for r in base if r["rule_type"] != "functional_dependency"]
+        "VERDICT+D": base + domain_candidates(sample),
+        "VERDICT-X": [r for r in base if r["rule_type"] != "functional_dependency"]
         + fd_split_candidates(sample) + domain_candidates(sample),
     }
     out = []
