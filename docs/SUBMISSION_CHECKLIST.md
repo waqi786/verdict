@@ -4,7 +4,7 @@ Date: 2026-12-01
 
 ## Manuscript
 
-- `paper/VERDICT_Manuscript.tex`, `paper/references.bib`, `paper/VERDICT_Manuscript.pdf`
+- `paper/pvldb/VERDICT_PVLDB.tex`, `paper/references.bib`, `paper/pvldb/VERDICT_PVLDB.pdf`, `paper/VERDICT_Extended_Version.pdf`
 - `paper/Highlights.txt` (five highlights, each under 85 characters)
 - Elsevier `elsarticle` class, single-column preprint, prepared for Information Systems.
 - Abstract: 249 words. No long dashes anywhere in the text or bibliography.

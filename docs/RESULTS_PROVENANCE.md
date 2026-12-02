@@ -65,4 +65,4 @@ error 0.0054386147152305, and mean absolute simulation error
 - Test command: `python -m pytest`
 - Latest test result: `17 passed`
 - Manuscript PDF: `paper/SmallDQ_Final_Manuscript.pdf`
-- Manuscript source: `paper/SmallDQ_Manuscript.tex`
+- Earlier manuscript (archived): `paper/archive_smalldq/SmallDQ_Manuscript.tex`; current: `paper/pvldb/VERDICT_PVLDB.tex`

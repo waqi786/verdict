@@ -241,8 +241,8 @@ author on reasonable request.
 ## Citation
 
 ```text
-Waqar Ali. VERDICT: Distribution-Free Certification of Data-Quality Rules
-Mined from Small Tabular Samples. Manuscript under review, 2026.
+Waqar Ali. VERDICT: Certifying Data-Quality Rules Mined from Small Tables.
+Manuscript, 2026. Extended version: paper/VERDICT_Extended_Version.pdf
 ```
 
 ## License

@@ -60,7 +60,7 @@ audit for the two values most likely to look suspicious in review:
 
 ## Manuscript Files
 
-- `paper/VERDICT_Manuscript.pdf` and `paper/VERDICT_Manuscript.tex` (current manuscript)
+- `paper/pvldb/VERDICT_PVLDB.tex` (PVLDB submission) and `paper/VERDICT_Extended_Version.tex` (extended version)
 - `paper/archive_smalldq/` (earlier VERDICT manuscript, kept for reference)
 
 The manuscript uses Elsevier `elsarticle` formatting and is prepared for
