@@ -205,6 +205,7 @@ def main():
     ap.add_argument("--datasets", nargs="*", default=DATASETS)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "llm_local_runs.csv"))
+    ap.add_argument("--dump", default=None, help="optional JSONL file for the raw model responses")
     a = ap.parse_args()
     from llama_cpp import Llama
     llm = Llama(model_path=a.model, n_ctx=8192, n_threads=a.threads, verbose=False, seed=0)
@@ -234,6 +235,11 @@ def main():
                     temperature=0.0, max_tokens=1100, response_format={"type": "json_object"})
                 text = resp["choices"][0]["message"]["content"]
                 secs = time.time() - t0
+                if a.dump:
+                    import json
+                    with open(a.dump, "a") as fh:
+                        fh.write(json.dumps({"id": f"{name}|{n}|{seed}", "model": os.path.basename(a.model),
+                                             "text": text, "seconds": secs}) + "\n")
                 parsed = parse(text, sample.columns)
                 llm_rules = [r for r in parsed if executable(r, sample)]
                 malformed = len(parsed) - len(llm_rules)

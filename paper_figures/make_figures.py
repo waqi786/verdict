@@ -543,6 +543,51 @@ def fig_scalability(d):
     save(fig, "fig12_scalability")
 
 
+# ------------------------------------------------------------------ Fig 13
+def fig_llm_scaling(d):
+    """Qwen2.5 1.5B / 3B / 7B as proposers on the same 28 cells (14 datasets, n in {100, 300}, seed 0)."""
+    d = d[(d.seed == 0) & (d.n.isin([100, 300]))]
+    models = [m for m in ["1.5B", "3B", "7B"] if m in set(d.model)]
+    meths = [("LLM (accept all)", C["heur"], "///", "Accept every proposal"),
+             ("LLM + VERDICT", C["ver"], "", "Certified by VERDICT"),
+             ("Templates + LLM + VERDICT", C["green"], "...", "Templates + LLM + VERDICT")]
+    fig, axes = plt.subplots(1, 3, figsize=(12.6, 3.9))
+    x = np.arange(len(models))
+    w = 0.26
+    panels = [("fdp", "Invalid share of accepted rules (%)", "(a) Invalid rules accepted"),
+              ("det_false_alarm", "Share of intact rows flagged (%)", "(b) Intact rows flagged"),
+              ("det_f1", "F1 of error detection", "(c) Detection F1")]
+    for ax, (metric, ylab, title) in zip(axes, panels):
+        top = 0
+        for i, (m, col, hatch, lab) in enumerate(meths):
+            vals = []
+            for mo in models:
+                g = d[(d.model == mo) & (d.method == m)]
+                if metric == "fdp":
+                    vals.append(100 * g.invalid.sum() / max(g.accepted.sum(), 1))
+                elif metric == "det_false_alarm":
+                    vals.append(100 * g[metric].mean())
+                else:
+                    vals.append(g[metric].mean())
+            top = max(top, max(vals))
+            bars = ax.bar(x + (i - 1) * w, vals, w, color=col, edgecolor="black", linewidth=1.0, hatch=hatch, label=lab)
+            for b_, v in zip(bars, vals):
+                ax.text(b_.get_x() + b_.get_width() / 2, v + top * 0.02, f"{v:.1f}" if metric != "det_f1" else f"{v:.2f}",
+                        ha="center", va="bottom", fontsize=7.5)
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"Qwen2.5-{m}" for m in models])
+        ax.set_xlim(-0.6, len(models) - 0.4)
+        ax.set_ylim(0, top * 1.2)
+        ax.set_ylabel(ylab)
+        ax.set_title(title)
+        ax.grid(axis="x", visible=False)
+        frame(ax)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
+    fig.tight_layout(w_pad=1.6)
+    save(fig, "fig13_llm_scaling")
+
+
 if __name__ == "__main__":
     hp = os.path.join(RES, "holdout_v2_runs.csv")
     if len(sys.argv) > 2:
@@ -565,6 +610,11 @@ if __name__ == "__main__":
         swp, rp = os.path.join(RES, "graded_threshold_sweep.csv"), os.path.join(RES, "real_error_runs.csv")
         if os.path.exists(swp) and os.path.exists(rp):
             fig_pareto(pd.read_csv(swp), hold, pd.read_csv(rp))
+        parts = [(m, os.path.join(RES, f)) for m, f in [("1.5B", "llm_local_runs.csv"), ("3B", "llm_local_runs_3b.csv"),
+                                                         ("7B", "llm_local_runs_7b.csv")]]
+        parts = [pd.read_csv(f).assign(model=m) for m, f in parts if os.path.exists(f)]
+        if len(parts) > 1:
+            fig_llm_scaling(pd.concat(parts, ignore_index=True))
         scp = os.path.join(RES, "scalability.csv")
         if os.path.exists(scp):
             fig_scalability(pd.read_csv(scp))

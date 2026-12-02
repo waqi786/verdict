@@ -143,6 +143,14 @@ profile of n = 50, 100 or 300 sampled rows of each of the 14 datasets, two seeds
 | VERDICT, templates only | 2,608 | 28 | 1.07% | 5.0% | 0.689 |
 | Templates + LLM + VERDICT | 3,506 | 32 | 0.91% | 5.1% | 0.690 |
 
+Larger Qwen2.5 models (same protocol, 28 cells with n = 100/300, seed 0; see `docs/LLM_MODELS.md`):
+
+| Proposer | Invalid share, accept all | Invalid share, + VERDICT | Intact rows flagged, accept all / + VERDICT | F1, templates + LLM + VERDICT |
+|---|---:|---:|---:|---:|
+| Qwen2.5-1.5B | 18.5% | 0.5% | 15.8% / 1.8% | 0.688 |
+| Qwen2.5-3B | 5.1% | 0.5% | 19.0% / 3.6% | 0.692 |
+| Qwen2.5-7B | 2.8% | 1.0% | 15.0% / 5.4% | 0.711 |
+
 VERDICT removed 249 of the 253 invalid LLM rules (paired Wilcoxon p = 5.5e-6),
 including all 25 uniqueness and all 16 correlation guesses at n = 100. At this
 model size the LLM adds no detection power over the templates.
@@ -197,6 +205,7 @@ for rule in result["accepted_rules"]:
 | Hold-out benchmark, 14 datasets, 4 methods, injected errors (main result) | `python experiments/population_holdout_benchmark_v2.py` then `python experiments/analyze_holdout_v2.py` | `results/holdout_v2_runs.csv` |
 | Original 8-dataset hold-out benchmark | `python experiments/population_holdout_benchmark.py --seeds 12 --sizes 20 30 50 60 75 90 100 150 200 300 500` | `results/holdout_runs.csv` |
 | LLM proposes, VERDICT certifies, free local Qwen2.5-1.5B (no API key) | `pip install llama-cpp-python`, download `qwen2.5-1.5b-instruct-q4_k_m.gguf` (SHA-256 `6a1a2eb6...e9407e`), then `python experiments/llm_local_holdout.py --model <path> --sizes 50 100 300 --seeds 2` and `python experiments/analyze_llm_local.py` | `results/llm_local_runs.csv` |
+| Qwen2.5-3B / 7B proposers | `python experiments/llm_local_holdout.py --model <gguf> --sizes 100 300 --seeds 1 --out results/llm_local_runs_7b.csv --dump results/llm_responses_7b.jsonl`, `python experiments/analyze_llm_scaling.py` | `results/llm_local_runs_3b.csv`, `results/llm_local_runs_7b.csv` |
 | Rule types proposed by the local LLM | `python experiments/llm_local_rule_types.py --model <path>` | `results/llm_local_rule_types.csv` |
 | LLM proposes, VERDICT certifies with a paid API (optional) | `python experiments/llm_propose_then_certify.py --provider openai` | `results/llm_certify_runs.csv` |
 | VERDICT+D on the hold-out benchmark | `python experiments/holdout_v2_verdict_domain.py` | `results/holdout_v2_verdict_domain.csv` |
