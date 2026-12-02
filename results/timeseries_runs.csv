@@ -1,0 +1,201 @@
+n,seed,start,method,accepted,invalid,alarm_rate,block_length,capped
+200,0,1584,Heuristic profiling,26,4,0.8055,21,True
+200,0,1584,Deequ-style suggestion,22,4,0.642,21,True
+200,0,1584,SmallDQ in-sample,26,4,0.8055,21,True
+200,0,1584,VERDICT+D (i.i.d. tests),30,6,0.815,21,True
+200,0,1584,VERDICT-T (thinned),0,0,0.0,21,True
+200,1,29687,Heuristic profiling,26,3,0.8115,21,True
+200,1,29687,Deequ-style suggestion,23,1,0.04,21,True
+200,1,29687,SmallDQ in-sample,26,3,0.8115,21,True
+200,1,29687,VERDICT+D (i.i.d. tests),35,3,0.8115,21,True
+200,1,29687,VERDICT-T (thinned),0,0,0.0,21,True
+200,2,1105,Heuristic profiling,26,5,0.6225,21,True
+200,2,1105,Deequ-style suggestion,22,2,0.093,21,True
+200,2,1105,SmallDQ in-sample,27,6,0.6225,21,True
+200,2,1105,VERDICT+D (i.i.d. tests),37,14,0.6225,21,True
+200,2,1105,VERDICT-T (thinned),0,0,0.0,21,True
+200,3,28882,Heuristic profiling,26,4,0.8675,21,True
+200,3,28882,Deequ-style suggestion,23,2,0.7495,21,True
+200,3,28882,SmallDQ in-sample,27,5,0.8675,21,True
+200,3,28882,VERDICT+D (i.i.d. tests),40,10,0.8675,21,True
+200,3,28882,VERDICT-T (thinned),0,0,0.0,21,True
+200,4,35226,Heuristic profiling,26,4,0.797,21,True
+200,4,35226,Deequ-style suggestion,22,2,0.02,21,True
+200,4,35226,SmallDQ in-sample,25,4,0.7965,21,True
+200,4,35226,VERDICT+D (i.i.d. tests),38,13,0.7965,21,True
+200,4,35226,VERDICT-T (thinned),0,0,0.0,21,True
+200,5,9777,Heuristic profiling,26,5,0.8175,21,True
+200,5,9777,Deequ-style suggestion,22,3,0.495,21,True
+200,5,9777,SmallDQ in-sample,26,5,0.8175,21,True
+200,5,9777,VERDICT+D (i.i.d. tests),34,11,0.8175,21,True
+200,5,9777,VERDICT-T (thinned),0,0,0.0,21,True
+200,6,38489,Heuristic profiling,26,2,0.3835,21,True
+200,6,38489,Deequ-style suggestion,23,3,0.3215,21,True
+200,6,38489,SmallDQ in-sample,27,3,0.3835,21,True
+200,6,38489,VERDICT+D (i.i.d. tests),34,2,0.3835,21,True
+200,6,38489,VERDICT-T (thinned),0,0,0.0,21,True
+200,7,11179,Heuristic profiling,25,3,0.652,21,True
+200,7,11179,Deequ-style suggestion,23,2,0.628,21,True
+200,7,11179,SmallDQ in-sample,26,4,0.652,21,True
+200,7,11179,VERDICT+D (i.i.d. tests),38,8,0.652,21,True
+200,7,11179,VERDICT-T (thinned),0,0,0.0,21,True
+200,8,24369,Heuristic profiling,26,5,0.7525,21,True
+200,8,24369,Deequ-style suggestion,22,4,0.532,21,True
+200,8,24369,SmallDQ in-sample,27,6,0.7525,21,True
+200,8,24369,VERDICT+D (i.i.d. tests),34,10,0.7525,21,True
+200,8,24369,VERDICT-T (thinned),0,0,0.0,21,True
+200,9,10451,Heuristic profiling,25,3,0.7175,21,True
+200,9,10451,Deequ-style suggestion,22,2,0.591,21,True
+200,9,10451,SmallDQ in-sample,28,5,0.7175,21,True
+200,9,10451,VERDICT+D (i.i.d. tests),41,10,0.7175,21,True
+200,9,10451,VERDICT-T (thinned),0,0,0.0,21,True
+500,0,27262,Heuristic profiling,26,3,0.5285,51,True
+500,0,27262,Deequ-style suggestion,21,3,0.317,51,True
+500,0,27262,SmallDQ in-sample,27,4,0.5285,51,True
+500,0,27262,VERDICT+D (i.i.d. tests),37,9,0.5285,51,True
+500,0,27262,VERDICT-T (thinned),0,0,0.0,51,True
+500,1,4287,Heuristic profiling,26,6,0.6435,51,True
+500,1,4287,Deequ-style suggestion,24,4,0.217,51,True
+500,1,4287,SmallDQ in-sample,26,6,0.6435,51,True
+500,1,4287,VERDICT+D (i.i.d. tests),37,7,0.6435,51,True
+500,1,4287,VERDICT-T (thinned),0,0,0.0,51,True
+500,2,23809,Heuristic profiling,26,4,0.753,51,True
+500,2,23809,Deequ-style suggestion,22,4,0.5245,51,True
+500,2,23809,SmallDQ in-sample,26,4,0.753,51,True
+500,2,23809,VERDICT+D (i.i.d. tests),37,10,0.753,51,True
+500,2,23809,VERDICT-T (thinned),0,0,0.0,51,True
+500,3,12962,Heuristic profiling,26,4,0.521,51,True
+500,3,12962,Deequ-style suggestion,26,3,0.347,51,True
+500,3,12962,SmallDQ in-sample,26,4,0.521,51,True
+500,3,12962,VERDICT+D (i.i.d. tests),37,5,0.521,51,True
+500,3,12962,VERDICT-T (thinned),0,0,0.0,51,True
+500,4,29204,Heuristic profiling,26,1,0.746,51,True
+500,4,29204,Deequ-style suggestion,22,2,0.0,51,True
+500,4,29204,SmallDQ in-sample,26,1,0.746,51,True
+500,4,29204,VERDICT+D (i.i.d. tests),36,2,0.746,51,True
+500,4,29204,VERDICT-T (thinned),0,0,0.0,51,True
+500,5,32254,Heuristic profiling,26,5,0.7315,51,True
+500,5,32254,Deequ-style suggestion,22,3,0.4605,51,True
+500,5,32254,SmallDQ in-sample,27,6,0.7315,51,True
+500,5,32254,VERDICT+D (i.i.d. tests),36,6,0.7315,51,True
+500,5,32254,VERDICT-T (thinned),0,0,0.0,51,True
+500,6,20493,Heuristic profiling,25,2,0.632,51,True
+500,6,20493,Deequ-style suggestion,24,3,0.5355,51,True
+500,6,20493,SmallDQ in-sample,25,2,0.632,51,True
+500,6,20493,VERDICT+D (i.i.d. tests),36,3,0.632,51,True
+500,6,20493,VERDICT-T (thinned),0,0,0.0,51,True
+500,7,28024,Heuristic profiling,26,3,0.7575,51,True
+500,7,28024,Deequ-style suggestion,20,2,0.5785,51,True
+500,7,28024,SmallDQ in-sample,26,3,0.7575,51,True
+500,7,28024,VERDICT+D (i.i.d. tests),32,5,0.7575,51,True
+500,7,28024,VERDICT-T (thinned),0,0,0.0,51,True
+500,8,12484,Heuristic profiling,26,3,0.355,43,False
+500,8,12484,Deequ-style suggestion,26,4,0.191,43,False
+500,8,12484,SmallDQ in-sample,26,3,0.355,43,False
+500,8,12484,VERDICT+D (i.i.d. tests),37,4,0.355,43,False
+500,8,12484,VERDICT-T (thinned),0,0,0.0,43,False
+500,9,1835,Heuristic profiling,25,2,0.661,51,True
+500,9,1835,Deequ-style suggestion,24,2,0.542,51,True
+500,9,1835,SmallDQ in-sample,25,2,0.661,51,True
+500,9,1835,VERDICT+D (i.i.d. tests),34,3,0.661,51,True
+500,9,1835,VERDICT-T (thinned),0,0,0.0,51,True
+1000,0,8316,Heuristic profiling,25,2,0.322,101,True
+1000,0,8316,Deequ-style suggestion,23,4,0.2055,101,True
+1000,0,8316,SmallDQ in-sample,26,3,0.322,101,True
+1000,0,8316,VERDICT+D (i.i.d. tests),39,12,0.322,101,True
+1000,0,8316,VERDICT-T (thinned),0,0,0.0,101,True
+1000,1,9608,Heuristic profiling,26,4,0.742,101,True
+1000,1,9608,Deequ-style suggestion,22,3,0.5405,101,True
+1000,1,9608,SmallDQ in-sample,26,4,0.742,101,True
+1000,1,9608,VERDICT+D (i.i.d. tests),36,10,0.7505,101,True
+1000,1,9608,VERDICT-T (thinned),0,0,0.0,101,True
+1000,2,31464,Heuristic profiling,26,4,0.8195,101,True
+1000,2,31464,Deequ-style suggestion,24,4,0.552,101,True
+1000,2,31464,SmallDQ in-sample,26,4,0.8195,101,True
+1000,2,31464,VERDICT+D (i.i.d. tests),37,5,0.8195,101,True
+1000,2,31464,VERDICT-T (thinned),0,0,0.0,101,True
+1000,3,35694,Heuristic profiling,26,3,0.833,101,True
+1000,3,35694,Deequ-style suggestion,20,2,0.558,101,True
+1000,3,35694,SmallDQ in-sample,26,3,0.833,101,True
+1000,3,35694,VERDICT+D (i.i.d. tests),32,5,0.843,101,True
+1000,3,35694,VERDICT-T (thinned),0,0,0.0,101,True
+1000,4,18229,Heuristic profiling,26,3,0.82,101,True
+1000,4,18229,Deequ-style suggestion,21,4,0.55,101,True
+1000,4,18229,SmallDQ in-sample,27,4,0.82,101,True
+1000,4,18229,VERDICT+D (i.i.d. tests),33,6,0.82,101,True
+1000,4,18229,VERDICT-T (thinned),0,0,0.0,101,True
+1000,5,31444,Heuristic profiling,26,4,0.8095,101,True
+1000,5,31444,Deequ-style suggestion,24,4,0.542,101,True
+1000,5,31444,SmallDQ in-sample,26,4,0.8095,101,True
+1000,5,31444,VERDICT+D (i.i.d. tests),37,5,0.8095,101,True
+1000,5,31444,VERDICT-T (thinned),0,0,0.0,101,True
+1000,6,30915,Heuristic profiling,26,4,0.8525,101,True
+1000,6,30915,Deequ-style suggestion,24,4,0.4865,101,True
+1000,6,30915,SmallDQ in-sample,26,4,0.8525,101,True
+1000,6,30915,VERDICT+D (i.i.d. tests),37,5,0.8565,101,True
+1000,6,30915,VERDICT-T (thinned),0,0,0.0,101,True
+1000,7,4786,Heuristic profiling,25,5,0.6765,101,True
+1000,7,4786,Deequ-style suggestion,24,3,0.0615,101,True
+1000,7,4786,SmallDQ in-sample,26,6,0.6765,101,True
+1000,7,4786,VERDICT+D (i.i.d. tests),36,6,0.678,101,True
+1000,7,4786,VERDICT-T (thinned),0,0,0.0,101,True
+1000,8,27141,Heuristic profiling,26,2,0.5185,101,True
+1000,8,27141,Deequ-style suggestion,21,3,0.387,101,True
+1000,8,27141,SmallDQ in-sample,27,3,0.5185,101,True
+1000,8,27141,VERDICT+D (i.i.d. tests),31,3,0.5185,101,True
+1000,8,27141,VERDICT-T (thinned),0,0,0.0,101,True
+1000,9,6793,Heuristic profiling,25,2,0.7155,101,True
+1000,9,6793,Deequ-style suggestion,22,2,0.6255,101,True
+1000,9,6793,SmallDQ in-sample,25,2,0.7155,101,True
+1000,9,6793,VERDICT+D (i.i.d. tests),35,8,0.7155,101,True
+1000,9,6793,VERDICT-T (thinned),0,0,0.0,101,True
+2000,0,9373,Heuristic profiling,25,3,0.627,201,True
+2000,0,9373,Deequ-style suggestion,21,2,0.621,201,True
+2000,0,9373,SmallDQ in-sample,25,3,0.627,201,True
+2000,0,9373,VERDICT+D (i.i.d. tests),31,5,0.627,201,True
+2000,0,9373,VERDICT-T (thinned),0,0,0.0,201,True
+2000,1,30694,Heuristic profiling,26,4,0.7825,201,True
+2000,1,30694,Deequ-style suggestion,23,3,0.563,201,True
+2000,1,30694,SmallDQ in-sample,26,4,0.7825,201,True
+2000,1,30694,VERDICT+D (i.i.d. tests),35,5,0.7825,201,True
+2000,1,30694,VERDICT-T (thinned),0,0,0.0,201,True
+2000,2,34819,Heuristic profiling,26,3,0.7685,201,True
+2000,2,34819,Deequ-style suggestion,20,2,0.6205,201,True
+2000,2,34819,SmallDQ in-sample,26,3,0.7685,201,True
+2000,2,34819,VERDICT+D (i.i.d. tests),32,5,0.789,201,True
+2000,2,34819,VERDICT-T (thinned),0,0,0.0,201,True
+2000,3,17783,Heuristic profiling,26,3,0.8265,201,True
+2000,3,17783,Deequ-style suggestion,22,3,0.7055,201,True
+2000,3,17783,SmallDQ in-sample,25,3,0.826,201,True
+2000,3,17783,VERDICT+D (i.i.d. tests),31,5,0.826,201,True
+2000,3,17783,VERDICT-T (thinned),0,0,0.0,201,True
+2000,4,30674,Heuristic profiling,26,4,0.857,201,True
+2000,4,30674,Deequ-style suggestion,23,3,0.553,201,True
+2000,4,30674,SmallDQ in-sample,26,4,0.857,201,True
+2000,4,30674,VERDICT+D (i.i.d. tests),36,5,0.857,201,True
+2000,4,30674,VERDICT-T (thinned),0,0,0.0,201,True
+2000,5,30158,Heuristic profiling,26,3,0.825,201,True
+2000,5,30158,Deequ-style suggestion,23,3,0.426,201,True
+2000,5,30158,SmallDQ in-sample,26,3,0.825,201,True
+2000,5,30158,VERDICT+D (i.i.d. tests),37,4,0.825,201,True
+2000,5,30158,VERDICT-T (thinned),0,0,0.0,201,True
+2000,6,4668,Heuristic profiling,25,3,0.698,201,True
+2000,6,4668,Deequ-style suggestion,22,3,0.5675,201,True
+2000,6,4668,SmallDQ in-sample,25,3,0.698,201,True
+2000,6,4668,VERDICT+D (i.i.d. tests),32,4,0.698,201,True
+2000,6,4668,VERDICT-T (thinned),0,0,0.0,201,True
+2000,7,26476,Heuristic profiling,26,2,0.683,201,True
+2000,7,26476,Deequ-style suggestion,24,4,0.5545,201,True
+2000,7,26476,SmallDQ in-sample,26,2,0.683,201,True
+2000,7,26476,VERDICT+D (i.i.d. tests),32,4,0.683,201,True
+2000,7,26476,VERDICT-T (thinned),0,0,0.0,201,True
+2000,8,6627,Heuristic profiling,26,1,0.123,201,True
+2000,8,6627,Deequ-style suggestion,22,2,0.0245,201,True
+2000,8,6627,SmallDQ in-sample,27,2,0.123,201,True
+2000,8,6627,VERDICT+D (i.i.d. tests),34,4,0.123,201,True
+2000,8,6627,VERDICT-T (thinned),0,0,0.0,201,True
+2000,9,32919,Heuristic profiling,26,0,0.0775,201,True
+2000,9,32919,Deequ-style suggestion,23,2,0.0285,201,True
+2000,9,32919,SmallDQ in-sample,26,0,0.0775,201,True
+2000,9,32919,VERDICT+D (i.i.d. tests),34,3,0.0775,201,True
+2000,9,32919,VERDICT-T (thinned),0,0,0.0,201,True

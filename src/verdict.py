@@ -21,6 +21,7 @@ All p-values are then corrected with Benjamini-Hochberg, exactly as before.
 import math
 
 import numpy as np
+from src.profiler import profile_dataframe
 import pandas as pd
 from scipy.optimize import brentq
 from scipy.stats import beta, binom, norm
@@ -360,3 +361,54 @@ def nonnegativity_candidates(df):
                 rules.append({"rule_id": f"verdict_nonneg_{col}", "rule_type": "positive", "column": col,
                               "params": {"min": 0}, "rule_text": f"{col} is non-negative"})
     return rules
+
+
+def dependence_block_length(df, threshold=0.1, max_fraction=0.1):
+    """Thinning step b for time-ordered rows: the smallest lag at which every numeric column's
+    rank autocorrelation falls below `threshold` (b = 1 for exchangeable rows).
+
+    Capped so that at least 1 / max_fraction thinned rows remain; when the cap binds, the
+    returned flag `capped` tells the caller that independence was not reached.
+    """
+    n = len(df)
+    cap = max(1, int(n * max_fraction))
+    cols = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c]) and not pd.api.types.is_bool_dtype(df[c])
+            and df[c].nunique() > 2]
+    if not cols or n < 10:
+        return 1, False
+    ranks = df[cols].rank(pct=True)
+    for b in range(1, cap + 1):
+        ok = True
+        for c in cols:
+            x = ranks[c].values
+            a, z = x[:-b], x[b:]
+            m = ~(np.isnan(a) | np.isnan(z))
+            if m.sum() < 5:
+                continue
+            if np.std(a[m]) == 0 or np.std(z[m]) == 0:
+                continue
+            if abs(np.corrcoef(a[m], z[m])[0, 1]) >= threshold:
+                ok = False
+                break
+        if ok:
+            return b, False
+    return cap + 1, True
+
+
+def certify_dependent(candidate_rules, df, n_permutations=200, alpha=0.05, null_rate=0.95, threshold=0.1):
+    """VERDICT-T: certification for time-ordered rows by thinning (Proposition 5).
+
+    Rows t, t + b, t + 2b, ... of a stationary m-dependent sequence with b > m are i.i.d. from
+    the marginal law, so every test of VERDICT is exact on them. Candidates are proposed from
+    all rows; because a deployed range or domain contains the corresponding rule of the thinned
+    rows, its certificate carries over. If the autocorrelation never falls below `threshold`
+    within the cap, nothing is certified.
+    """
+    b, capped = dependence_block_length(df, threshold=threshold)
+    if capped:
+        return {"accepted_rules": [], "rejected_rules": list(candidate_rules), "block_length": b, "capped": True}
+    thin = df.iloc[::b].reset_index(drop=True)
+    res = certify_rules(candidate_rules, thin, profile_dataframe(thin), n_permutations=n_permutations,
+                        alpha=alpha, null_rate=null_rate)
+    res["block_length"], res["capped"] = b, False
+    return res

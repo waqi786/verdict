@@ -169,6 +169,34 @@ def score(accepted, hold, sample, corrupted, err_mask):
             "det_false_alarm": fp / max(int((~err_mask).sum()), 1)}
 
 
+def score_text(name, n, seed, text, secs=float("nan"), usage=None, full=None):
+    """Score one model response exactly as the CPU run does (same sample, hold-out and errors)."""
+    full = load(name) if full is None else full
+    rng = np.random.default_rng(10_000 * seed + n)
+    idx = rng.permutation(len(full))
+    sample = full.iloc[idx[:n]].reset_index(drop=True)
+    hold = full.iloc[idx[n:n + HOLDOUT_CAP]].reset_index(drop=True)
+    err_rng = np.random.default_rng(99_991 * seed + 7 * n + 1)
+    corrupted, err_mask, _ = inject_errors(hold.iloc[:ERROR_ROWS].reset_index(drop=True), full, err_rng)
+    parsed = parse(text, sample.columns)
+    llm_rules = [r for r in parsed if executable(r, sample)]
+    malformed = len(parsed) - len(llm_rules)
+    profile = profile_dataframe(sample)
+    cert_llm = certify_rules(llm_rules, sample, profile=profile)["accepted_rules"] if llm_rules else []
+    union = generate_rules(sample, profile) + llm_rules
+    cert_union = certify_rules(union, sample, profile=profile)["accepted_rules"]
+    rows = []
+    for method, acc in [("LLM (accept all)", llm_rules), ("LLM + VERDICT", cert_llm),
+                        ("Templates + LLM + VERDICT", cert_union)]:
+        r = score(acc, hold, sample, corrupted, err_mask)
+        r.update({"dataset": name, "n": n, "seed": seed, "method": method, "llm_rules": len(llm_rules),
+                  "llm_type_mismatch": malformed, "llm_seconds": secs,
+                  "prompt_tokens": (usage or {}).get("prompt_tokens"),
+                  "completion_tokens": (usage or {}).get("completion_tokens")})
+        rows.append(r)
+    return rows, len(llm_rules), len(cert_llm)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="/home/claude/models/qwen2.5-1.5b-instruct-q4_k_m.gguf")

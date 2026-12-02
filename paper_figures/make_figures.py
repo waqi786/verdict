@@ -482,6 +482,67 @@ def fig_stress(d):
     save(fig, "fig10_stress_proposer")
 
 
+# ------------------------------------------------------------------ Fig 11
+def fig_pareto(sweep, hold, real):
+    """F1 against false alarms: the graded threshold traces a curve; baselines are points."""
+    pts = {"Heuristic profiling": ("heur", "s"), "Deequ-style suggestion": ("green", "D"),
+           "SmallDQ in-sample": ("ins", "^")}
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 4.1))
+    h = hold[(hold.family == "all") & (hold.n < 93)]
+    r = real[real.n >= 100]
+    panels = [("hold-out (injected)", h, "det_false_alarm", "det_f1", "(a) Injected errors, n = 20-90"),
+              ("real (clean mining)", r[r.source == "clean"], "clean_flagged", "f1", "(b) Real errors, trusted batch"),
+              ("real (dirty mining)", r[r.source == "dirty"], "clean_flagged", "f1", "(c) Real errors, dirty batch")]
+    for ax, (bench, base, fa_col, f1_col, title) in zip(axes, panels):
+        sw = sweep[sweep.benchmark == bench].groupby("threshold")[["false_alarm", "f1"]].mean()
+        xs, ys = 100 * sw.false_alarm.values, sw.f1.values
+        ax.plot(xs, ys, color=C["ver"], lw=2.2, marker="o", ms=6.5, mec="black", mew=0.8, label="VERDICT-G (threshold t)", zorder=3)
+        manual = {0.85: (-34, 9), 0.8: (2, 10), 0.75: (6, -13)} if bench.startswith("hold") else {}
+        for t, x, y in zip(sw.index, xs, ys):
+            ax.annotate(f"t={t:g}", (x, y), textcoords="offset points", xytext=manual.get(round(t, 3), (6, -12)),
+                        fontsize=7.8)
+        allx, ally = list(xs), list(ys)
+        for m, (key, mk) in pts.items():
+            g = base[base.method == m]
+            x, y = 100 * g[fa_col].mean(), g[f1_col].mean()
+            allx.append(x); ally.append(y)
+            ax.scatter([x], [y], s=85, color=C[key], marker=mk, edgecolor="black", linewidth=1.0, zorder=4,
+                       label=LABEL.get(m, m))
+        ax.set_xlim(-0.06 * max(allx), max(allx) * 1.15)
+        ax.set_ylim(max(0, min(ally) - 0.08), max(ally) + 0.08)
+        ax.set_xlabel("Clean rows flagged (%)")
+        ax.set_ylabel("F1 of error detection")
+        ax.set_title(title)
+        frame(ax)
+    hh, ll = axes[0].get_legend_handles_labels()
+    fig.legend(hh, ll, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.07), fontsize=9.5)
+    fig.tight_layout(w_pad=1.6)
+    save(fig, "fig11_graded_tradeoff")
+
+
+# ------------------------------------------------------------------ Fig 12
+def fig_scalability(d):
+    """Runtime of profiling + proposal and of certification against rows, per column count."""
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 3.7))
+    style = {10: ("ver", "o", "-"), 30: ("green", "s", "--"), 60: ("heur", "D", "-.")}
+    for ax, col, title in [(axes[0], "certify_s", "(a) Certification"), (axes[1], "propose_s", "(b) Profiling and proposal")]:
+        for dcols, g in d.groupby("columns"):
+            key, mk, ls = style[dcols]
+            ax.plot(g.rows, g[col], color=C[key], marker=mk, ms=6.5, lw=2.0, ls=ls, mec="black", mew=0.8,
+                    label=f"{dcols} columns")
+        ax.set_xscale("log"); ax.set_yscale("log")
+        ax.set_xlim(d.rows.min() / 1.6, d.rows.max() * 1.6)
+        lo, hi = d[col].min(), d[col].max()
+        ax.set_ylim(lo / 2.0, hi * 2.5)
+        ax.set_xlabel("Rows (log scale)")
+        ax.set_ylabel("Seconds (log scale)")
+        ax.set_title(title)
+        ax.legend(loc="upper left", fontsize=9)
+        frame(ax)
+    fig.tight_layout(w_pad=2.0)
+    save(fig, "fig12_scalability")
+
+
 if __name__ == "__main__":
     hp = os.path.join(RES, "holdout_v2_runs.csv")
     if len(sys.argv) > 2:
@@ -501,6 +562,12 @@ if __name__ == "__main__":
             g_r = pd.read_csv(gp).assign(method="VERDICT-G+R")
             g_p = pd.read_csv(pp).assign(method="VERDICT-G")
             fig_graded(pd.concat([hold5, g_r, g_p], ignore_index=True), pd.read_csv(ppc))
+        swp, rp = os.path.join(RES, "graded_threshold_sweep.csv"), os.path.join(RES, "real_error_runs.csv")
+        if os.path.exists(swp) and os.path.exists(rp):
+            fig_pareto(pd.read_csv(swp), hold, pd.read_csv(rp))
+        scp = os.path.join(RES, "scalability.csv")
+        if os.path.exists(scp):
+            fig_scalability(pd.read_csv(scp))
         sp = os.path.join(RES, "stress_proposer_runs.csv")
         if os.path.exists(sp):
             fig_stress(pd.read_csv(sp))

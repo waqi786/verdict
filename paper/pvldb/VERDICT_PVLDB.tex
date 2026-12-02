@@ -1,0 +1,456 @@
+% VERDICT - PVLDB Volume 20 submission (official VLDB template, acmart v2.19 + pvldb.sty)
+\documentclass[sigconf, nonacm]{acmart}
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\usepackage{pvldb}% VLDB/PVLDB formatting overrides, see pvldb.sty for details.
+                      % Do not remove -- required for consistent proceedings
+                      % formatting across all VLDB submissions.
+%%% VLDB block end %%%
+
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{https://github.com/waqi786/SmallDQ}
+
+\usepackage{booktabs}
+\usepackage[capitalise,nameinlink]{cleveref}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\newcommand{\verdict}{VERDICT}
+\newcommand{\pz}{\pi_0}
+\emergencystretch=3em
+
+\begin{document}
+\title{VERDICT: Certifying Data-Quality Rules Mined from Small Tables}
+
+\author{Waqar Ali}
+\affiliation{%
+  \institution{University of the Punjab}
+  \department{Faculty of Computing and Information Technology}
+  \city{Lahore}
+  \country{Pakistan}
+}
+\email{bsdsf23a027@pucit.edu.pk}
+
+\begin{abstract}
+Profilers and large language models (LLMs) propose data-quality rules automatically, but on a small table a proposed rule can look perfect only because few rows were seen. We show that testing a data-derived rule on the rows that produced it is invalid: a min-max range passes the in-sample exact test from 59 rows, yet the probability that it covers less than 95\% of future rows is 0.199 at that size and stays above 5\% until 93 rows; observed categorical domains suffer the same illusion. We present \verdict{}, which certifies every candidate rule with a test that matches its claim: order-statistic tolerance tests for ranges, split-sample tests for domains and dependencies, exact binomial tests for row predicates and a strength test for correlations, under false discovery rate control. Where a 95\% claim cannot be supported, a graded mode states the coverage the sample does support, and a thinned mode handles time-ordered rows. On a hold-out benchmark of 14 datasets, \verdict{} accepted 77\% fewer invalid rules than in-sample validation and 59\% fewer than Deequ's suggestion rules; none of its 4{,}097 certified domains failed on unseen rows, and 99.9\% of 25{,}407 graded claims held. It detected injected errors best from 100 rows on, matched Deequ below 100 rows with 0.07\% instead of 3.1\% of its claims failing, detected real errors in six benchmark tables best (F1 0.72 against at most 0.57), and kept the error rate of accepted rules at 0.9-1.6\% when up to 72\% of the proposals, from a synthetic proposer or a free LLM, were invalid.
+\end{abstract}
+
+\maketitle
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\vldbtopmatter
+%%% VLDB block end %%%
+
+\section{Introduction}
+Data validation has become a standard stage of data pipelines: Deequ~\cite{schelter2018deequ}, Great Expectations~\cite{gx_docs} and TensorFlow Data Validation~\cite{breck2019datavalidation} profile a reference batch, suggest constraints such as ranges, domains and completeness thresholds, and check every new batch against them. LLMs now propose such rules from a schema and a few rows~\cite{xie2025llmdqr,glock2026ledqer,akella2025quality}. Both kinds of proposer read the rules off the data they have seen. On large reference batches this is harmless. On the small tables that dominate in practice (a first delivery of a new feed, a hand-curated sample, a regulated dataset of a few hundred records) it is not, because a rule fitted to 50 rows describes those rows, not the population.
+
+The natural safeguard, testing whether the proposed rule holds on the sample, makes matters worse. Every sample row lies in the observed range by construction, so the exact binomial test of ``at least 95\% of rows satisfy the rule'' rejects at $\alpha=0.05$ as soon as $0.95^n<0.05$, that is from $n=59$, whatever the data. We prove (\cref{sec:illusion}) that at $n=59$ the observed range covers less than 95\% of the population with probability 0.199, four times the nominal error, and that the error stays above 5\% until $n=93$. The same \emph{in-sample illusion} afflicts observed categorical domains, for which the in-sample test is wrong in up to 100\% of samples from heavy-tailed distributions, and functional dependencies, which look pure on small samples because most groups contain a single row.
+
+This paper presents \verdict{} (Validated Evidence-bounded Rule Discovery In Compact Tables), a certification layer that sits behind any rule proposer. Its premise is that each rule makes a specific claim about future rows and deserves a test of that claim that remains valid although the rule was chosen by looking at the data. Our contributions are:
+\begin{itemize}
+\item \textbf{The in-sample illusion} (\cref{prop:illusion}): an exact characterisation of how wrong in-sample validation is for data-derived ranges, with the analogous failure for domains and dependencies.
+\item \textbf{Claim-matched certificates} (\cref{sec:certificates}): a distribution-free order-statistic certificate for ranges that holds for discrete data (\cref{thm:wilks}); a split-sample certificate for observed domains (\cref{prop:domain}); a row-agreement test for dependencies that is exact under selection when combined with splitting (\cref{prop:fd}); a strength test for correlations; and a corrected permutation-budget condition for Benjamini-Hochberg (BH) control (\cref{thm:budget}).
+\item \textbf{Graded and dependence-aware certification} (\cref{sec:graded,sec:dependent}): a graded mode that returns each rule with the largest coverage the sample certifies, with a per-rule guarantee (\cref{prop:graded}), and a thinned mode that is exact for stationary $m$-dependent rows (\cref{prop:dependent}).
+\item \textbf{An objective evaluation} (\cref{sec:setup,sec:results}): a hold-out benchmark on which rules mined from small samples are judged on up to 20{,}000 unseen rows of the same population, injected and natural errors (six dirty/clean tables of the Raha benchmark~\cite{mahdavi2019raha}), time-ordered data, a free local LLM and a synthetic proposer of controlled quality, against heuristic profiling, a port of Deequ's suggestion rules and in-sample validation. All code, data and results are public.
+\end{itemize}
+
+\section{Problem and the in-sample illusion}
+\label{sec:illusion}
+Let $D=(x_1,\dots,x_n)$ be rows drawn i.i.d.\ from an unknown population $P$. A \emph{row predicate} $r$ (range, domain, not-null, type, pattern, non-negativity) has population satisfaction $\theta(r)=P(r(X)=1)$ and is \emph{valid} if $\theta(r)\geq\pz$; a correlation rule is valid if $|\rho|\geq\rho_0$; a dependency $A\to B$ is valid if a row's $B$ value agrees with its group's value at rate at least $\pz$. A proposer maps $D$ to candidates $\{r_1,\dots,r_m\}$; a certifier accepts a subset, and an accepted invalid rule is a \emph{false certification}. We use $\pz=0.95$, $\alpha=0.05$ and $\rho_0=0.7$. The difficulty is that the candidates depend on $D$: the binomial test of $H_0:\theta(r)\leq\pz$ is exact for a fixed $r$ but not for $r=r(D)$.
+
+\begin{proposition}[In-sample illusion]
+\label{prop:illusion}
+Let $r_n=[X_{(1)},X_{(n)}]$ be the observed range of a continuous column and $C_n=\theta(r_n)$ its coverage. Then $C_n\sim\mathrm{Beta}(n-1,2)$ and
+\begin{equation}
+\delta_n(\pz):=P(C_n<\pz)=n\pz^{\,n-1}-(n-1)\pz^{\,n}.
+\label{eq:wilks}
+\end{equation}
+The in-sample test returns $p=\pz^{\,n}$ and certifies $r_n$ for every $n\geq59$, yet $\delta_{59}=0.199$ and $\delta_n>0.05$ for all $n\leq92$.
+\end{proposition}
+\begin{proof}
+$F(X_i)$ are i.i.d.\ uniform and $C_n$ is the range of $n$ uniforms, which is $\mathrm{Beta}(n-1,2)$~\cite{david2003order}; its CDF at $g$ is $ng^{n-1}-(n-1)g^n$. All sample rows satisfy $r_n$, so the in-sample $p$-value is $\pz^n<0.05$ iff $n\geq59$.
+\end{proof}
+
+The in-sample $p$-value is a deterministic function of $n$ and says nothing about future rows. A profile of $k$ ranges from $n$ rows flags a clean future row with expected probability up to $2k/(n+1)$, since $E[1-C_n]=2/(n+1)$: with ten columns and 50 rows, up to 39\%. Correlations and dependencies fail differently. A permutation test of independence certifies association, not the claimed strength $|\rho|\geq0.7$; and a dependency proposed because 90\% of its groups are pure is mostly supported by singleton groups, which are pure by definition (in a probe of 628 proposed dependencies, those that later failed had a median of 3 repeated groups out of 15).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_in_sample_illusion.pdf}
+\caption{The in-sample illusion. (a) The in-sample test reports $p=0.95^n$ (dashed) for an observed range, but the probability that the range covers less than 95\% of future rows is $\delta_n(0.95)$ (solid); for $59\leq n\leq92$ the range is certified although its risk exceeds $\alpha$. (b) Share of accepted ranges that fail on unseen rows, pooled over 14 datasets and 12 samples per size.}
+\label{fig:illusion}
+\end{figure}
+
+\Cref{fig:illusion}b confirms \cref{prop:illusion} on real data. Heuristic profiling, which accepts every observed range, produces ranges that fail on unseen rows in 50.5\% of cases at $n=20$ and 13.8\% at $n=50$; the in-sample test declines below $n=59$ and then certifies the same ranges, 11.3\% of which fail at $n=60$. \verdict{} certifies no range below $n=93$, and over all sizes 30 of its 7{,}975 certified ranges (0.38\%) failed, against 2.1\% for in-sample validation and 10.3\% for heuristic profiling.
+
+\section{The VERDICT system}
+\label{sec:certificates}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_architecture.pdf}
+\caption{\verdict{} routes each proposed rule to a test that matches its claim, corrects all tests jointly and returns certified, graded or advisory rules with their evidence.}
+\label{fig:architecture}
+\end{figure}
+
+\verdict{} (\cref{fig:architecture}) profiles the table, collects candidates from its templates or from any external proposer (an LLM, a profiler or a person, in a common JSON format), certifies each candidate with a claim-matched test, corrects all $m$ $p$-values together with BH at level $\alpha$, and reports every rule with its test, $p$-value, $q$-value and certified coverage. \Cref{tab:example} shows part of its output for 100 rows of the Adult census data, next to what happened on 20{,}000 unseen rows.
+
+\begin{table}[t]
+\caption{Part of \verdict{}'s output for $n=100$ rows of Adult, and whether each rule held on 20{,}000 unseen rows (BH-adjusted $q$; G: graded claim).}
+\label{tab:example}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lllcl}
+\toprule
+Rule & Test & $q$ & Decision & Unseen \\
+\midrule
+age not null & binomial & 0.016 & certified & holds \\
+education $\to$ education\_num & row agreement & 0.023 & certified & holds \\
+age $\in[17,80]$ & order statistics & 0.064 & advisory, $\gamma^*$=0.953 & holds \\
+fnlwgt unique & not identifier & 1.0 & advisory & fails \\
+capital\_gain $\to$ age & row agreement & 1.0 & rejected & fails \\
+age $\in$ observed values & split domain & 1.0 & rejected & fails \\
+native\_country $\in$ obs. & split domain & 1.0 & G: $\geq$0.828 & 0.946 \\
+sex $\in\{$F, M$\}$ & split domain & 0.064 & G: $\geq$0.95 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Claim-matched certificates}
+\paragraph{Ranges} For an observed range on $n$ non-missing values, \verdict{} uses the tolerance $p$-value $\delta_n(\pz)$ of \cref{eq:wilks}.
+\begin{theorem}[Tolerance certification]
+\label{thm:wilks}
+For i.i.d.\ $X_1,\dots,X_n$ from any distribution $F$, continuous or not, $P(C_n<\pz)\leq\delta_n(\pz)$. Certifying $r_n$ only when $\delta_n(\pz)\leq\alpha$ therefore gives $P(\text{certify and }C_n<\pz)\leq\alpha$.
+\end{theorem}
+\begin{proof}
+Write $X_i=F^{-1}(U_i)$ with $U_i$ uniform and $F^{-1}$ the non-decreasing generalised inverse. For $u\in[U_{(1)},U_{(n)}]$, $F^{-1}(u)\in[X_{(1)},X_{(n)}]$, so $C_n\geq U_{(n)}-U_{(1)}$, whose law is $\mathrm{Beta}(n-1,2)$.
+\end{proof}
+\begin{corollary}[Certified coverage]
+\label{cor:coverage}
+With confidence $1-\alpha$ the observed range covers at least $\gamma^*(n)$, the solution of $\delta_n(\gamma)=\alpha$: $\gamma^*(20)=0.784$, $\gamma^*(50)=0.909$, $\gamma^*(93)=0.950$, $\gamma^*(500)=0.991$. Ranges are certifiable at $\pz=0.95$ from $n=93$.
+\end{corollary}
+For a one-sided bound such as non-negativity the coverage is $\mathrm{Beta}(n,1)$ and $P(C<\pz)=\pz^n$, so the binomial test is exact for it from $n=59$: the illusion is specific to rules fitted on two or more sides.
+
+\paragraph{Domains} A domain rule claims that at least $\pz$ of future values lie in the set $D$ of values seen in the sample. \verdict{} certifies it by sample splitting~\cite{cox1975datasplitting}: a random third $A$ of the rows builds $D_A\subseteq D$, and the exact binomial test of $H_0:P(X\in D_A)<\pz$ runs on the other two thirds $B$.
+\begin{proposition}[Split domain certificate]
+\label{prop:domain}
+For i.i.d.\ rows and a data-independent split, $P\big(\text{certify and }P(X\in D)<\pz\big)\leq\alpha$.
+\end{proposition}
+\begin{proof}
+Given $A$, $D_A$ is fixed and the $B$-rows are i.i.d.\ and independent of it, so the test is exact for $c_A=P(X\in D_A\mid A)$. Since $D_A\subseteq D$, $P(X\in D)<\pz$ implies $c_A<\pz$; average over $A$.
+\end{proof}
+The certificate vouches for $D_A$ and deploys the larger $D$; it is conservative and needs $n\geq88$. Candidates are categorical, Boolean and integer columns with at most 120 and at most $n/2$ distinct values. In a Monte Carlo study (uniform, geometric and Zipf distributions, $n=60$-$500$, 2{,}000 replications each) the split test falsely certified at most 0.7\% of samples, whereas the in-sample test certified every domain and was wrong in up to 100\% of samples with heavy tails.
+
+\paragraph{Row predicates and correlations} Not-null, type, pattern and non-negativity rules are fixed predicates; \verdict{} uses the exact one-sided binomial test. A correlation candidate is tested for the claimed strength, $H_0:|\rho|\leq\rho_0$, with the one-sided Fisher-$z$ statistic $z=(\operatorname{artanh}|r|-\operatorname{artanh}\rho_0)\sqrt{n-3}$~\cite{fisher1915frequency}, not for mere association. Uniqueness is certified only for columns tagged as identifiers, because a duplicate-free sample says little about duplicates in the population.
+
+\paragraph{Dependencies} Only rows that could contradict $A\to B$ carry evidence. Within each $A$-group, taken in table order, the first row fixes the $B$ value and every later row is a trial that succeeds if it repeats that value; singleton groups contribute nothing. With $K$ successes in $N$ trials, $p=P(\mathrm{Bin}(N,\pz)\geq K)$.
+\begin{proposition}[Row-agreement test]
+\label{prop:fd}
+Let $q_a=\max_bP(B=b\mid A=a)$. Under $H_0:q_a\leq\pz$ for all $a$, $K$ is stochastically dominated by $\mathrm{Bin}(N,\pz)$ given the group sizes, so the test is exact for a pre-specified pair. If the pair is proposed from a random half of the rows and tested on the other half (\verdict{}-X), it is exact for proposed dependencies.
+\end{proposition}
+\begin{proof}
+Given the first row of each group, later rows of group $a$ match it independently with probability at most $q_a\leq\pz$. Under splitting the tested pair is a function of the first half only, which is independent of the second.
+\end{proof}
+
+\paragraph{Multiplicity and the permutation budget} All $p$-values of a table are corrected with BH (Benjamini-Yekutieli~\cite{benjamini2001dependency} is available). Ordered, temporal, sum and conditional rules use add-one permutation $p$-values~\cite{phipson2010permutation}, which cannot fall below $1/(B+1)$. A widely used necessary condition is $B\geq m/\alpha-1$; it holds for one strong signal but not in general, because BH is step-up.
+\begin{theorem}[Permutation budget under BH]
+\label{thm:budget}
+If every permutation $p$-value is at least $1/(B+1)$, $s=\#\{i:p_i\leq\alpha\}$, and BH rejects a permutation-tested hypothesis, then $B\geq m/(s\alpha)-1$.
+\end{theorem}
+\begin{proof}
+BH rejects the $R$ smallest $p$-values with $p_{(R)}\leq R\alpha/m\leq\alpha$, so $R\leq s$ and a rejected permutation $p$-value satisfies $1/(B+1)\leq s\alpha/m$.
+\end{proof}
+On eighteen labelled datasets the default $B=200$ was below $m/\alpha-1$ for every table, yet BH certified 167 of 228 permutation-tested candidates, as \cref{thm:budget} allows and the single-signal bound does not.
+
+\subsection{Graded certificates}
+\label{sec:graded}
+A binary verdict wastes information on small samples: a range from 40 rows cannot be certified at 0.95, but it can be certified at a lower coverage. The graded mode \verdict{}-G keeps every rule certified at $\pz$ and returns each remaining domain, not-null, type, pattern and non-negativity candidate with the largest coverage $\hat\gamma$ that the sample certifies at confidence $1-\alpha$, provided $\hat\gamma\geq t$ for a threshold $t$ (default 0.75): the one-sided Clopper-Pearson bound~\cite{clopper1934} on the success rate for fixed predicates, and on the share of $B$ inside $D_A$ for domains. Uncertifiable ranges stay advisory with $\gamma^*(n)$ (grading them as well gives the variant \verdict{}-G+R).
+\begin{proposition}[Graded claims]
+\label{prop:graded}
+Each rule returned by \verdict{}-G satisfies $P(\theta(r)<\hat\gamma)\leq\alpha$, for every threshold $t$.
+\end{proposition}
+\begin{proof}
+The Clopper-Pearson bound $L$ satisfies $P(\theta<L)\leq\alpha$ for every $\theta$; for domains it applies to $c_A$ given $A$ and $\theta(D)\geq c_A$; for ranges $\hat\gamma=\gamma^*(n)$ and \cref{thm:wilks} applies. Returning only rules with $\hat\gamma\geq t$ restricts the event.
+\end{proof}
+The guarantee holds rule by rule, as for tolerance intervals and conformal prediction~\cite{angelopoulos2023conformal}, not as a false discovery rate. Raising $t$ removes graded rules without weakening any claim, so $t$ trades recall against false alarms under the same guarantee. \Cref{tab:samplesize} summarises what each certificate can promise at a given sample size.
+
+\begin{table}[t]
+\caption{What a sample of $n$ rows can certify at $\alpha=0.05$: smallest $n$ for a 95\% claim, and the coverage certified for a rule that holds on every sample row.}
+\label{tab:samplesize}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llcccc}
+\toprule
+Rule & Certificate & $n_{\min}$ & $n=50$ & $n=100$ & $n=300$ \\
+\midrule
+Range (two-sided) & order statistics & 93 & 0.909 & 0.953 & 0.984 \\
+Domain (observed) & split, 2/3 tested & 88 & 0.916 & 0.956 & 0.985 \\
+Predicate, one-sided & exact binomial & 59 & 0.942 & 0.970 & 0.990 \\
+Dependency & row agreement & 59 trials & \multicolumn{3}{c}{depends on repeated groups} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Time-ordered rows}
+\label{sec:dependent}
+For logs and sensor tables the rows are serially dependent and $n$ consecutive rows carry less information than $n$ independent ones. \verdict{}-T estimates a dependence length $b$, the smallest lag at which the rank autocorrelation of every numeric column falls below 0.1, and runs every test on rows $1,1+b,1+2b,\dots$; if $b>n/10$ it certifies nothing and reports that the window is too short.
+\begin{proposition}[Thinning]
+\label{prop:dependent}
+If the rows are strictly stationary and $m$-dependent and $b>m$, the thinned rows are i.i.d.\ with the marginal law, so \cref{thm:wilks,prop:domain,prop:graded} apply exactly; ranges and domains proposed from all rows contain the thinned rules and inherit their certificates. For $\beta$-mixing rows the error probability rises by at most $(\lceil n/b\rceil-1)\beta(b)$.
+\end{proposition}
+\begin{proof}
+Rows more than $m$ apart are independent and identically distributed by stationarity; coverage is monotone in the deployed set; the mixing bound follows from the blocking argument of Yu~\cite{yu1994mixing}.
+\end{proof}
+
+\paragraph{Cost} Profiling and the exact tests are linear in the table; dependency candidates are pairwise in the columns; permutation tests cost $O(Bn)$ each and can stop early with a sequential Clopper-Pearson rule. Because ranges, domains, correlations and dependencies need no permutations, a certification run of the hold-out benchmark took 0.13\,s on average on a CPU, against 4.6\,s for in-sample validation with $B=200$; full labelled datasets of up to 32{,}561 rows and 65 columns took under 3.5\,s. \Cref{fig:scalability} shows that both stages scale linearly in the number of rows on synthetic mixed-type tables: certifying one million rows and 60 columns (260 candidates) took 17.7\,s on two CPU cores, and profiling with pairwise dependency proposal 239\,s.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig12_scalability.pdf}
+\caption{Runtime of \verdict{}+D on synthetic mixed-type tables (median of three runs, two CPU cores).}
+\label{fig:scalability}
+\end{figure}
+
+\section{Experimental setup}
+\label{sec:setup}
+\paragraph{Hold-out benchmark} Fourteen public datasets with 4{,}177 to 58{,}000 rows serve as populations: Abalone, Adult, Air Quality, Bank Marketing, Bike Sharing, Online Shoppers and Mushroom from UCI~\cite{uci_repo}, California Housing from scikit-learn~\cite{pedregosa2011sklearn}, MAGIC, Letter, Nursery and Shuttle from PMLB~\cite{olson2017pmlb}, and Diamonds and NYC Taxis from the seaborn repository~\cite{waskom2021seaborn}. For each of 11 sample sizes from 20 to 500 rows and 12 seeds we draw a sample, run every method on it, and judge each accepted rule on up to 20{,}000 unseen rows: a row predicate is valid if it holds on at least 95\% of them, a correlation if $|r|\geq0.7$ and a dependency if at least 90\% of its held-out groups are pure (\cref{sec:validity} also reports the claim-matched agreement criterion), giving 1{,}848 runs per method. For error detection, 10\% of 2{,}000 held-out rows are corrupted (missing value, outlier, unseen category or swap) and every method's rules flag rows; we report row-level F1 and the share of intact rows flagged.
+
+\begin{table}[t]
+\caption{Populations of the hold-out benchmark.}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrl}
+\toprule
+Dataset & Rows & Cols & Source \\
+\midrule
+Abalone & 4{,}177 & 9 & UCI \\
+Adult Census & 32{,}561 & 15 & UCI \\
+Air Quality & 9{,}357 & 14 & UCI \\
+Bank Marketing & 41{,}188 & 21 & UCI \\
+Bike Sharing (hourly) & 17{,}379 & 17 & UCI \\
+California Housing & 20{,}640 & 9 & scikit-learn \\
+Online Shoppers & 12{,}330 & 18 & UCI \\
+Mushroom & 8{,}124 & 23 & UCI \\
+Diamonds & 53{,}940 & 10 & seaborn \\
+NYC Taxis & 6{,}433 & 14 & seaborn \\
+MAGIC Gamma Telescope & 19{,}020 & 11 & PMLB \\
+Letter Recognition & 20{,}000 & 17 & PMLB \\
+Nursery & 12{,}958 & 9 & PMLB \\
+Shuttle (Statlog) & 58{,}000 & 10 & PMLB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Real errors} Six dirty/clean table pairs of the Raha benchmark~\cite{mahdavi2019raha} (Hospital, Flights, Beers, Rayyan, Movies, Tax; 1{,}000 to 200{,}000 rows, 41\% to 100\% of rows erroneous). Rules are mined from $n\in\{100,200,300,500\}$ rows (five seeds) taken from the clean table (a trusted reference batch) or from the dirty table, and applied to the remaining dirty rows loaded with the sample's schema; a row is erroneous if any cell differs from the clean table.
+
+\paragraph{Other workloads} Time-ordered data (Beijing hourly PM2.5 records~\cite{liang2015beijing} and simulated AR/MA series), a free local LLM (Qwen2.5-1.5B-Instruct~\cite{qwen2025qwen25} run with llama.cpp~\cite{llamacpp} on two CPU cores), a synthetic proposer of controlled quality, and twelve datasets with author-specified rules for a labelled benchmark (\cref{sec:more}).
+
+\paragraph{Baselines} \emph{Heuristic profiling} accepts observed ranges, domains and completeness rules as in common profilers. \emph{Deequ} is a port of the six rules of Deequ's default suggestion set (completeness, retained completeness, type, categorical range, fractional categorical range, non-negativity) written from its source code~\cite{deequ_source}. \emph{In-sample} (IS) applies binomial and permutation tests to the sample with BH, the procedure that \cref{prop:illusion} analyses. \verdict{} variants: strict \verdict{}+D (templates with certified domains; plain \verdict{} without domains), \verdict{}-X (split dependencies), \verdict{}-G (graded) and \verdict{}-T (thinned).
+
+\section{Results}
+\label{sec:results}
+\subsection{Rule validity}
+\label{sec:validity}
+
+\begin{table}[t]
+\caption{Hold-out benchmark (14 datasets, $n=20$-$500$, 12 seeds; 1{,}848 runs per method). Invalid: accepted rules that fail on unseen rows (for graded rules, that fall below their own claim). FDP: invalid share of accepted rules. Valid/run and detection F1 are means over runs with $n\geq100$.}
+\label{tab:holdout}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Accepted & Invalid & FDP\,(\%) & Valid/run & F1 \\
+\midrule
+Heuristic profiling & 72{,}530 & 3{,}223 & 4.44 & 38.5 & 0.691 \\
+Deequ (port) & 56{,}558 & 1{,}434 & 2.54 & 31.0 & 0.663 \\
+In-sample (IS) & 62{,}494 & 2{,}578 & 4.13 & 44.8 & 0.675 \\
+\verdict{} & 52{,}291 & 590 & 1.13 & 44.7 & 0.704 \\
+\verdict{}+D & 56{,}163 & 562 & 1.00 & 49.5 & \textbf{0.733} \\
+\verdict{}-X & 53{,}550 & \textbf{428} & 0.80 & 48.9 & 0.728 \\
+\verdict{}-G & 81{,}570 & 592 & \textbf{0.73} & \textbf{51.2} & 0.707 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_holdout_main.pdf}
+\caption{Hold-out benchmark by sample size: (a) invalid share of accepted rules, (b) share of unseen rows flagged, (c) valid rules per run, with 95\% confidence intervals over 168 runs per point.}
+\label{fig:holdout}
+\end{figure*}
+
+\Cref{tab:holdout,fig:holdout} show that certification removes most invalid rules. \verdict{} accepted 77\% fewer invalid rules than in-sample validation (fewer in 1{,}062 runs and more in 51, paired Wilcoxon $p=6.3\times10^{-119}$) and 59\% fewer than the Deequ rules ($p=1.8\times10^{-54}$), and flagged 1.9\% of unseen rows against 4.6\% for IS; every \verdict{} variant has a pooled FDP between 0.7\% and 1.1\%. The gain is largest where \cref{prop:illusion} predicts: for $59\leq n\leq92$, IS accepts every observed range and 2.2\% of its rules fail, while \verdict{} certifies no range there. From $n=100$ \verdict{} keeps as many valid rules as IS (44.7 against 44.8 per run) at a third of its FDP.
+
+The improvement is consistent across populations (\cref{fig:perdataset}): \verdict{} has the lowest FDP of the four methods shown on 9 of the 14 datasets, and \verdict{}+D a lower FDP than in-sample validation on all 14 and than Deequ on 10. The level $\alpha$ behaves as intended: on a subset of 336 runs the pooled FDP of \verdict{}+D was 0.45\%, 0.74\%, 0.90\% and 1.67\% for $\alpha=0.01,0.05,0.10,0.20$, while valid rules per run rose from 29.8 to 46.3.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_holdout_by_dataset.pdf}
+\caption{False discovery proportion per dataset, pooled over sample sizes and seeds.}
+\label{fig:perdataset}
+\end{figure*}
+
+Certified domains add value without adding risk: \verdict{}+D certified 4{,}097 domains, none of which failed on unseen rows, whereas 158 of the 7{,}657 categorical-range rules of Deequ failed; it raised the valid rules per run at $n\geq100$ to 49.5 (10\% more than IS, $p=4.2\times10^{-45}$). Dependencies, judged by the claim the row-agreement test certifies (held-out agreement $\geq0.95$), failed in 1.1\% of the 2{,}535 certified by \verdict{}+D and in 0.4\% of the 1{,}784 certified by the exact split version \verdict{}-X, and every certified dependency predicted the right-hand value of at least 95\% of unseen rows from the mapping learned on the sample. A stricter criterion, that 90\% of held-out groups be completely pure, fails 14\% of them, because one deviating row among 20{,}000 makes a group impure.
+
+\subsection{Error detection and graded certificates}
+\label{sec:detection}
+From $n=100$, \verdict{}+D caught 80.4\% of corrupted rows, more than any other method, with F1 0.733 (higher than IS in 443 runs and lower in 28; higher than Deequ in 615 and lower in 165; one-sided $p<10^{-66}$). \begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_error_detection.pdf}
+\caption{Injected-error detection by sample size: (a) F1, (b) recall, (c) share of intact rows flagged; 95\% confidence intervals.}
+\label{fig:detection}
+\end{figure*}
+
+\Cref{fig:detection} shows detection by sample size and \cref{tab:detection} breaks it down by error type: certified domains raise the recall of unseen categories from 0.698 to 0.787, and \verdict{}-X trades a little recall for the highest precision among the \verdict{} variants.
+
+\begin{table}[t]
+\caption{Injected errors, $n\geq100$ (840 runs per method): recall by error type, overall recall, share of intact rows flagged, precision and F1.}
+\label{tab:detection}
+\footnotesize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{lcccccccc}
+\toprule
+Method & Miss. & Outl. & Unseen & Swap & Rec. & Intact & Prec. & F1 \\
+\midrule
+Heuristic & 0.737 & 0.766 & 0.678 & 0.697 & 0.736 & 0.044 & 0.706 & 0.691 \\
+Deequ & 0.525 & 0.519 & 0.537 & 0.520 & 0.525 & \textbf{0.006} & \textbf{0.931} & 0.663 \\
+IS & 0.765 & 0.792 & 0.723 & 0.731 & 0.765 & 0.078 & 0.665 & 0.675 \\
+\verdict{} & 0.748 & 0.772 & 0.698 & 0.712 & 0.748 & 0.043 & 0.711 & 0.704 \\
+\verdict{}+D & 0.804 & 0.812 & 0.787 & 0.777 & 0.804 & 0.045 & 0.707 & \textbf{0.733} \\
+\verdict{}-X & 0.792 & 0.802 & 0.768 & 0.761 & 0.792 & 0.044 & 0.716 & 0.728 \\
+\verdict{}-G & \textbf{0.830} & \textbf{0.836} & \textbf{0.828} & \textbf{0.808} & \textbf{0.830} & 0.066 & 0.647 & 0.707 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Strict certification has a blind spot below about 75 rows, where it certifies too little to detect anything (F1 0.20 for $20\leq n\leq90$). Graded certificates close it. For $20\leq n\leq90$ only 0.07\% of the single-column claims of \verdict{}-G failed, against 3.1\% for Deequ and 7.4\% for heuristic profiling, it kept 30\% more valid rules than Deequ (37.7 against 28.9 per run, $p=3.2\times10^{-147}$) and its F1 was 0.599 against Deequ's 0.606 (0.574 against 0.553 at $n=20$). Over all sample sizes \verdict{}-G had the highest mean F1 of every method (0.648 against 0.632 for Deequ, $p=3.0\times10^{-13}$). Its 25{,}407 graded claims held in 99.9\% of cases and in at least 99.6\% within every claim band, against the 95\% that \cref{prop:graded} guarantees. Grading ranges too (\verdict{}-G+R) flags 20\% of intact rows at small $n$, which is why ranges are left advisory by default (\cref{fig:graded}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig9_graded_certificates.pdf}
+\caption{Graded certificates. (a) Share of accepted single-column rules failing their claim (0.95, or $\hat\gamma$ for graded rules) by $n$. (b) Calibration of the 25{,}407 graded claims of \verdict{}-G: mean claimed and held-out coverage per claim band and the share of claims that held. (c) Detection F1 for $n\leq100$ with 95\% confidence intervals.}
+\label{fig:graded}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_graded_tradeoff.pdf}
+\caption{Detection F1 against the share of clean rows flagged. The threshold $t$ of \verdict{}-G traces a curve with the same per-rule guarantee at every point ($t=0.95$ is strict \verdict{}+D); baselines are points. (a) Injected errors, $n=20$-$90$. (b, c) Real errors, $n\geq100$, rules mined from clean and from dirty rows.}
+\label{fig:tradeoff}
+\end{figure*}
+
+The threshold $t$ trades recall against false alarms (\cref{fig:tradeoff}). At $t=0.85$ and $20\leq n\leq90$, \verdict{}-G reached F1 0.613 against Deequ's 0.606 (higher in 348 runs, lower in 279, $p=0.004$) while flagging 2.6\% instead of 2.9\% of intact rows, so it matches or exceeds the strongest baseline on both axes in the regime where strict certification is silent.
+
+\subsection{Real errors}
+\begin{table*}[t]
+\caption{Real errors (Raha): row-level detection F1 on dirty rows outside the mining sample, mean over $n\in\{100,\dots,500\}$ and five seeds (120 runs per method). FA: share of truly clean rows flagged.}
+\label{tab:real}
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & Heur. & Deequ & IS & \verdict{} & \verdict{}+D & \verdict{}-G \\
+\midrule
+Hospital & 0.373 & 0.852 & 0.533 & 0.594 & 0.764 & \textbf{0.856} \\
+Flights & 0.752 & \textbf{0.821} & 0.752 & 0.752 & 0.752 & 0.811 \\
+Beers & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} \\
+Rayyan & 0.180 & 0.143 & 0.180 & 0.180 & 0.177 & \textbf{0.261} \\
+Movies & 0.858 & 0.110 & 0.390 & 0.388 & 0.388 & \textbf{0.882} \\
+Tax & 0.086 & 0.031 & \textbf{0.576} & 0.081 & 0.045 & 0.505 \\
+\midrule
+Mean F1 (clean mining) & 0.541 & 0.493 & 0.572 & 0.499 & 0.521 & \textbf{0.719} \\
+FA (\%) & 7.1 & \textbf{1.2} & 7.1 & 4.3 & 4.3 & 12.1 \\
+Mean F1 (dirty mining) & 0.073 & 0.016 & 0.158 & 0.063 & 0.076 & \textbf{0.332} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+On natural errors (\cref{tab:real}) the strict methods are close (mean F1 0.49 to 0.57; \verdict{}+D against Deequ $p=0.20$), and which one wins depends on whether a dataset's errors violate domains (Hospital typos), formats (Movies) or dependencies (Tax). \verdict{}-G was the best detector: F1 0.719 with a trusted batch, higher than heuristic profiling (69 runs against 18, $p=2.4\times10^{-13}$), Deequ ($p=1.1\times10^{-11}$) and IS ($p=7.9\times10^{-9}$), and best or within 0.08 of the best on every table. Its default threshold flags 12.1\% of the clean rows; at $t=0.925$ it still reaches F1 0.592 with 6.5\% flagged, better than heuristic profiling and IS on both axes (\cref{fig:tradeoff}b). Only Deequ flags fewer clean rows (1.2\%), at the lowest F1. When rules are mined from the dirty table itself, strict rules absorb the errors and every strict method fails (F1 at most 0.16); graded rules claim only the coverage the dirty sample supports and still detect errors (F1 0.332).
+
+\subsection{Proposers: a free LLM and a stress test}
+\label{sec:llm}
+\begin{table}[t]
+\caption{Free local LLM (Qwen2.5-1.5B-Instruct) as proposer: 84 runs (14 datasets, $n\in\{50,100,300\}$, two seeds). Detection columns average the 56 runs with $n\geq100$.}
+\label{tab:llm}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Accept. & Invalid & FDP\,\% & Intact\,\% & F1 \\
+\midrule
+LLM, accept all & 1{,}612 & 253 & 15.69 & 15.65 & 0.504 \\
+LLM + \verdict{} & 860 & \textbf{4} & \textbf{0.47} & \textbf{1.66} & 0.545 \\
+Templ.\ + LLM + \verdict{} & 3{,}506 & 32 & 0.91 & 5.12 & \textbf{0.690} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig10_stress_proposer.pdf}
+\caption{\verdict{} behind a synthetic proposer with 0\%-75\% flawed proposals: (a) invalid share of proposed and certified rules, (b) share of valid proposals certified, by $n$ (224 runs and 7{,}737 proposals per level).}
+\label{fig:stress}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_llm_certification.pdf}
+\caption{Free local LLM as proposer, by sample size (two seeds per cell): (a) invalid share of accepted rules, (b) intact rows flagged, (c) detection F1.}
+\label{fig:llm}
+\end{figure*}
+
+A free 1.5B-parameter LLM, prompted with a profile and 15 rows of each sample, proposed rules of which 15.7\% failed on unseen rows (\cref{tab:llm}); every uniqueness and correlation guess at $n=100$ was wrong. \verdict{} kept 860 of the 1{,}612 proposals and only 4 of the 253 invalid ones ($p=5.5\times10^{-6}$), and cut the share of intact rows flagged from 15.7\% to 1.7\% without lowering F1. To test proposers of any quality, a synthetic proposer mixed sound proposals with the typical mistakes of small samples and LLMs: central 5\%-95\% quantiles presented as 95\% ranges, ranges cut at the median, domains truncated to the most frequent values, correlations claimed at 0.7 for $0.4\leq|r|<0.7$, and arbitrary dependencies. As the invalid share of the proposals grew from 8.1\% to 72.4\%, the invalid share of certified rules stayed between 0.9\% and 1.6\%, and \verdict{} removed 92.0\% to 99.6\% of the invalid proposals (\cref{fig:stress}). A worse proposer costs power, not validity: with $n\geq200$ \verdict{} certified 85\% to 96\% of the valid proposals at every flaw level. Scripts that score responses from larger models (Qwen2.5 3B to 32B on a free GPU) with the same protocol are part of the artifact.
+
+\subsection{Time-ordered data}
+In 2{,}000-replication simulations of AR(1) series ($\phi$ up to 0.95) and a 5-dependent moving average, the i.i.d.\ range certificate was wrong in up to 88.5\% of samples, while \verdict{}-T issued a false certificate in at most 2.75\% of samples overall and 0.05\% for dependent series, at the price of needing about $93b$ rows. On the Beijing hourly PM2.5 records (43{,}824 rows), rules mined from 200 to 2{,}000 consecutive hours and judged on the next 2{,}000 hours failed at rates of 12.6\% (heuristic), 12.7\% (Deequ), 13.8\% (IS) and 17.8\% (\verdict{}+D with i.i.d.\ tests). \verdict{}-T estimated dependence lengths of 21 to 201 hours and certified nothing in 39 of 40 windows: the honest answer, since a few weeks of weather do not describe the next twelve.
+
+\subsection{Validity under controlled distributions}
+\Cref{tab:montecarlo} collects the Monte Carlo checks, in which the true coverage of each certified rule is known exactly. In every setting the certificates of \verdict{} stay at or below the nominal 5\%, while the in-sample or i.i.d.\ alternative is wrong in up to all samples.
+
+\begin{table}[t]
+\caption{Monte Carlo validity (2{,}000 replications per setting): largest share of samples in which a rule was certified although its true coverage was below 95\%.}
+\label{tab:montecarlo}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccc}
+\toprule
+Setting (settings) & \verdict{} & Alternative & Alternative test \\
+\midrule
+Observed domain (54) & 0.7\% & 100\% & in-sample binomial \\
+Range, AR/MA series (24) & 2.75\% & 88.5\% & i.i.d.\ order statistics \\
+Range, i.i.d.\ (Prop.~2.1) & $\leq$5\% & 19.9\% & in-sample binomial \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Further results}
+\label{sec:more}
+On the labelled benchmark (twelve small datasets with author-specified rules, supported by a two-annotator pilot with $\kappa=0.734$ on 50 rules), certification left rule recovery unchanged (F1 0.818 against 0.817 for IS) while replacing uninformative in-sample confidences by certified coverage. Sequential permutation testing saved 24\% of the permutations without changing any of 228 decisions, and the permutation $p$-values and BH adjustments match an independent implementation exactly. Prompted with column names, types and a few rows, GPT-4o-mini and Claude Sonnet 4.5 recovered the labelled rules of four datasets with mean F1 0.734 and 0.757 but attached no evidence to them, which motivates the proposer-certifier split of \cref{sec:llm}. Proofs, per-dataset results and all statistical analyses are in the extended version included in the artifact.
+
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{What certification buys} \verdict{} does not find more rules than a profiler; it tells which of them can be trusted and how far. Its strict mode removes the majority of invalid rules at no loss of valid ones from about 100 rows, its graded mode replaces a refusal by an honest weaker claim, and its thinned mode replaces a silent failure on dependent rows by an explicit refusal. Because certificates are attached to claims rather than to a proposer, the same layer serves templates, profilers, people and LLMs (\cref{sec:llm}).
+
+\paragraph{Choosing a mode} Use \verdict{}+D when false alarms are costly and $n\geq100$; use \verdict{}-G below 100 rows or when recall matters, and tune $t$ along \cref{fig:tradeoff}, since every threshold carries the same per-rule guarantee; use \verdict{}-X when dependency claims must be exact; use \verdict{}-T for logs and sensor tables. Mine rules from a trusted reference batch whenever one exists: strict rules mined from dirty rows absorb the errors.
+
+\paragraph{Limitations and threats to validity} The guarantees assume i.i.d.\ rows, or stationary rows with short-range dependence for \verdict{}-T, which is conservative and certifies nothing when the dependence is long relative to the window; drift and samples taken after filtering are outside the guarantees. The Fisher-$z$ test is asymptotic. Graded claims hold rule by rule, not as a false discovery rate. The hold-out benchmark judges rules on the remaining rows of the same dataset, which may contain errors, so its false alarms are an upper bound; it covers 14 populations, and the real-error benchmark six tables whose errors are partly synthetic by design. The Deequ baseline is a faithful port of its suggestion rules, not the Spark library, and the LLM experiment uses one small open model; the synthetic proposer shows that validity does not depend on the proposer, and the artifact includes scripts to score larger models with the same protocol.
+
+\section{Related work}
+\paragraph{Data validation and constraint suggestion} Data profiling~\cite{abedjan2015profiling} and data-quality management~\cite{wang1996beyond,pipino2002dataquality,fan2012foundations,dasu2003exploratory} have long treated automatic constraint suggestion as a core task. Deequ suggests constraints from column profiles and verifies them incrementally at scale~\cite{schelter2018deequ}; Great Expectations builds expectation suites from profiled data~\cite{gx_docs}; TFDV infers a schema from training data and checks every new batch against it~\cite{breck2019datavalidation}. Auto-Validate infers domain patterns for string columns from a data lake~\cite{song2021autovalidate}, Auto-Test learns semantic-domain constraints from table corpora with statistical tests~\cite{chen2025autotest}, and partition-summarisation methods compare batch statistics over time~\cite{redyuk2021automating,shankar2023gate}. These systems assume large tables, long batch histories or large corpora, and the ranges, domains and thresholds they suggest are read off the observed data without a statement of how likely they are to hold on future rows. \verdict{} is complementary: it certifies, grades or rejects their suggestions, and our Deequ port shows how much of Deequ's own output a certificate would keep.
+
+\paragraph{Dependency and rule discovery} Discovering quality rules~\cite{chiang2008discovering}, conditional functional dependencies~\cite{bohannon2007conditional} and denial constraints~\cite{chu2013denial} has a mature literature. TANE~\cite{huhtala1999tane}, HyFD~\cite{papenbrock2016hyfd} and the algorithms compared in~\cite{papenbrock2015fd,papenbrock2015metanome} find exact and approximate dependencies efficiently; CORDS~\cite{ilyas2004cords} finds correlations and soft dependencies from samples; recent work studies probabilistic~\cite{duan2025probabilistic}, measured~\cite{parciak2025measuring} and streaming~\cite{caruccio2025nonblocking} approximate dependencies. These methods optimise completeness and efficiency on large relations; \verdict{} asks whether a rule seen in a small sample is supported well enough to deploy, and its split row-agreement test can certify the output of any of them.
+
+\paragraph{Error detection and cleaning} NADEEF~\cite{dallachiesa2013nadeef}, KATARA~\cite{chu2015katara}, BigDansing~\cite{khayyat2015bigdansing}, HoloClean~\cite{rekatsinas2017holoclean}, ActiveClean~\cite{krishnan2016activeclean}, Data X-Ray~\cite{wang2015dataxray} and Raha~\cite{mahdavi2019raha} detect and repair errors given rules, labels or configurations. A wrong rule yields wrong repairs, so certified rules are a better input, and the real-error benchmark of Raha lets us test certified rules as detectors.
+
+\paragraph{LLM-generated rules} Foundation models perform cleaning and integration tasks from prompts~\cite{narayan2022foundation}. LLM-DQR generates health-record quality rules~\cite{xie2025llmdqr}; template-guided generation with LLM judges~\cite{schneider2025template}, domain generators~\cite{yang2026generative}, the generate-filter framework LEDQER~\cite{glock2026ledqer} and LLM-generated validators~\cite{akella2025quality} follow the same direction. Several separate generation from filtering; \verdict{} supplies a model-free filter whose error rate does not depend on the proposer (\cref{sec:llm}).
+
+\paragraph{Statistical foundations} \verdict{} builds on distribution-free tolerance intervals from order statistics~\cite{wilks1941tolerance,david2003order}, their modern relative conformal prediction~\cite{angelopoulos2023conformal}, data splitting against selection effects~\cite{cox1975datasplitting}, false discovery rate control~\cite{benjamini1995fdr,benjamini2001dependency}, permutation tests~\cite{fisher1935design,good2005permutation,phipson2010permutation} and blocking arguments for mixing sequences~\cite{yu1994mixing}. To our knowledge, these tools have not been combined to certify automatically proposed data-quality rules, to grade rules that cannot be certified, or to bound the error of certified rules behind arbitrary proposers.
+
+\section{Conclusion}
+Rules read off a small table describe that table. \verdict{} turns them into claims about future data with tests that remain valid although the rules were chosen by looking at the data: it removed most invalid rules on 14 datasets, certified thousands of domains without a failure, detected injected and real errors better than profiling, Deequ's suggestion rules and in-sample validation, stated honest coverage where 95\% could not be supported, refused to certify serially dependent windows that were too short, and kept the error rate of accepted rules near 1\% behind proposers of any quality. It runs on a CPU and can sit behind any profiler or LLM.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

@@ -103,6 +103,24 @@ paper's VERDICT-G+R. Two further presets were run as a sensitivity check and are
 transparency: `holdout_v2_graded_nonneg.csv` (adds non-negativity candidates; no change in
 detection) and `holdout_v2_graded90_nonneg.csv` (minimum claimed coverage 0.90).
 
+### Time-ordered rows (VERDICT-T), trade-off curve, scalability
+
+* `certify_dependent` thins time-ordered rows by the estimated dependence length
+  (Proposition 3.7 in the PVLDB version). In AR/MA simulations the i.i.d. certificate is
+  wrong in up to 88.5% of samples, the thinned one in at most 2.75%. On hourly Beijing
+  PM2.5 data, i.i.d. methods certify 12.6-17.8% invalid rules; VERDICT-T refuses when the
+  window is too short (`experiments/dependence_validity.py`, `experiments/timeseries_benchmark.py`).
+* `experiments/graded_threshold_sweep.py`: F1 vs false alarms for graded thresholds t.
+  At t = 0.85 and n = 20-90, F1 0.613 vs Deequ 0.606 with fewer intact rows flagged.
+* `experiments/scalability.py`: certification of 1M rows x 60 columns in 17.7 s (2 cores).
+* `experiments/alpha_sensitivity.py`: FDP 0.45% / 0.74% / 0.90% / 1.67% at alpha = 0.01-0.20.
+
+### Larger LLMs (free Kaggle GPU)
+
+`experiments/llm_kit/` holds the exact 84 prompts (`prompts.jsonl`), a Kaggle script that
+runs Qwen2.5 3B, 7B, 14B-AWQ and 32B-AWQ with vLLM (`kaggle_generate.py`, GPU T4 x2), and
+`score_responses.py`, which scores the saved responses with the same protocol as the 1.5B run.
+
 ### Exact dependencies (VERDICT-X) and robustness to bad proposers
 
 * `fd_split_candidates` proposes dependencies on half of the sample and tests them on the
