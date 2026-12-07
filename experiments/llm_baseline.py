@@ -227,7 +227,7 @@ def run_llm_baseline(datasets: List[str], output_dir: str, dry_run: bool = False
     for dataset_name in selected:
         df = all_datasets[dataset_name]
         rows.append(evaluate_model("GPT-4o-mini", "gpt-4o-mini", dataset_name, df))
-        rows.append(evaluate_model("Claude Sonnet 4.5", "claude-sonnet-4-5", dataset_name, df, anthropic_model))
+        rows.append(evaluate_model("Anthropic Sonnet 4.5", "claude-sonnet-4-5", dataset_name, df, anthropic_model))
 
     result = pd.DataFrame(rows)
     os.makedirs(output_dir, exist_ok=True)
@@ -242,7 +242,7 @@ def run_llm_baseline(datasets: List[str], output_dir: str, dry_run: bool = False
             "planned_datasets": ",".join(datasets),
             "dry_run_cost_usd": per_dataset_cost,
             "estimated_full_batch_cost_usd": estimated_full_cost,
-            "models": "GPT-4o-mini; Claude Sonnet 4.5",
+            "models": "GPT-4o-mini; Anthropic Sonnet 4.5",
             "note": "Estimate scales one dry-run dataset cost across planned datasets; actual cost may vary by schema width and output length."
         }]).to_csv(os.path.join(output_dir, "llm_baseline_cost_estimate.csv"), index=False)
     return result

@@ -437,7 +437,7 @@ Range, i.i.d.\ (Prop.~2.1) & $\leq$5\% & 19.9\% & in-sample binomial \\
 
 \subsection{Further results}
 \label{sec:more}
-On the labelled benchmark (twelve small datasets with author-specified rules, supported by a two-annotator pilot with $\kappa=0.734$ on 50 rules), certification left rule recovery unchanged (F1 0.818 against 0.817 for \verdict{}-IS) while replacing uninformative in-sample confidences by certified coverage. Sequential permutation testing saved 24\% of the permutations without changing any of 228 decisions, and the permutation $p$-values and BH adjustments match an independent implementation exactly. Prompted with column names, types and a few rows, GPT-4o-mini and Claude Sonnet 4.5 recovered the labelled rules of four datasets with mean F1 0.734 and 0.757 but attached no evidence to them, which motivates the proposer-certifier split of \cref{sec:llm}. Proofs, per-dataset results and all statistical analyses are in the extended version included in the artifact.
+On the labelled benchmark (twelve small datasets with author-specified rules, supported by a two-annotator pilot with $\kappa=0.734$ on 50 rules), certification left rule recovery unchanged (F1 0.818 against 0.817 for \verdict{}-IS) while replacing uninformative in-sample confidences by certified coverage. Sequential permutation testing saved 24\% of the permutations without changing any of 228 decisions, and the permutation $p$-values and BH adjustments match an independent implementation exactly. Prompted with column names, types and a few rows, GPT-4o-mini and Anthropic Sonnet 4.5 recovered the labelled rules of four datasets with mean F1 0.734 and 0.757 but attached no evidence to them, which motivates the proposer-certifier split of \cref{sec:llm}. Proofs, per-dataset results and all statistical analyses are in the extended version included in the artifact.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -463,7 +463,7 @@ Rules read off a small table describe that table. \verdict{} turns them into cla
 
 \paragraph{Artifact availability} The source code of \verdict{}, all experiment scripts, benchmarks, ground-truth files, raw results, figure scripts and the extended version with full proofs are available at \url{https://github.com/waqi786/VERDICT}, with one command per experiment to reproduce every table and figure.
 
-\paragraph{Use of AI tools} The author used AI assistants (Claude, ChatGPT and DeepSeek) for brainstorming, for help with parts of the code and for improving the wording of the paper. The author reviewed, ran and checked all code, experiments and text, and takes full responsibility for the content. The LLMs evaluated in \cref{sec:llm} were used only as experimental subjects.
+\paragraph{Use of AI tools} The author used AI assistants (an Anthropic model, ChatGPT and DeepSeek) for brainstorming, for help with parts of the code and for improving the wording of the paper. The author reviewed, ran and checked all code, experiments and text, and takes full responsibility for the content. The LLMs evaluated in \cref{sec:llm} were used only as experimental subjects.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}

@@ -199,7 +199,7 @@ def score_text(name, n, seed, text, secs=float("nan"), usage=None, full=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="/home/claude/models/qwen2.5-1.5b-instruct-q4_k_m.gguf")
+    ap.add_argument("--model", default="models/qwen2.5-1.5b-instruct-q4_k_m.gguf")
     ap.add_argument("--seeds", type=int, default=2)
     ap.add_argument("--sizes", nargs="*", type=int, default=[50, 100, 300])
     ap.add_argument("--datasets", nargs="*", default=DATASETS)

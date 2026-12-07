@@ -183,7 +183,7 @@ Mushroom & Biology/Categorical & 8124 & 23 & UCI Mushroom \\
 \end{adjustbox}
 \end{table}
 \subsection{Baselines}
-The Heuristic Baseline is a fixed-threshold single-column rule generator. It proposes range, not-null, uniqueness, and type constraints. It does not generate cross-column, semantic, conditional, temporal, or imputation-aware rules. The TANE Exact FD Baseline is a local levelwise implementation of exact functional-dependency discovery \cite{huhtala1999tane}. The CORDS-Style Baseline implements the public CORDS ideas for a single-table setting using sampled chi-square dependency tests and soft-FD strength \cite{ilyas2004cords}. These are reproducible local baselines; they are not claimed to be the original authors' database prototypes. As an official production data-quality reference point, we additionally run Great Expectations 1.19.0 using profile-derived single-column expectations validated by the official Great Expectations engine \cite{great_expectations_docs}. For an LLM-style comparison, we also run GPT-4o-mini and Claude Sonnet 4.5 on a cost-controlled subset of four datasets using schema information and a small sample of rows \cite{openai_gpt4omini_pricing,anthropic_pricing}.
+The Heuristic Baseline is a fixed-threshold single-column rule generator. It proposes range, not-null, uniqueness, and type constraints. It does not generate cross-column, semantic, conditional, temporal, or imputation-aware rules. The TANE Exact FD Baseline is a local levelwise implementation of exact functional-dependency discovery \cite{huhtala1999tane}. The CORDS-Style Baseline implements the public CORDS ideas for a single-table setting using sampled chi-square dependency tests and soft-FD strength \cite{ilyas2004cords}. These are reproducible local baselines; they are not claimed to be the original authors' database prototypes. As an official production data-quality reference point, we additionally run Great Expectations 1.19.0 using profile-derived single-column expectations validated by the official Great Expectations engine \cite{great_expectations_docs}. For an LLM-style comparison, we also run GPT-4o-mini and Anthropic Sonnet 4.5 on a cost-controlled subset of four datasets using schema information and a small sample of rows \cite{openai_gpt4omini_pricing,anthropic_pricing}.
 
 \subsection{Evaluation Metrics}
 We report precision, recall, F1-score, false-positive rate, rejection rate, runtime, hardware requirements, ablation measurements, and annotation agreement. For the public-dataset benchmark, ground truth was specified in JSON files covering single-column and cross-column rules. To avoid relying only on author-specified labels, we also include controlled known-ground-truth experiments in which true and false candidate rules are defined by construction. As supplementary evidence, two independent final-year undergraduate Data Science students annotated a 50-rule sample after brief instructions; this is treated as a pilot validation rather than expert adjudication.
@@ -348,18 +348,18 @@ SmallDQ ran on CPU with zero API cost. The measured runtime was below 22 seconds
 \textbf{Dataset} & \textbf{Method} & \textbf{Status} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Cost (USD)} & \textbf{Latency (s)} \\
 \midrule
 iris & GPT-4o-mini & ok & 0.938 & 0.938 & 0.938 & 0.00031 & 8.255 \\
-iris & Claude Sonnet 4.5 & ok & 0.727 & 1.000 & 0.842 & 0.01730 & 10.710 \\
+iris & Anthropic Sonnet 4.5 & ok & 0.727 & 1.000 & 0.842 & 0.01730 & 10.710 \\
 heart\_disease & GPT-4o-mini & ok & 0.607 & 0.515 & 0.557 & 0.00053 & 7.040 \\
-heart\_disease & Claude Sonnet 4.5 & ok & 0.629 & 0.667 & 0.647 & 0.02727 & 14.293 \\
+heart\_disease & Anthropic Sonnet 4.5 & ok & 0.629 & 0.667 & 0.647 & 0.02727 & 14.293 \\
 titanic & GPT-4o-mini & ok & 0.840 & 0.677 & 0.750 & 0.00046 & 8.601 \\
-titanic & Claude Sonnet 4.5 & ok & 0.871 & 0.871 & 0.871 & 0.02385 & 12.826 \\
+titanic & Anthropic Sonnet 4.5 & ok & 0.871 & 0.871 & 0.871 & 0.02385 & 12.826 \\
 adult\_census & GPT-4o-mini & ok & 0.905 & 0.559 & 0.691 & 0.00043 & 5.902 \\
-adult\_census & Claude Sonnet 4.5 & ok & 0.724 & 0.618 & 0.667 & 0.02250 & 12.099 \\
+adult\_census & Anthropic Sonnet 4.5 & ok & 0.724 & 0.618 & 0.667 & 0.02250 & 12.099 \\
 \bottomrule
 \end{tabular}%
 \end{adjustbox}
 \end{table}
-The scoped LLM baseline was run on 4 of 18 datasets due to API cost constraints: Iris, Heart Disease, Titanic, and Adult Census. Claude Sonnet 4.5: mean precision 0.738, recall 0.789, F1 0.757, mean cost \$0.02273, mean latency 12.48s; GPT-4o-mini: mean precision 0.822, recall 0.672, F1 0.734, mean cost \$0.00043, mean latency 7.45s. The total measured API cost for the eight calls was \$0.09265, with total \mbox{wall-clock} latency 79.73s.
+The scoped LLM baseline was run on 4 of 18 datasets due to API cost constraints: Iris, Heart Disease, Titanic, and Adult Census. Anthropic Sonnet 4.5: mean precision 0.738, recall 0.789, F1 0.757, mean cost \$0.02273, mean latency 12.48s; GPT-4o-mini: mean precision 0.822, recall 0.672, F1 0.734, mean cost \$0.00043, mean latency 7.45s. The total measured API cost for the eight calls was \$0.09265, with total \mbox{wall-clock} latency 79.73s.
 
 The LLM baseline is intentionally scoped rather than exhaustive. It is included to provide a real, reproducible comparison against model-generated rules without allowing API cost to dominate the experiment. The LLMs receive only column names, data types, and a small row sample, which mirrors a lightweight LLM-DQR-style rule proposal setting rather than a fully supervised domain-expert workflow.
 
@@ -751,7 +751,7 @@ P.~H. Westfall and S.~S. Young, \emph{Resampling-Based Multiple Testing:
   2026-07-18.
 
 \bibitem{anthropic_pricing}
-{Anthropic}, ``{Claude API Pricing},''
+{Anthropic}, ``{Anthropic API Pricing},''
   \url{https://docs.anthropic.com/en/docs/about-claude/pricing}, 2026,
   accessed: 2026-07-18.
 

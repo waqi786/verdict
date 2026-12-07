@@ -24,7 +24,7 @@ from experiments.llm_local_holdout import SYSTEM, executable, parse, profile_tex
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="/home/claude/models/qwen2.5-1.5b-instruct-q4_k_m.gguf")
+    ap.add_argument("--model", default="models/qwen2.5-1.5b-instruct-q4_k_m.gguf")
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=2)
