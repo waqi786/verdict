@@ -1,0 +1,38 @@
+{
+ "page_blocks": {
+  "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/page_blocks/page_blocks.tsv.gz (PMLB, Git LFS object)",
+  "rows": 5473,
+  "columns": 11,
+  "target": "target"
+ },
+ "pendigits": {
+  "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/pendigits/pendigits.tsv.gz (PMLB, Git LFS object)",
+  "rows": 10992,
+  "columns": 17,
+  "target": "target"
+ },
+ "phoneme": {
+  "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/phoneme/phoneme.tsv.gz (PMLB, Git LFS object)",
+  "rows": 5404,
+  "columns": 6,
+  "target": "target"
+ },
+ "satimage": {
+  "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/satimage/satimage.tsv.gz (PMLB, Git LFS object)",
+  "rows": 6435,
+  "columns": 37,
+  "target": "target"
+ },
+ "spambase": {
+  "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/spambase/spambase.tsv.gz (PMLB, Git LFS object)",
+  "rows": 4601,
+  "columns": 58,
+  "target": "target"
+ },
+ "wine_quality_white": {
+  "source": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/wine_quality_white/wine_quality_white.tsv.gz (PMLB, Git LFS object)",
+  "rows": 4898,
+  "columns": 12,
+  "target": "target"
+ }
+}
