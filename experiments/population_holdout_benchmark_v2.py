@@ -167,7 +167,7 @@ def run_one(args):
     half = len(sample) // 2
     s_prop, s_cert = sample.iloc[perm_idx[:half]], sample.iloc[perm_idx[half:]]
     corr_prop = [r for r in generate_rules(s_prop, profile_dataframe(s_prop)) if r.get("rule_type") == "correlation"]
-    corr_cert = certify_rules(corr_prop, s_cert, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"] if corr_prop else []
+    corr_cert = certify_rules(corr_prop, s_cert, profile=profile, n_permutations=n_perm, alpha=0.05, allow_correlation=True)["accepted_rules"] if corr_prop else []
     verdict_acc = [acc for m, acc, _ in runs if m == "VERDICT"][0]
     runs.append(("VERDICT-S", [r for r in verdict_acc if r.get("rule_type") != "correlation"] + corr_cert, time.time() - t0))
 

@@ -234,8 +234,16 @@ def _test_rule(rule, df, n_permutations, null_rate, profile):
     return float(p_value), float(observed), method, extra
 
 
-def certify_rules(candidate_rules, df, profile=None, n_permutations=200, alpha=0.05, null_rate=0.95):
-    """Validate candidate rules with VERDICT's claim-matched tests and BH-FDR."""
+def certify_rules(candidate_rules, df, profile=None, n_permutations=200, alpha=0.05, null_rate=0.95,
+                  allow_correlation=False):
+    """Validate candidate rules with VERDICT's claim-matched tests and BH-FDR.
+
+    Correlation candidates are dropped unless allow_correlation=True: the Fisher-z
+    strength test is asymptotic, is applied to the sample that proposed the pair,
+    and failed on heavy-tailed wide tables (see the limitations section of the paper).
+    """
+    if not allow_correlation:
+        candidate_rules = [r for r in candidate_rules if r.get("rule_type") != "correlation"]
     tested = []
     for rule in candidate_rules:
         p_value, observed, method, extra = _test_rule(rule, df, n_permutations, null_rate, profile)
