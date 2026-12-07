@@ -159,6 +159,17 @@ def run_one(args):
     runs.append(("VERDICT-IS", validate_all_rules(candidates, sample, n_permutations=n_perm, alpha=0.05)["accepted_rules"], time.time() - t0))
     t0 = time.time()
     runs.append(("VERDICT", certify_rules(candidates, sample, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"], time.time() - t0))
+    # VERDICT-S: correlation candidates are proposed on one half of the sample and
+    # certified on the other half, so the strength test is not selection-biased.
+    t0 = time.time()
+    rng_split = np.random.default_rng(777 + seed)
+    perm_idx = rng_split.permutation(len(sample))
+    half = len(sample) // 2
+    s_prop, s_cert = sample.iloc[perm_idx[:half]], sample.iloc[perm_idx[half:]]
+    corr_prop = [r for r in generate_rules(s_prop, profile_dataframe(s_prop)) if r.get("rule_type") == "correlation"]
+    corr_cert = certify_rules(corr_prop, s_cert, profile=profile, n_permutations=n_perm, alpha=0.05)["accepted_rules"] if corr_prop else []
+    verdict_acc = [acc for m, acc, _ in runs if m == "VERDICT"][0]
+    runs.append(("VERDICT-S", [r for r in verdict_acc if r.get("rule_type") != "correlation"] + corr_cert, time.time() - t0))
 
     out = []
     for method, accepted, secs in runs:
