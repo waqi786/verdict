@@ -59,7 +59,7 @@ Profilers and LLMs propose data-quality rules; on small tables a rule can look p
 \item Graded certificates: 99.9\% of claims held; best F1 on real errors (0.72).
 \item Certified rules stay 0.9-1.6\% invalid even when 72\% of proposals are invalid.
 \item Behind a free local LLM, \verdict{} removed 249 of 253 invalid LLM-proposed rules.
-\item On 14 datasets: 77\% fewer invalid rules than in-sample tests, 59\% fewer than Deequ.
+\item On 14 datasets: 77\% fewer invalid rules than in-sample tests, 59\% fewer than our port of Deequ's suggestion rules, and 87\% fewer than the official Deequ library on a single-seed check.
 \end{highlights}
 
 \begin{keyword}
@@ -388,6 +388,8 @@ Deequ rules (port) & 26\,529 & 499 & 1.88 & \textbf{0.62} & 31.0 \\
 \end{table}
 
 \Cref{fig:holdout} and \cref{tab:holdout} give the overall picture. Over all 1\,848 runs, \verdict{} accepted 590 invalid rules, against 1\,434 for the Deequ rules, 2\,578 for the in-sample configuration and 3\,223 for heuristic profiling: reductions of 59\%, 77\% and 82\%. Its pooled false discovery proportion was 1.1\%, against 2.5\%, 4.1\% and 4.4\%. \verdict{} and the Deequ rules flagged the same share of unseen rows on average (1.9\%), against 4.6\% for the in-sample configuration and 11.5\% for heuristic profiling, which flagged 34.1\% of all unseen rows at $n=20$. The two low-alarm methods get there differently: Deequ proposes no numeric ranges at all, whereas \verdict{} proposes them and certifies only those with enough evidence. For $59\leq n\leq 92$ the in-sample configuration flagged 9.5\% of unseen rows and \verdict{} 0.08\%. For $n\geq 100$ \verdict{} had the lowest false discovery proportion of all methods (0.77\%) while keeping as many valid rules as the in-sample configuration (44.7 against 44.8 per run), 16\% more than heuristic profiling and 44\% more than the Deequ rules.
+
+\paragraph{Official Deequ check} Our port is not the library itself, so we also ran the official Deequ 2.0.7 package on Spark 3.5 on the same 14 datasets at $n\in\{100,300\}$ with one seed (28 cells, each with its own random sample). Deequ's constraint suggestion runner proposed 930 rules, and 68 of them (7.3\%) failed on the held-out rows. On the same 28 cells \verdict{} accepted 1\,249 rules with 12 failures (0.96\%), and the port had 2.3\%. Official Deequ therefore fails more often than our port, and \verdict{} has 87\% fewer failures than official Deequ on these cells. This is a sanity check on one seed, not a replacement for \cref{tab:holdout}.
 
 Paired over identical samples, \verdict{} accepted fewer invalid rules than the in-sample configuration in 805 runs and more in 37 (one-sided Wilcoxon signed-rank $p=6.3\times 10^{-119}$), than the Deequ rules in 730 runs against 155 ($p=1.8\times 10^{-54}$), and than heuristic profiling in 750 runs against 178 ($p=1.0\times 10^{-74}$). Its false-alarm rate was lower than that of the in-sample configuration in 412 runs and higher in none ($p=1.5\times 10^{-69}$), and lower than that of heuristic profiling in 931 runs and higher in none ($p=3.0\times 10^{-154}$); against the Deequ rules the difference in false alarms was not significant (lower in 648 runs, higher in 684).
 
