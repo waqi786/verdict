@@ -318,10 +318,21 @@ numbers and the product's numbers come from one code path.
 - Cross-modality similarity scores (the limitation is shown, not solved).
 - Hosted GPU embedding (embeddings run locally from a cache).
 
-## 14. Open decisions for the owner
+## 14. Decisions (defaults chosen; owner may change them)
 
-1. Authentication: email and password, or OAuth through a provider.
-2. Hosting target for the first public deployment.
-3. Which public sources to support in the first release (proposed: OpenML, UCI,
-   PMLB).
-4. Default limits (rows, columns, file size) for uploads.
+These were open. The defaults below are chosen so that step 1 of the plan
+can start. Each one is cheap to change before step 5 (the first API).
+
+1. Authentication: none for the first release (single local user, bound to
+   localhost). Accounts and OAuth are added in a later step, because a
+   multi-user system needs its own security review. Default changed, not final.
+2. Hosting: a self-hosted Docker Compose stack (PostgreSQL, API, worker,
+   web). No public deployment until the security section (10) is implemented.
+3. First public sources: PMLB (already used in the benchmark, fetched from
+   GitHub), then OpenML and UCI in later steps. Each source is an adapter
+   with a recorded SHA256 of the downloaded file.
+4. Upload limits: 200 MB per file, 2,000,000 rows, 500 columns, for the
+   tabular modality. Limits are configuration values, not constants.
+
+Status: decisions recorded; implementation not started. Step 1 of section 12
+is the next action.
