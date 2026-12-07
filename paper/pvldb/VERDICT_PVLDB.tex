@@ -370,6 +370,8 @@ Mean F1 (dirty mining) & 0.073 & 0.016 & 0.158 & 0.063 & 0.076 & \textbf{0.332} 
 \end{tabular}
 \end{table*}
 
+Plain \verdict{} does not beat heuristic profiling on these tables: its mean F1 is 0.50 against 0.54 with a trusted batch, and 0.06 against 0.07 from the dirty table. On Tax the in-sample configuration (0.58) is clearly better than the graded mode (0.51). The detection gain on real errors therefore comes from the graded mode, at a higher share of clean rows flagged.
+
 On natural errors (\cref{tab:real}) the strict methods are close (mean F1 0.49 to 0.57; \verdict{}+D against Deequ $p=0.20$), and which one wins depends on whether a dataset's errors violate domains (Hospital typos), formats (Movies) or dependencies (Tax). \verdict{}-G was the best detector: F1 0.719 with a trusted batch, higher than heuristic profiling (69 runs against 18, $p=2.4\times10^{-13}$), Deequ ($p=1.1\times10^{-11}$) and \verdict{}-IS ($p=7.9\times10^{-9}$), and best or within 0.08 of the best on every table. Its default threshold flags 12.1\% of the clean rows; at $t=0.925$ it still reaches F1 0.592 with 6.5\% flagged, better than heuristic profiling and \verdict{}-IS on both axes (\cref{fig:tradeoff}b). Only Deequ flags fewer clean rows (1.2\%), at the lowest F1. When rules are mined from the dirty table itself, strict rules absorb the errors and every strict method fails (F1 at most 0.16); graded rules claim only the coverage the dirty sample supports and still detect errors (F1 0.332).
 
 \subsection{Proposers: a free LLM and a stress test}
