@@ -27,7 +27,7 @@ import experiments.population_holdout_benchmark_v2 as v2  # noqa: E402
 from experiments.holdout_is_nocorr import V3_DATASETS  # noqa: E402
 
 SIZES = [20, 30, 50, 60, 75, 90, 100, 150, 200, 300, 500]
-SEEDS = range(12)
+SEEDS = range(int(os.environ.get("DEEQU_SEEDS", "12")))
 OUT = os.path.join(ROOT, "results", "deequ_official_suggestions.jsonl")
 
 
