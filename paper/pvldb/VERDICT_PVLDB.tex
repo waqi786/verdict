@@ -317,7 +317,7 @@ Certified domains add value without adding risk: \verdict{}+D certified 4{,}097 
 
 \subsection{Error detection and graded certificates}
 \label{sec:detection}
-On the earlier 14-dataset run, from $n=100$, \verdict{}+D caught 80.4\% of corrupted rows, more than any other method, with F1 0.733 (higher than \verdict{}-IS in 443 runs and lower in 28; higher than Deequ in 615 and lower in 165; one-sided $p<10^{-66}$). On the 20-dataset default configuration, the F1 for $n\geq100$ is 0.704 for \verdict{}, 0.679 for \verdict{}-IS without correlation candidates, 0.697 for heuristic profiling and 0.666 for Deequ's rules; \verdict{}+D was not rerun on the 20 datasets. \begin{figure*}[t]
+On the earlier 14-dataset run, from $n=100$, \verdict{}+D caught 80.4\% of corrupted rows, more than any other method, with F1 0.733 (higher than \verdict{}-IS in 443 runs and lower in 28; higher than Deequ in 615 and lower in 165; one-sided $p<10^{-66}$). On the 20-dataset default configuration, the F1 for $n\geq100$ is 0.704 for \verdict{}, 0.679 for \verdict{}-IS without correlation candidates, 0.697 for heuristic profiling and 0.666 for Deequ's rules. On the same 20 datasets \verdict{}+D reaches F1 0.725 (1{,}200 runs with $n\geq100$) with a pooled FDP of 0.57\% and 52.7 valid rules per run against 49.1 for \verdict{}. \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig7_error_detection.pdf}
 \caption{Injected-error detection by sample size: (a) F1, (b) recall, (c) share of intact rows flagged; 95\% confidence intervals.}
