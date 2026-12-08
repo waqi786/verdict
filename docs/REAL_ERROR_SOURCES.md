@@ -15,3 +15,12 @@ says. No additional source with valid labels was usable from the sandbox.
 Next step for a larger real-error benchmark: obtain the Zenodo address tables
 from a network that can reach Zenodo, or confirm the REIN dataset paths, and then
 run `experiments/real_error_benchmark.py` on them with the same protocol.
+
+## Update (December 2026): further sources checked
+
+| Source | Reachable | Result |
+|---|---|---|
+| Raha repository (BigDaMa/raha) | Yes (read access) | Contains the same six tables already used (hospital, flights, beers, rayyan, movies_1, tax) plus a toy table. No new source. |
+| Baran repository (BigDaMa/baran) | Yes (read access) | README only, no data files. |
+| Auto-Test (qixuchen/AutoTest), benchmarks/st_bench.csv and rt_bench.csv | Yes (read access) | Manually labelled real-error benchmark: 1,200 spreadsheet columns (ST-Bench, 47 columns with real errors) and 1,200 relational columns (RT-Bench, 40 with real errors). Labels are values (`ground_truth`), not rows or cells of a full table, and debatable values are kept apart. Usable for column-level value checks, but not for VERDICT's row-level protocol without an adapter. Only about 87 positive columns, so power is low. Not used yet. |
+| HoloClean Soccer, CleanML | Not attached | Named in the literature (BClean, CleanML). Not fetched; source repositories were not attached to the session. |
